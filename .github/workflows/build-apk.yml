@@ -21,8 +21,8 @@ jobs:
       - name: Install Capacitor (needed by android gradle)
         run: npm ci --omit=dev || npm install --omit=dev
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Build debug APK
         working-directory: android
