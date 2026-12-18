@@ -17,3 +17,6 @@ assets_cap/
 # OS
 Thumbs.db
 .DS_Store
+
+# built APKs
+*.apk
