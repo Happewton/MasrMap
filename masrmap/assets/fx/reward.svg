@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="reward sparkle">
+<!-- MasrMap fx: reward
+     classes: fx-coin fx-star fx-sparkle
+     animate: pop .fx-coin | spin .fx-star | twinkle .fx-sparkle -->
+  <g class="fx-sparkle">
+      <path d="M44.00 45.00 Q47.64 54.36 57.00 58.00 Q47.64 61.64 44.00 71.00 Q40.36 61.64 31.00 58.00 Q40.36 54.36 44.00 45.00 Z" fill="#F2B33D"/>
+      <path d="M198.00 51.00 Q201.08 58.92 209.00 62.00 Q201.08 65.08 198.00 73.00 Q194.92 65.08 187.00 62.00 Q194.92 58.92 198.00 51.00 Z" fill="#F2B33D"/>
+      <path d="M206.00 174.00 Q209.36 182.64 218.00 186.00 Q209.36 189.36 206.00 198.00 Q202.64 189.36 194.00 186.00 Q202.64 182.64 206.00 174.00 Z" fill="#F2B33D"/>
+      <path d="M50.00 180.00 Q52.80 187.20 60.00 190.00 Q52.80 192.80 50.00 200.00 Q47.20 192.80 40.00 190.00 Q47.20 187.20 50.00 180.00 Z" fill="#F2B33D"/>
+  </g>
+  <g class="fx-coin">
+      <circle cx="68" cy="172" r="24" fill="#D9A227" stroke="#553D27" stroke-width="3.5"/><circle cx="68" cy="172" r="17" fill="none" stroke="#553D27" stroke-width="2" opacity="0.55"/>
+      <circle cx="172" cy="172" r="24" fill="#D9A227" stroke="#553D27" stroke-width="3.5"/><circle cx="172" cy="172" r="17" fill="none" stroke="#553D27" stroke-width="2" opacity="0.55"/>
+      <circle cx="120" cy="138" r="38" fill="#F2B33D" stroke="#553D27" stroke-width="3.5"/><circle cx="120" cy="138" r="31" fill="none" stroke="#553D27" stroke-width="2" opacity="0.55"/>
+    <path d="M120.00 117.00 L125.29 130.72 L139.97 131.51 L128.56 140.78 L132.34 154.99 L120.00 147.00 L107.66 154.99 L111.44 140.78 L100.03 131.51 L114.71 130.72 Z" fill="#F9D98A" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g class="fx-star">
+    <path d="M120.00 36.00 L126.47 53.10 L144.73 53.97 L130.46 65.40 L135.28 83.03 L120.00 73.00 L104.72 83.03 L109.54 65.40 L95.27 53.97 L113.53 53.10 Z" fill="#F2B33D" stroke="#553D27" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <g class="fx-sparkle">
+      <path d="M82.00 22.00 Q84.24 27.76 90.00 30.00 Q84.24 32.24 82.00 38.00 Q79.76 32.24 74.00 30.00 Q79.76 27.76 82.00 22.00 Z" fill="#FFF7E8"/>
+      <path d="M166.00 187.00 Q168.52 193.48 175.00 196.00 Q168.52 198.52 166.00 205.00 Q163.48 198.52 157.00 196.00 Q163.48 193.48 166.00 187.00 Z" fill="#FFF7E8"/>
+      <path d="M26.00 115.00 Q27.96 120.04 33.00 122.00 Q27.96 123.96 26.00 129.00 Q24.04 123.96 19.00 122.00 Q24.04 120.04 26.00 115.00 Z" fill="#FFF7E8"/>
+  </g>
+</svg>

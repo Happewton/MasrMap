@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="7 in a row" color="#D9A227">
+<!-- MasrMap badge: streak-7
+     classes: bdg-medal (whole badge) bdg-rim (outer ring) bdg-symbol (tintable icon)
+     the symbol uses currentColor; set color: <tint> on the badge (or inline the svg) to tint it -->
+  <g class="bdg-medal">
+    <circle class="bdg-rim" cx="48" cy="48" r="41" fill="#D2543E" stroke="#2A2118" stroke-width="3"/>
+    <circle cx="48" cy="48" r="31" fill="#FFF7E8" stroke="#2A2118" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#D2543E" stroke-width="1.6" opacity="0.35"/>
+    <g class="bdg-symbol" fill="currentColor">
+      <path d="M48 66 C40 56 40 40 48 28 C56 40 56 56 48 66 Z"/>
+      <path d="M48 66 C34 62 26 48 28 34 C42 42 47 54 48 66 Z"/>
+      <path d="M48 66 C62 62 70 48 68 34 C54 42 49 54 48 66 Z"/>
+      <path d="M34 68 Q48 74 62 68" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

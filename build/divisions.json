@@ -1,0 +1,3712 @@
+[
+ {
+  "name": "Abu Hammad",
+  "ar": "Abū Ḥammād",
+  "code": "AH",
+  "hasc": "EG.SQ.AH",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 347335
+ },
+ {
+  "name": "Abu Kabir",
+  "ar": "Abū Kabīr",
+  "code": "AK",
+  "hasc": "EG.SQ.AK",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 317479
+ },
+ {
+  "name": "Al-Husayniyah",
+  "ar": "Al-Ḥusayniyah",
+  "code": "HE",
+  "hasc": "EG.SQ.HE",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 500053
+ },
+ {
+  "name": "Al-Ibrahimiyah",
+  "ar": "Al-Ibrāhīmiyah",
+  "code": "EB",
+  "hasc": "EG.SQ.EB",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 127079
+ },
+ {
+  "name": "Al-Qanayat",
+  "ar": "Al-Qanāyat",
+  "code": "KE",
+  "hasc": "EG.SQ.KE",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 42563
+ },
+ {
+  "name": "Al-Qurayn",
+  "ar": "Al-Qurayn",
+  "code": "KA",
+  "hasc": "EG.SQ.KA",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 64453
+ },
+ {
+  "name": "Awlad Saqr",
+  "ar": "Awlād Ṣaqr",
+  "code": "AS",
+  "hasc": "EG.SQ.AS",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 175665
+ },
+ {
+  "name": "Az-Zaqaziq",
+  "ar": "Az-Zaqāzīq",
+  "code": "ZA",
+  "hasc": "EG.SQ.ZA",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 652756
+ },
+ {
+  "name": "Az-Zaqaziq 1",
+  "ar": "Az-Zaqāzīq 1",
+  "code": "ZF",
+  "hasc": "EG.SQ.ZF",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 133145
+ },
+ {
+  "name": "Az-Zaqaziq 2",
+  "ar": "Az-Zaqāzīq 2",
+  "code": "ZS",
+  "hasc": "EG.SQ.ZS",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 169695
+ },
+ {
+  "name": "Bilbays",
+  "ar": "Bilbays",
+  "code": "BE",
+  "hasc": "EG.SQ.BE",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 592933
+ },
+ {
+  "name": "Diyarb Najm",
+  "ar": "Diyarb Najm",
+  "code": "DN",
+  "hasc": "EG.SQ.DN",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 352295
+ },
+ {
+  "name": "Faqus",
+  "ar": "Fāqūs",
+  "code": "FK",
+  "hasc": "EG.SQ.FK",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 78405
+ },
+ {
+  "name": "Faqus",
+  "ar": "Fāqūs",
+  "code": "FM",
+  "hasc": "EG.SQ.FM",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 497490
+ },
+ {
+  "name": "Hihya",
+  "ar": "Hihyā",
+  "code": "HA",
+  "hasc": "EG.SQ.HA",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 205353
+ },
+ {
+  "name": "Kafr Saqr",
+  "ar": "Kafr Ṣaqr",
+  "code": "FS",
+  "hasc": "EG.SQ.FS",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 218779
+ },
+ {
+  "name": "Mashtul as-Suq",
+  "ar": "Mashtūl as-Sūq",
+  "code": "MS",
+  "hasc": "EG.SQ.MS",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 159686
+ },
+ {
+  "name": "Minya al-Qamh",
+  "ar": "Minyā al-Qamḥ",
+  "code": "MK",
+  "hasc": "EG.SQ.MK",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "markaz",
+  "pop": 574000
+ },
+ {
+  "name": "New Salhiyah",
+  "ar": "Aṣ-Ṣalḥiyah al-Jadīdah",
+  "code": "SJ",
+  "hasc": "EG.SQ.SJ",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 18957
+ },
+ {
+  "name": "Tenth of Ramadan 1 City",
+  "ar": "Madīnat 'Ashirh min-Ramaḍān 1",
+  "code": "TR",
+  "hasc": "EG.SQ.TR",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 58986
+ },
+ {
+  "name": "Tenth of Ramadan 2 City",
+  "ar": "Madīnat 'Ashirh min-Ramaḍān 2",
+  "code": "TS",
+  "hasc": "EG.SQ.TS",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "qism",
+  "pop": 66934
+ },
+ {
+  "name": "Unorganized in Ash Sharqiyah",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.SQ.UO",
+  "govCode": "SQ",
+  "gov": "al-sharqia",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Ad-Dukhaylah",
+  "ar": "Ad-Dukhaylah",
+  "code": "DK",
+  "hasc": "EG.IK.DK",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 343836
+ },
+ {
+  "name": "Al-'Amriyah",
+  "ar": "Al-'Āmriyah",
+  "code": "AM",
+  "hasc": "EG.IK.AM",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 491373
+ },
+ {
+  "name": "Al-'Atarin",
+  "ar": "Al-'Aṭārīn",
+  "code": "AT",
+  "hasc": "EG.IK.AT",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 40605
+ },
+ {
+  "name": "Al-Jumruk",
+  "ar": "Al-Jumruk",
+  "code": "GO",
+  "hasc": "EG.IK.GO",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 85192
+ },
+ {
+  "name": "Al-Laban",
+  "ar": "Al-Labān",
+  "code": "LB",
+  "hasc": "EG.IK.LB",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 36750
+ },
+ {
+  "name": "Al-Manshiyah",
+  "ar": "Al-Manshiyah",
+  "code": "MN",
+  "hasc": "EG.IK.MN",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 23616
+ },
+ {
+  "name": "Al-Muntazah",
+  "ar": "Al-Muntazah",
+  "code": "MO",
+  "hasc": "EG.IK.MO",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 1173803
+ },
+ {
+  "name": "Ar-Raml 1",
+  "ar": "Ar-Raml 1",
+  "code": "RM",
+  "hasc": "EG.IK.RM",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 380219
+ },
+ {
+  "name": "Ar-Raml 2",
+  "ar": "Ar-Raml 2",
+  "code": "RS",
+  "hasc": "EG.IK.RS",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 372152
+ },
+ {
+  "name": "Bab Sharqi",
+  "ar": "Bāb Sharqi",
+  "code": "BS",
+  "hasc": "EG.IK.BS",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 179729
+ },
+ {
+  "name": "Burj al-'Arab",
+  "ar": "Burj al-'Arab",
+  "code": "BA",
+  "hasc": "EG.IK.BA",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 51626
+ },
+ {
+  "name": "Karmuz",
+  "ar": "Karmūz",
+  "code": "KR",
+  "hasc": "EG.IK.KR",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 120062
+ },
+ {
+  "name": "Muharam Bik",
+  "ar": "Muḥaram Bik",
+  "code": "MB",
+  "hasc": "EG.IK.MB",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 299401
+ },
+ {
+  "name": "New Burj al-'Arab City",
+  "ar": "Madīnat Burj al-'Arab al-Jadīdah",
+  "code": "BJ",
+  "hasc": "EG.IK.BJ",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "new city",
+  "pop": 41661
+ },
+ {
+  "name": "North Coast",
+  "ar": "As-Sāḥal ash-Shamāli",
+  "code": "NC",
+  "hasc": "EG.IK.NC",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 2554
+ },
+ {
+  "name": "Port Alexandria Police Dept.",
+  "ar": "Ādārh Shurṭah Mīnā' al-Iskandariyah",
+  "code": "PA",
+  "hasc": "EG.IK.PA",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "police",
+  "pop": 0
+ },
+ {
+  "name": "Port al-Basal",
+  "ar": "Mīnā al-Baṣal",
+  "code": "MI",
+  "hasc": "EG.IK.MI",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 254986
+ },
+ {
+  "name": "Sidi Jabir",
+  "ar": "Sīdi Jābir",
+  "code": "SG",
+  "hasc": "EG.IK.SG",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "qism",
+  "pop": 226304
+ },
+ {
+  "name": "Unorganized in Alexandria",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.IK.UO",
+  "govCode": "IK",
+  "gov": "alexandria",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Abu Simbel",
+  "ar": "Abū Sinbel",
+  "code": "AS",
+  "hasc": "EG.AN.AS",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 6413
+ },
+ {
+  "name": "Aswan",
+  "ar": "Aswān",
+  "code": "AK",
+  "hasc": "EG.AN.AK",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "qism",
+  "pop": 266013
+ },
+ {
+  "name": "Aswan",
+  "ar": "Aswān",
+  "code": "AM",
+  "hasc": "EG.AN.AM",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 70541
+ },
+ {
+  "name": "Daraw",
+  "ar": "Daraw",
+  "code": "DR",
+  "hasc": "EG.AN.DR",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 98036
+ },
+ {
+  "name": "Idfu",
+  "ar": "Idfū",
+  "code": "ED",
+  "hasc": "EG.AN.ED",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 365353
+ },
+ {
+  "name": "Kawm Umbu",
+  "ar": "Kawm Umbū",
+  "code": "KO",
+  "hasc": "EG.AN.KO",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 300935
+ },
+ {
+  "name": "Nasr",
+  "ar": "Naṣr",
+  "code": "NA",
+  "hasc": "EG.AN.NA",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "markaz",
+  "pop": 76536
+ },
+ {
+  "name": "New Aswan City",
+  "ar": "Madīnat Aswān al-Jadīdah",
+  "code": "AJ",
+  "hasc": "EG.AN.AJ",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "new city",
+  "pop": 0
+ },
+ {
+  "name": "New Tushka City",
+  "ar": "Madīnat Tūshka al-Jadīdah",
+  "code": "TJ",
+  "hasc": "EG.AN.TJ",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "new city",
+  "pop": 2655
+ },
+ {
+  "name": "Unorganized in Aswan",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.AN.UO",
+  "govCode": "AN",
+  "gov": "aswan",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Abnub",
+  "ar": "Abnūb",
+  "code": "AB",
+  "hasc": "EG.AT.AB",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 304774
+ },
+ {
+  "name": "Abu Tij",
+  "ar": "Abū Tīj",
+  "code": "AT",
+  "hasc": "EG.AT.AT",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 264087
+ },
+ {
+  "name": "Al-Badari",
+  "ar": "Al-Badārī",
+  "code": "BA",
+  "hasc": "EG.AT.BA",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 213900
+ },
+ {
+  "name": "Al-Fath",
+  "ar": "Al-Fatḥ",
+  "code": "FA",
+  "hasc": "EG.AT.FA",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 242443
+ },
+ {
+  "name": "Al-Ghanayim",
+  "ar": "Al-Ghanāyim",
+  "code": "GA",
+  "hasc": "EG.AT.GA",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 105079
+ },
+ {
+  "name": "Al-Qusiyah",
+  "ar": "Al-Qūṣiyah",
+  "code": "KO",
+  "hasc": "EG.AT.KO",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 360300
+ },
+ {
+  "name": "Asyut",
+  "ar": "Asyūṭ",
+  "code": "AY",
+  "hasc": "EG.AT.AY",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 399288
+ },
+ {
+  "name": "Asyut 1",
+  "ar": "Asyūṭ 1",
+  "code": "AF",
+  "hasc": "EG.AT.AF",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "qism",
+  "pop": 220489
+ },
+ {
+  "name": "Asyut 2",
+  "ar": "Asyūṭ 2",
+  "code": "AS",
+  "hasc": "EG.AT.AS",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "qism",
+  "pop": 168818
+ },
+ {
+  "name": "Dayrut",
+  "ar": "Dayrūṭ",
+  "code": "DA",
+  "hasc": "EG.AT.DA",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 462267
+ },
+ {
+  "name": "Manfalut",
+  "ar": "Manfalūṭ",
+  "code": "MN",
+  "hasc": "EG.AT.MN",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 415405
+ },
+ {
+  "name": "New Asyut City",
+  "ar": "Madīnat Asyūṭ al-Jadīdah",
+  "code": "AJ",
+  "hasc": "EG.AT.AJ",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "new city",
+  "pop": 1761
+ },
+ {
+  "name": "Sahil Salim",
+  "ar": "Sāḥīl Salim",
+  "code": "SS",
+  "hasc": "EG.AT.SS",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 134610
+ },
+ {
+  "name": "Sidfa",
+  "ar": "Ṣidfa",
+  "code": "SA",
+  "hasc": "EG.AT.SA",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "markaz",
+  "pop": 151746
+ },
+ {
+  "name": "Unorganized in Asyut",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.AT.UO",
+  "govCode": "AT",
+  "gov": "asyut",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Abu Hummus",
+  "ar": "Abū Ḥummuṣ",
+  "code": "AH",
+  "hasc": "EG.BH.AH",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 409999
+ },
+ {
+  "name": "Abu al-Matamir",
+  "ar": "Abū al-Maṭāmīr",
+  "code": "AM",
+  "hasc": "EG.BH.AM",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 394746
+ },
+ {
+  "name": "Ad-Dilinat",
+  "ar": "Ad-Dilināt",
+  "code": "DE",
+  "hasc": "EG.BH.DE",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 304861
+ },
+ {
+  "name": "Al-Mahmudiyah",
+  "ar": "Al-Maḥmūdiyah",
+  "code": "MA",
+  "hasc": "EG.BH.MA",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 220699
+ },
+ {
+  "name": "Ar-Rahmaniyah",
+  "ar": "Ar-Raḥmāniyah",
+  "code": "RH",
+  "hasc": "EG.BH.RH",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 130457
+ },
+ {
+  "name": "Badr",
+  "ar": "Badr",
+  "code": "BA",
+  "hasc": "EG.BH.BA",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 156849
+ },
+ {
+  "name": "Damanhur",
+  "ar": "Damanhūr",
+  "code": "DA",
+  "hasc": "EG.BH.DA",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "qism",
+  "pop": 244043
+ },
+ {
+  "name": "Damanhur",
+  "ar": "Damanhūr",
+  "code": "DS",
+  "hasc": "EG.BH.DS",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 441598
+ },
+ {
+  "name": "Hawsh 'Isa",
+  "ar": "Ḥawsh 'Īsā",
+  "code": "HE",
+  "hasc": "EG.BH.HE",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 198610
+ },
+ {
+  "name": "Idku",
+  "ar": "Idkū",
+  "code": "ED",
+  "hasc": "EG.BH.ED",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 152248
+ },
+ {
+  "name": "Ityay al-Barud",
+  "ar": "Ityāy al-Bārūd",
+  "code": "EB",
+  "hasc": "EG.BH.EB",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 378879
+ },
+ {
+  "name": "Kafr ad-Dawwar",
+  "ar": "Kafr ad-Dawwār",
+  "code": "KK",
+  "hasc": "EG.BH.KK",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "qism",
+  "pop": 262751
+ },
+ {
+  "name": "Kafr ad-Dawwar",
+  "ar": "Kafr ad-Dawwār",
+  "code": "KM",
+  "hasc": "EG.BH.KM",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 523070
+ },
+ {
+  "name": "Kawm Hamadah",
+  "ar": "Kawm Ḥamādah",
+  "code": "KH",
+  "hasc": "EG.BH.KH",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 396683
+ },
+ {
+  "name": "Natron Valley",
+  "ar": "Wadi an-Natrun",
+  "code": "NV",
+  "hasc": "EG.BH.NV",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 72100
+ },
+ {
+  "name": "Rosetta",
+  "ar": "Rashīd",
+  "code": "RA",
+  "hasc": "EG.BH.RA",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 193643
+ },
+ {
+  "name": "Shubra Khit",
+  "ar": "Shubrā Khīt",
+  "code": "SK",
+  "hasc": "EG.BH.SK",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "markaz",
+  "pop": 226807
+ },
+ {
+  "name": "Unorganized in Al Buhayrah",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.BH.UO",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "West Nubariyah",
+  "ar": "Gharb al-Nūbāriyah",
+  "code": "NN",
+  "hasc": "EG.BH.NN",
+  "govCode": "BH",
+  "gov": "beheira",
+  "type": "qism",
+  "pop": 39240
+ },
+ {
+  "name": "Al-Fashn",
+  "ar": "Al-Fashn",
+  "code": "FA",
+  "hasc": "EG.BN.FA",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 337132
+ },
+ {
+  "name": "Al-Wasta",
+  "ar": "Al-Wasṭā",
+  "code": "WA",
+  "hasc": "EG.BN.WA",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 358741
+ },
+ {
+  "name": "Bani Suwayf",
+  "ar": "Banī Suwayf",
+  "code": "BK",
+  "hasc": "EG.BN.BK",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "qism",
+  "pop": 193048
+ },
+ {
+  "name": "Bani Suwayf",
+  "ar": "Banī Suwayf",
+  "code": "BM",
+  "hasc": "EG.BN.BM",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 298047
+ },
+ {
+  "name": "Biba",
+  "ar": "Bibā",
+  "code": "BE",
+  "hasc": "EG.BN.BE",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 329234
+ },
+ {
+  "name": "Ihnasiya",
+  "ar": "Ihnāsiyā",
+  "code": "AH",
+  "hasc": "EG.BN.AH",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 283514
+ },
+ {
+  "name": "Nasir Bush",
+  "ar": "Nāṣir Būsh",
+  "code": "NB",
+  "hasc": "EG.BN.NB",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 273542
+ },
+ {
+  "name": "New Bani Suwayf City",
+  "ar": "Madīnat Banī Suwayf al-Jadīdah",
+  "code": "BJ",
+  "hasc": "EG.BN.BJ",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "qism",
+  "pop": 17921
+ },
+ {
+  "name": "Sumusta al-Waqf",
+  "ar": "Sumusṭā al-Waqf",
+  "code": "SM",
+  "hasc": "EG.BN.SM",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "markaz",
+  "pop": 200439
+ },
+ {
+  "name": "Unorganized in Bani Suwayf",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.BN.UO",
+  "govCode": "BN",
+  "gov": "beni-suef",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "'Abdin",
+  "ar": "'Abdīn",
+  "code": "AB",
+  "hasc": "EG.QH.AB",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 42223
+ },
+ {
+  "name": "'Ain Schams",
+  "ar": "'Ain Schams",
+  "code": "ES",
+  "hasc": "EG.QH.ES",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 525034
+ },
+ {
+  "name": "Ad-Darb al-Ahmar",
+  "ar": "Ad-Darb al-Aḥmar",
+  "code": "DA",
+  "hasc": "EG.QH.DA",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 60488
+ },
+ {
+  "name": "Al-Azbakiyah",
+  "ar": "Al-Azbakiyah",
+  "code": "AZ",
+  "hasc": "EG.QH.AZ",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 28033
+ },
+ {
+  "name": "Al-Basatin",
+  "ar": "Al-Basātīn",
+  "code": "BT",
+  "hasc": "EG.QH.BT",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 822513
+ },
+ {
+  "name": "Al-Jamaliyah",
+  "ar": "Al-Jamāliyah",
+  "code": "GA",
+  "hasc": "EG.QH.GA",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 49834
+ },
+ {
+  "name": "Al-Khalifa",
+  "ar": "Al-Khalīfa",
+  "code": "KH",
+  "hasc": "EG.QH.KH",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 239549
+ },
+ {
+  "name": "Al-Ma'adi",
+  "ar": "Al-Ma'ādī",
+  "code": "MD",
+  "hasc": "EG.QH.MD",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 78122
+ },
+ {
+  "name": "Al-Marj",
+  "ar": "Al-Marj",
+  "code": "MR",
+  "hasc": "EG.QH.MR",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 507035
+ },
+ {
+  "name": "Al-Matariyah",
+  "ar": "Al-Maṭariyah",
+  "code": "MT",
+  "hasc": "EG.QH.MT",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 498663
+ },
+ {
+  "name": "Al-Muski",
+  "ar": "Al-Mūskī",
+  "code": "MO",
+  "hasc": "EG.QH.MO",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 22294
+ },
+ {
+  "name": "Al-Waili",
+  "ar": "Al-Wailī",
+  "code": "WA",
+  "hasc": "EG.QH.WA",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 77649
+ },
+ {
+  "name": "An-Nuzhah",
+  "ar": "An-Nuzhah",
+  "code": "NO",
+  "hasc": "EG.QH.NO",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 161946
+ },
+ {
+  "name": "Ancient Cairo",
+  "ar": "Miṣr al-Qadīmah",
+  "code": "AC",
+  "hasc": "EG.QH.AC",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 217390
+ },
+ {
+  "name": "As-Sajil",
+  "ar": "As-Sājil",
+  "code": "SL",
+  "hasc": "EG.QH.SL",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 305322
+ },
+ {
+  "name": "As-Salam",
+  "ar": "As-Salām",
+  "code": "SM",
+  "hasc": "EG.QH.SM",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 548458
+ },
+ {
+  "name": "As-Sayidah Zaynab",
+  "ar": "As-Sayidah Zaynab",
+  "code": "EZ",
+  "hasc": "EG.QH.EZ",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 132249
+ },
+ {
+  "name": "Ash-Sharabiyah",
+  "ar": "Ash-Sharābiyah",
+  "code": "SB",
+  "hasc": "EG.QH.SB",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 215595
+ },
+ {
+  "name": "Ash-Shruq",
+  "ar": "Ash-Shrūq",
+  "code": "SR",
+  "hasc": "EG.QH.SR",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 22570
+ },
+ {
+  "name": "At-Tebin",
+  "ar": "At-Tebīn",
+  "code": "TB",
+  "hasc": "EG.QH.TB",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 68897
+ },
+ {
+  "name": "Az-Zahir",
+  "ar": "Aẓ-Ẓāhir",
+  "code": "ZA",
+  "hasc": "EG.QH.ZA",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 64009
+ },
+ {
+  "name": "Az-Zamalik",
+  "ar": "Az-Zamālik",
+  "code": "ZM",
+  "hasc": "EG.QH.ZM",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 17365
+ },
+ {
+  "name": "Az-Zawiyah al-Hamra'",
+  "ar": "Az-Zāwiyah al-Ḥamrā'",
+  "code": "ZK",
+  "hasc": "EG.QH.ZK",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 315465
+ },
+ {
+  "name": "Az-Zaytun",
+  "ar": "Az-Zaytūn",
+  "code": "ZY",
+  "hasc": "EG.QH.ZY",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 322317
+ },
+ {
+  "name": "Bab ash-Sha'riyah",
+  "ar": "Bab ash-Sha'riyah",
+  "code": "BE",
+  "hasc": "EG.QH.BE",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 54084
+ },
+ {
+  "name": "Badr",
+  "ar": "Badr",
+  "code": "BC",
+  "hasc": "EG.QH.BC",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 17158
+ },
+ {
+  "name": "Bulaq",
+  "ar": "Būlāq",
+  "code": "BO",
+  "hasc": "EG.QH.BO",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 62470
+ },
+ {
+  "name": "Fifteenth of May City",
+  "ar": "15 Māyū",
+  "code": "FM",
+  "hasc": "EG.QH.FM",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 90740
+ },
+ {
+  "name": "Hada'iq al-Qubbah",
+  "ar": "Hada'iq al-Qubbah",
+  "code": "QB",
+  "hasc": "EG.QH.QB",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 289758
+ },
+ {
+  "name": "Heliopolis",
+  "ar": "Miṣr al-Jādidah",
+  "code": "HP",
+  "hasc": "EG.QH.HP",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 113611
+ },
+ {
+  "name": "Helwan",
+  "ar": "Ḥulwān",
+  "code": "HW",
+  "hasc": "EG.QH.HW",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 649571
+ },
+ {
+  "name": "Monshat Nasr",
+  "ar": "Monshat Nāṣr",
+  "code": "MN",
+  "hasc": "EG.QH.MN",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 262050
+ },
+ {
+  "name": "Nasr City 1",
+  "ar": "Madīnat an-Naṣr 1",
+  "code": "NC",
+  "hasc": "EG.QH.NC",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 501597
+ },
+ {
+  "name": "Nasr City 2",
+  "ar": "Madīnat an-Naṣr 2",
+  "code": "NS",
+  "hasc": "EG.QH.NS",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 75917
+ },
+ {
+  "name": "New Cairo 1",
+  "ar": "Al-Qāhirah al-Jadīdah 1",
+  "code": "CF",
+  "hasc": "EG.QH.CF",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 27990
+ },
+ {
+  "name": "New Cairo 2",
+  "ar": "Al-Qāhirah al-Jadīdah 2",
+  "code": "CS",
+  "hasc": "EG.QH.CS",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 40005
+ },
+ {
+  "name": "New Cairo 3",
+  "ar": "Al-Qāhirah al-Jadīdah 3",
+  "code": "CT",
+  "hasc": "EG.QH.CT",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 54344
+ },
+ {
+  "name": "Qasr an-Nil",
+  "ar": "Qaṣr an-Nīl",
+  "code": "KN",
+  "hasc": "EG.QH.KN",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 10035
+ },
+ {
+  "name": "Rud al-Faraj",
+  "ar": "Rūd al-Faraj",
+  "code": "RF",
+  "hasc": "EG.QH.RF",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 144510
+ },
+ {
+  "name": "Shubra",
+  "ar": "Shubrā",
+  "code": "SH",
+  "hasc": "EG.QH.SH",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 71118
+ },
+ {
+  "name": "Turah",
+  "ar": "Ṭurah",
+  "code": "TO",
+  "hasc": "EG.QH.TO",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "qism",
+  "pop": 94107
+ },
+ {
+  "name": "Unorganized in Cairo",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.QH.UO",
+  "govCode": "QH",
+  "gov": "cairo",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Aja",
+  "ar": "Ajā",
+  "code": "AG",
+  "hasc": "EG.DQ.AG",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 401865
+ },
+ {
+  "name": "Al-Jamaliyah",
+  "ar": "Al-Jamāliyah",
+  "code": "GA",
+  "hasc": "EG.DQ.GA",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 83529
+ },
+ {
+  "name": "Al-Mansurah",
+  "ar": "Al-Manṣūrah",
+  "code": "MA",
+  "hasc": "EG.DQ.MA",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 450700
+ },
+ {
+  "name": "Al-Mansurah 1",
+  "ar": "Al-Manṣūrah 1",
+  "code": "MF",
+  "hasc": "EG.DQ.MF",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "qism",
+  "pop": 244665
+ },
+ {
+  "name": "Al-Mansurah 2",
+  "ar": "Al-Manṣūrah 2",
+  "code": "MK",
+  "hasc": "EG.DQ.MK",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "qism",
+  "pop": 194683
+ },
+ {
+  "name": "Al-Manzilah",
+  "ar": "Al-Manzilah",
+  "code": "MZ",
+  "hasc": "EG.DQ.MZ",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 260888
+ },
+ {
+  "name": "Al-Matariyah",
+  "ar": "Al-Maṭariyah",
+  "code": "MT",
+  "hasc": "EG.DQ.MT",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 125770
+ },
+ {
+  "name": "As-Sinbillawayn",
+  "ar": "As-Sinbillāwayn",
+  "code": "SE",
+  "hasc": "EG.DQ.SE",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 450103
+ },
+ {
+  "name": "Bani Ubayd",
+  "ar": "Banī Ubayd",
+  "code": "PA",
+  "hasc": "EG.DQ.PA",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 102016
+ },
+ {
+  "name": "Bilqas",
+  "ar": "Bilqās",
+  "code": "BL",
+  "hasc": "EG.DQ.BL",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 424189
+ },
+ {
+  "name": "Dikirnis",
+  "ar": "Dikirnis",
+  "code": "DE",
+  "hasc": "EG.DQ.DE",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 279714
+ },
+ {
+  "name": "Jamasah",
+  "ar": "Jamaṣah",
+  "code": "GM",
+  "hasc": "EG.DQ.GM",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "qism",
+  "pop": 2074
+ },
+ {
+  "name": "Mahalat Dimnah",
+  "ar": "Maḥalat Dimnah",
+  "code": "MD",
+  "hasc": "EG.DQ.MD",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 46116
+ },
+ {
+  "name": "Minyat an-Nasr",
+  "ar": "Minyat an-Naṣr",
+  "code": "MN",
+  "hasc": "EG.DQ.MN",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 230452
+ },
+ {
+  "name": "Mit Ghamr",
+  "ar": "Mīt Ghamr",
+  "code": "MG",
+  "hasc": "EG.DQ.MG",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "qism",
+  "pop": 116593
+ },
+ {
+  "name": "Mit Ghamr",
+  "ar": "Mīt Ghamr",
+  "code": "MC",
+  "hasc": "EG.DQ.MC",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 517209
+ },
+ {
+  "name": "Mit Salsil",
+  "ar": "Mīt Salsīl",
+  "code": "MS",
+  "hasc": "EG.DQ.MS",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 56129
+ },
+ {
+  "name": "Nabaruh",
+  "ar": "Nabarūh",
+  "code": "NA",
+  "hasc": "EG.DQ.NA",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 219048
+ },
+ {
+  "name": "Shirbin",
+  "ar": "Shirbīn",
+  "code": "SH",
+  "hasc": "EG.DQ.SH",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 336413
+ },
+ {
+  "name": "Talkha",
+  "ar": "Ṭalkhā",
+  "code": "TA",
+  "hasc": "EG.DQ.TA",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 306195
+ },
+ {
+  "name": "Timay al-Imdid",
+  "ar": "Timay al-Imdīd",
+  "code": "TM",
+  "hasc": "EG.DQ.TM",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "markaz",
+  "pop": 141646
+ },
+ {
+  "name": "Unorganized in Ad Daqahliyah",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.DQ.UO",
+  "govCode": "DQ",
+  "gov": "dakahlia",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Az-Zarqa'",
+  "ar": "Az-Zarqā'",
+  "code": "ZR",
+  "hasc": "EG.DT.ZR",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "markaz",
+  "pop": 122713
+ },
+ {
+  "name": "Damietta",
+  "ar": "Dumyāṭ",
+  "code": "DO",
+  "hasc": "EG.DT.DO",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "markaz",
+  "pop": 237373
+ },
+ {
+  "name": "Damietta 1",
+  "ar": "Dumyāṭ 1",
+  "code": "DA",
+  "hasc": "EG.DT.DA",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "qism",
+  "pop": 77295
+ },
+ {
+  "name": "Damietta 2",
+  "ar": "Dumyāṭ 2",
+  "code": "DS",
+  "hasc": "EG.DT.DS",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "qism",
+  "pop": 129369
+ },
+ {
+  "name": "Faraskur",
+  "ar": "Fāraskūr",
+  "code": "FA",
+  "hasc": "EG.DT.FA",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "markaz",
+  "pop": 200432
+ },
+ {
+  "name": "Kafr Sa'd",
+  "ar": "Kafr Sa'd",
+  "code": "KS",
+  "hasc": "EG.DT.KS",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "markaz",
+  "pop": 291138
+ },
+ {
+  "name": "New Damietta City",
+  "ar": "Madīnat Dumyāṭ al-Jadīdah",
+  "code": "DJ",
+  "hasc": "EG.DT.DJ",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "qism",
+  "pop": 27028
+ },
+ {
+  "name": "Ra's al-Bar",
+  "ar": "Ra's al-Bar",
+  "code": "RB",
+  "hasc": "EG.DT.RB",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "qism",
+  "pop": 11991
+ },
+ {
+  "name": "Unorganized in Damietta",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.DT.UO",
+  "govCode": "DT",
+  "gov": "damietta",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-Fayyum",
+  "ar": "Al-Fayyūm",
+  "code": "FK",
+  "hasc": "EG.FY.FK",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "qism",
+  "pop": 315940
+ },
+ {
+  "name": "Al-Fayyum",
+  "ar": "Al-Fayyūm",
+  "code": "FM",
+  "hasc": "EG.FY.FM",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 380681
+ },
+ {
+  "name": "Ibshaway",
+  "ar": "Ibshawāy",
+  "code": "AB",
+  "hasc": "EG.FY.AB",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 294676
+ },
+ {
+  "name": "Itsa",
+  "ar": "Iṭsā",
+  "code": "AT",
+  "hasc": "EG.FY.AT",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 496669
+ },
+ {
+  "name": "New al-Fayyum City",
+  "ar": "Madīnat al-Fayyūm al-Jadīdah",
+  "code": "FJ",
+  "hasc": "EG.FY.FJ",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "new city",
+  "pop": 0
+ },
+ {
+  "name": "Sinnuris",
+  "ar": "Sinnūris",
+  "code": "SN",
+  "hasc": "EG.FY.SN",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 431721
+ },
+ {
+  "name": "Tamiyah",
+  "ar": "Ṭāmiyah",
+  "code": "TA",
+  "hasc": "EG.FY.TA",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 314511
+ },
+ {
+  "name": "Unorganized in Al Fayyum",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.FY.UO",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Yusuf as-Sidiq",
+  "ar": "Yūsuf aṣ-Ṣidīq",
+  "code": "US",
+  "hasc": "EG.FY.US",
+  "govCode": "FY",
+  "gov": "faiyum",
+  "type": "markaz",
+  "pop": 276829
+ },
+ {
+  "name": "Al-Mahallah al-Kubra",
+  "ar": "Al-Maḥallah al-Kubrā",
+  "code": "MK",
+  "hasc": "EG.GH.MK",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 589540
+ },
+ {
+  "name": "Al-Mahallah al-Kubra 1",
+  "ar": "Al-Maḥallah al-Kubrā 1",
+  "code": "MF",
+  "hasc": "EG.GH.MF",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "qism",
+  "pop": 212067
+ },
+ {
+  "name": "Al-Mahallah al-Kubra 2",
+  "ar": "Al-Maḥallah al-Kubrā 2",
+  "code": "MS",
+  "hasc": "EG.GH.MS",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "qism",
+  "pop": 230891
+ },
+ {
+  "name": "As-Santah",
+  "ar": "As-Sanṭah",
+  "code": "SA",
+  "hasc": "EG.GH.SA",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 371494
+ },
+ {
+  "name": "Basyun",
+  "ar": "Basyūn",
+  "code": "BA",
+  "hasc": "EG.GH.BA",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 243141
+ },
+ {
+  "name": "Kafr az-Zayyat",
+  "ar": "Kafr az-Zayyāt",
+  "code": "KZ",
+  "hasc": "EG.GH.KZ",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 379219
+ },
+ {
+  "name": "Qutur",
+  "ar": "Quṭūr",
+  "code": "KA",
+  "hasc": "EG.GH.KA",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 279516
+ },
+ {
+  "name": "Samannud",
+  "ar": "Samannūd",
+  "code": "SM",
+  "hasc": "EG.GH.SM",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 298166
+ },
+ {
+  "name": "Tanta",
+  "ar": "Ṭanṭā",
+  "code": "TA",
+  "hasc": "EG.GH.TA",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 538575
+ },
+ {
+  "name": "Tanta 1",
+  "ar": "Ṭanṭā 1",
+  "code": "TF",
+  "hasc": "EG.GH.TF",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "qism",
+  "pop": 208579
+ },
+ {
+  "name": "Tanta 2",
+  "ar": "Ṭanṭā 2",
+  "code": "TS",
+  "hasc": "EG.GH.TS",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "qism",
+  "pop": 214275
+ },
+ {
+  "name": "Zifta",
+  "ar": "Ziftā",
+  "code": "ZE",
+  "hasc": "EG.GH.ZE",
+  "govCode": "GH",
+  "gov": "gharbia",
+  "type": "markaz",
+  "pop": 445857
+ },
+ {
+  "name": "Ad-Duqi",
+  "ar": "Ad-Duqī",
+  "code": "DO",
+  "hasc": "EG.JZ.DO",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 93834
+ },
+ {
+  "name": "Al-'Ajuzah",
+  "ar": "Al-'Ajūzah",
+  "code": "AG",
+  "hasc": "EG.JZ.AG",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 160003
+ },
+ {
+  "name": "Al-'Ayyat",
+  "ar": "Al-'Ayyāṭ",
+  "code": "AY",
+  "hasc": "EG.JZ.AY",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 352317
+ },
+ {
+  "name": "Al-'Umraniyah",
+  "ar": "Al-'Umrāniyah",
+  "code": "AM",
+  "hasc": "EG.JZ.AM",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 726384
+ },
+ {
+  "name": "Al-Badrashayn",
+  "ar": "Al-Badrashayn",
+  "code": "BS",
+  "hasc": "EG.JZ.BS",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 383610
+ },
+ {
+  "name": "Al-Hawamidiyah",
+  "ar": "Al-Ḥawāmidiyah",
+  "code": "HA",
+  "hasc": "EG.JZ.HA",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 140408
+ },
+ {
+  "name": "Al-Wahat al-Bahariyah",
+  "ar": "Al-Wāḥāt al-Baḥariyah",
+  "code": "WB",
+  "hasc": "EG.JZ.WB",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 33344
+ },
+ {
+  "name": "Al-Warraq",
+  "ar": "Al-Warrāq",
+  "code": "WR",
+  "hasc": "EG.JZ.WR",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 509129
+ },
+ {
+  "name": "As-Saff",
+  "ar": "Aṣ-Ṣaff",
+  "code": "SA",
+  "hasc": "EG.JZ.SA",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 302804
+ },
+ {
+  "name": "Atfih",
+  "ar": "Aṭfīḥ",
+  "code": "AT",
+  "hasc": "EG.JZ.AT",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 266970
+ },
+ {
+  "name": "Awsim",
+  "ar": "Awsīm",
+  "code": "OS",
+  "hasc": "EG.JZ.OS",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 275059
+ },
+ {
+  "name": "Bulaq al-Dakrur",
+  "ar": "Būlāq al-Dakrūr",
+  "code": "BD",
+  "hasc": "EG.JZ.BD",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 569227
+ },
+ {
+  "name": "Giza",
+  "ar": "Al-Jīzah",
+  "code": "GK",
+  "hasc": "EG.JZ.GK",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 251596
+ },
+ {
+  "name": "Giza",
+  "ar": "Al-Jīzah",
+  "code": "GM",
+  "hasc": "EG.JZ.GM",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 241506
+ },
+ {
+  "name": "Imbabah",
+  "ar": "Imbābah",
+  "code": "EK",
+  "hasc": "EG.JZ.EK",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 598882
+ },
+ {
+  "name": "Imbabah",
+  "ar": "Imbābah",
+  "code": "EM",
+  "hasc": "EG.JZ.EM",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 391363
+ },
+ {
+  "name": "Kirdasah",
+  "ar": "Kirdāsah",
+  "code": "KM",
+  "hasc": "EG.JZ.KM",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "markaz",
+  "pop": 511446
+ },
+ {
+  "name": "Pyramids",
+  "ar": "Al-Ahrām",
+  "code": "PY",
+  "hasc": "EG.JZ.PY",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 302922
+ },
+ {
+  "name": "Sheikh Zayed",
+  "ar": "Ash-Shaykh Zāyed",
+  "code": "SZ",
+  "hasc": "EG.JZ.SZ",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 29422
+ },
+ {
+  "name": "Sixth of October 1 City",
+  "ar": "Madīnat Sittah Uktūbar 1",
+  "code": "SO",
+  "hasc": "EG.JZ.SO",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 38791
+ },
+ {
+  "name": "Sixth of October 2 City",
+  "ar": "Madīnat Sittah Uktūbar 2",
+  "code": "SS",
+  "hasc": "EG.JZ.SS",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "qism",
+  "pop": 115302
+ },
+ {
+  "name": "Unorganized in Giza",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.JZ.UO",
+  "govCode": "JZ",
+  "gov": "giza",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-Qantarah",
+  "ar": "Al-Qantarah",
+  "code": "KN",
+  "hasc": "EG.IS.KN",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "markaz",
+  "pop": 105266
+ },
+ {
+  "name": "Al-Qantarah ash-Sharqiyah",
+  "ar": "Al-Qantarah ash-Sharqiyah",
+  "code": "EK",
+  "hasc": "EG.IS.EK",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "qism",
+  "pop": 42197
+ },
+ {
+  "name": "At-Tall al-Kabir",
+  "ar": "At-Tall al-Kabīr",
+  "code": "TE",
+  "hasc": "EG.IS.TE",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "markaz",
+  "pop": 152204
+ },
+ {
+  "name": "Fa'id",
+  "ar": "Fa'id",
+  "code": "FA",
+  "hasc": "EG.IS.FA",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "markaz",
+  "pop": 109815
+ },
+ {
+  "name": "Ismailia",
+  "ar": "Al-Ismā'īliyah",
+  "code": "IM",
+  "hasc": "EG.IS.IM",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "markaz",
+  "pop": 250340
+ },
+ {
+  "name": "Ismailia 1",
+  "ar": "Al-Ismā'īliyah 1",
+  "code": "IF",
+  "hasc": "EG.IS.IF",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "qism",
+  "pop": 31903
+ },
+ {
+  "name": "Ismailia 2",
+  "ar": "Al-Ismā'īliyah 2",
+  "code": "IS",
+  "hasc": "EG.IS.IS",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "qism",
+  "pop": 165731
+ },
+ {
+  "name": "Ismailia 3",
+  "ar": "Al-Ismā'īliyah 3",
+  "code": "IT",
+  "hasc": "EG.IS.IT",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "qism",
+  "pop": 95550
+ },
+ {
+  "name": "Unorganized in Ismailia",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.IS.UO",
+  "govCode": "IS",
+  "gov": "ismailia",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-Burulus",
+  "ar": "Al-Burulus",
+  "code": "BR",
+  "hasc": "EG.KS.BR",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 177976
+ },
+ {
+  "name": "Al-Hamul",
+  "ar": "Al-Ḥāmūl",
+  "code": "HA",
+  "hasc": "EG.KS.HA",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 249605
+ },
+ {
+  "name": "Ar-Riyad",
+  "ar": "Ar-Riyād",
+  "code": "RE",
+  "hasc": "EG.KS.RE",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 136309
+ },
+ {
+  "name": "Biyala",
+  "ar": "Biyalā",
+  "code": "BE",
+  "hasc": "EG.KS.BE",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 233778
+ },
+ {
+  "name": "Disuq",
+  "ar": "Disūq",
+  "code": "DK",
+  "hasc": "EG.KS.DK",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "qism",
+  "pop": 106827
+ },
+ {
+  "name": "Disuq",
+  "ar": "Disūq",
+  "code": "DM",
+  "hasc": "EG.KS.DM",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 331701
+ },
+ {
+  "name": "Fuwah",
+  "ar": "Fuwah",
+  "code": "FO",
+  "hasc": "EG.KS.FO",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 137735
+ },
+ {
+  "name": "Kafr ash-Shaykh",
+  "ar": "Kafr ash-Shaykh",
+  "code": "KK",
+  "hasc": "EG.KS.KK",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "qism",
+  "pop": 147393
+ },
+ {
+  "name": "Kafr ash-Shaykh",
+  "ar": "Kafr ash-Shaykh",
+  "code": "KM",
+  "hasc": "EG.KS.KM",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 345367
+ },
+ {
+  "name": "Mutubis",
+  "ar": "Muṭūbis",
+  "code": "MO",
+  "hasc": "EG.KS.MO",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 228802
+ },
+ {
+  "name": "Qallin",
+  "ar": "Qallīn",
+  "code": "KE",
+  "hasc": "EG.KS.KE",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 203552
+ },
+ {
+  "name": "Sidi Salim",
+  "ar": "Sīdī Sālim",
+  "code": "SS",
+  "hasc": "EG.KS.SS",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "markaz",
+  "pop": 321163
+ },
+ {
+  "name": "Unorganized in Kafr ash Shaykh",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.KS.UO",
+  "govCode": "KS",
+  "gov": "kafr-el-sheikh",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Armant",
+  "ar": "Armant",
+  "code": "AR",
+  "hasc": "EG.UQ.AR",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "markaz",
+  "pop": 159809
+ },
+ {
+  "name": "Isna",
+  "ar": "Isnā",
+  "code": "IS",
+  "hasc": "EG.UQ.IS",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "markaz",
+  "pop": 341908
+ },
+ {
+  "name": "Luxor",
+  "ar": "Al-Uqṣur",
+  "code": "UK",
+  "hasc": "EG.UQ.UK",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "qism",
+  "pop": 202232
+ },
+ {
+  "name": "Luxor",
+  "ar": "Al-Uqṣur",
+  "code": "UM",
+  "hasc": "EG.UQ.UM",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "markaz",
+  "pop": 198858
+ },
+ {
+  "name": "Tibah Police Dept.",
+  "ar": "Shurṭah Ṭībah",
+  "code": "TS",
+  "hasc": "EG.UQ.TS",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "markaz",
+  "pop": 56196
+ },
+ {
+  "name": "Unorganized in Luxor",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.UQ.UO",
+  "govCode": "UQ",
+  "gov": "luxor",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Ad-Dab'ah",
+  "ar": "Aḍ-Ḍab'ah",
+  "code": "DA",
+  "hasc": "EG.MT.DA",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 39178
+ },
+ {
+  "name": "Al-Hammam",
+  "ar": "Al-Ḥammām",
+  "code": "HA",
+  "hasc": "EG.MT.HA",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 56401
+ },
+ {
+  "name": "As-Salum",
+  "ar": "As-Salūm",
+  "code": "SA",
+  "hasc": "EG.MT.SA",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 12750
+ },
+ {
+  "name": "Marina al-'Alamayn as-Siyahiyah",
+  "ar": "Mārīnā al-'Alamayn as-Siyāḥiyah",
+  "code": "AL",
+  "hasc": "EG.MT.AL",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 52
+ },
+ {
+  "name": "Marsa Matruh",
+  "ar": "Marsā Maṭrūḥ",
+  "code": "MM",
+  "hasc": "EG.MT.MM",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 159315
+ },
+ {
+  "name": "North Coast",
+  "ar": "As-Sāḥal ash-Shamāli",
+  "code": "NC",
+  "hasc": "EG.MT.NC",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 536
+ },
+ {
+  "name": "Sidi Barrani",
+  "ar": "Sīdī Barrānī",
+  "code": "SB",
+  "hasc": "EG.MT.SB",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 33456
+ },
+ {
+  "name": "Siwa",
+  "ar": "Sīwa",
+  "code": "SI",
+  "hasc": "EG.MT.SI",
+  "govCode": "MT",
+  "gov": "matrouh",
+  "type": "qism",
+  "pop": 21693
+ },
+ {
+  "name": "Abu Qurqas",
+  "ar": "Abū Qurqās",
+  "code": "AK",
+  "hasc": "EG.MN.AK",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 467716
+ },
+ {
+  "name": "Al-'Idwah",
+  "ar": "Al-'Idwah",
+  "code": "AD",
+  "hasc": "EG.MN.AD",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 206962
+ },
+ {
+  "name": "Al-Minya",
+  "ar": "Al-Minyā",
+  "code": "MK",
+  "hasc": "EG.MN.MK",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "qism",
+  "pop": 236043
+ },
+ {
+  "name": "Al-Minya",
+  "ar": "Al-Minyā",
+  "code": "MM",
+  "hasc": "EG.MN.MM",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 523516
+ },
+ {
+  "name": "Bani Mazar",
+  "ar": "Banī Mazār",
+  "code": "BM",
+  "hasc": "EG.MN.BM",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 463509
+ },
+ {
+  "name": "Dayr Mawas",
+  "ar": "Dayr Mawās",
+  "code": "DM",
+  "hasc": "EG.MN.DM",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 300379
+ },
+ {
+  "name": "Maghaghah",
+  "ar": "Maghāghah",
+  "code": "MG",
+  "hasc": "EG.MN.MG",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 435239
+ },
+ {
+  "name": "Mallawi",
+  "ar": "Mallawī",
+  "code": "ML",
+  "hasc": "EG.MN.ML",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "qism",
+  "pop": 139929
+ },
+ {
+  "name": "Mallawi",
+  "ar": "Mallawī",
+  "code": "MS",
+  "hasc": "EG.MN.MS",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 562841
+ },
+ {
+  "name": "Matay",
+  "ar": "Maṭāy",
+  "code": "MT",
+  "hasc": "EG.MN.MT",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 238824
+ },
+ {
+  "name": "New Minya City",
+  "ar": "Madīnat al-Minyā al-Jadīdah",
+  "code": "MJ",
+  "hasc": "EG.MN.MJ",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "new city",
+  "pop": 4567
+ },
+ {
+  "name": "Samalut",
+  "ar": "Samālūṭ",
+  "code": "SA",
+  "hasc": "EG.MN.SA",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "markaz",
+  "pop": 586774
+ },
+ {
+  "name": "Unorganized in Al Minya",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.MN.UO",
+  "govCode": "MN",
+  "gov": "minya",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-Bajur",
+  "ar": "Al-Bājūr",
+  "code": "BA",
+  "hasc": "EG.MF.BA",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 305923
+ },
+ {
+  "name": "Ash-Shuhada",
+  "ar": "Ash-Shuhadā",
+  "code": "SH",
+  "hasc": "EG.MF.SH",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 253881
+ },
+ {
+  "name": "Ashmun",
+  "ar": "Ashmūn",
+  "code": "AS",
+  "hasc": "EG.MF.AS",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 639105
+ },
+ {
+  "name": "Birkat as-Sab'",
+  "ar": "Birkat as-Sab'",
+  "code": "BS",
+  "hasc": "EG.MF.BS",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 239291
+ },
+ {
+  "name": "Minuf",
+  "ar": "Minūf",
+  "code": "MK",
+  "hasc": "EG.MF.MK",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "qism",
+  "pop": 89262
+ },
+ {
+  "name": "Minuf",
+  "ar": "Minūf",
+  "code": "MM",
+  "hasc": "EG.MF.MM",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 336129
+ },
+ {
+  "name": "Quwaysina",
+  "ar": "Quwaysinā",
+  "code": "KE",
+  "hasc": "EG.MF.KE",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 382457
+ },
+ {
+  "name": "Sadat City",
+  "ar": "Madīnat as-Sādāt",
+  "code": "EC",
+  "hasc": "EG.MF.EC",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 143075
+ },
+ {
+  "name": "Shibin al-Kawm",
+  "ar": "Shibīn al-Kawm",
+  "code": "SK",
+  "hasc": "EG.MF.SK",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "qism",
+  "pop": 177112
+ },
+ {
+  "name": "Shibin al-Kawm",
+  "ar": "Shibīn al-Kawm",
+  "code": "SM",
+  "hasc": "EG.MF.SM",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 352396
+ },
+ {
+  "name": "Sirs al-Layyanah",
+  "ar": "Sirs al-Layyānah",
+  "code": "SE",
+  "hasc": "EG.MF.SE",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "qism",
+  "pop": 52653
+ },
+ {
+  "name": "Tala",
+  "ar": "Talā",
+  "code": "TA",
+  "hasc": "EG.MF.TA",
+  "govCode": "MF",
+  "gov": "monufia",
+  "type": "markaz",
+  "pop": 299147
+ },
+ {
+  "name": "Al-Wahat al-Kharijah",
+  "ar": "Al-Wāḥāt al-Khārijah",
+  "code": "WK",
+  "hasc": "EG.WJ.WK",
+  "govCode": "WJ",
+  "gov": "new-valley",
+  "type": "qism",
+  "pop": 74489
+ },
+ {
+  "name": "Baris Shurtah",
+  "ar": "Shurṭah Bārīs",
+  "code": "PP",
+  "hasc": "EG.WJ.PP",
+  "govCode": "WJ",
+  "gov": "new-valley",
+  "type": "markaz",
+  "pop": 10616
+ },
+ {
+  "name": "Shurtah al-Dakhlah",
+  "ar": "Shurṭah al-Dākhlah",
+  "code": "WD",
+  "hasc": "EG.WJ.WD",
+  "govCode": "WJ",
+  "gov": "new-valley",
+  "type": "markaz",
+  "pop": 80228
+ },
+ {
+  "name": "Shurtah al-Farafirah",
+  "ar": "Shurṭah al-Farāfirah",
+  "code": "FA",
+  "hasc": "EG.WJ.FA",
+  "govCode": "WJ",
+  "gov": "new-valley",
+  "type": "markaz",
+  "pop": 21930
+ },
+ {
+  "name": "Al-'Arish 1",
+  "ar": "Al-'Arīsh 1",
+  "code": "FI",
+  "hasc": "EG.SS.FI",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 41177
+ },
+ {
+  "name": "Al-'Arish 2",
+  "ar": "Al-'Arīsh 2",
+  "code": "SE",
+  "hasc": "EG.SS.SE",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 48060
+ },
+ {
+  "name": "Al-'Arish 3",
+  "ar": "Al-'Arīsh 3",
+  "code": "TH",
+  "hasc": "EG.SS.TH",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 32255
+ },
+ {
+  "name": "Al-'Arish 4",
+  "ar": "Al-'Arīsh 4",
+  "code": "FO",
+  "hasc": "EG.SS.FO",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 20006
+ },
+ {
+  "name": "Al-Hasanah",
+  "ar": "Al-Ḥasanah",
+  "code": "HA",
+  "hasc": "EG.SS.HA",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 13835
+ },
+ {
+  "name": "Bir al-'Abd",
+  "ar": "Bir al-'Abd",
+  "code": "BA",
+  "hasc": "EG.SS.BA",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 33788
+ },
+ {
+  "name": "Nakhl",
+  "ar": "Nakhl",
+  "code": "NK",
+  "hasc": "EG.SS.NK",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 11023
+ },
+ {
+  "name": "Rafah",
+  "ar": "Rafaḥ",
+  "code": "RF",
+  "hasc": "EG.SS.RF",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 58615
+ },
+ {
+  "name": "Sheikh Zawid",
+  "ar": "Ash-Shaykh Zawīd",
+  "code": "SZ",
+  "hasc": "EG.SS.SZ",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 45696
+ },
+ {
+  "name": "Shurtah Rumanah",
+  "ar": "Shurṭah Rumānah",
+  "code": "RM",
+  "hasc": "EG.SS.RM",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 29545
+ },
+ {
+  "name": "Shurtah al-Qasimah",
+  "ar": "Shurṭah al-Qasīmah",
+  "code": "KA",
+  "hasc": "EG.SS.KA",
+  "govCode": "SS",
+  "gov": "north-sinai",
+  "type": "qism",
+  "pop": 9681
+ },
+ {
+  "name": "Ad-Dawahy",
+  "ar": "Aḍ-Ḍawāḥy",
+  "code": "DA",
+  "hasc": "EG.BS.DA",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 99994
+ },
+ {
+  "name": "Al-'Arab",
+  "ar": "Al-'Arab",
+  "code": "AR",
+  "hasc": "EG.BS.AR",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 46977
+ },
+ {
+  "name": "Al-Manakh",
+  "ar": "Al-Manākh",
+  "code": "MN",
+  "hasc": "EG.BS.MN",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 61346
+ },
+ {
+  "name": "Al-Manasrah",
+  "ar": "Al-Manāṣrah",
+  "code": "MA",
+  "hasc": "EG.BS.MA",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 2679
+ },
+ {
+  "name": "Ash-Sharq",
+  "ar": "Ash-Sharq",
+  "code": "SH",
+  "hasc": "EG.BS.SH",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 29103
+ },
+ {
+  "name": "Az-Zohur",
+  "ar": "Az-Zohūr",
+  "code": "ZE",
+  "hasc": "EG.BS.ZE",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 208519
+ },
+ {
+  "name": "Mubarak - Sharq at-Tafri'tah",
+  "ar": "Mubārak - Sharq at-Tafrī'tah",
+  "code": "EM",
+  "hasc": "EG.BS.EM",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 2570
+ },
+ {
+  "name": "Port Fuad",
+  "ar": "Būr Fuād",
+  "code": "PK",
+  "hasc": "EG.BS.PK",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 66379
+ },
+ {
+  "name": "Port Fuad 2",
+  "ar": "Būr Fuād 2",
+  "code": "PM",
+  "hasc": "EG.BS.PM",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 6719
+ },
+ {
+  "name": "Port Sa'id Police Dept.",
+  "ar": "Idārah Shurṭah Mīnā' Būr Sa'īd",
+  "code": "PS",
+  "hasc": "EG.BS.PS",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "police",
+  "pop": 0
+ },
+ {
+  "name": "Southern 1",
+  "ar": "Al-Janūb",
+  "code": "JB",
+  "hasc": "EG.BS.JB",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 24265
+ },
+ {
+  "name": "Southern 2",
+  "ar": "Al-Janūb 2",
+  "code": "SO",
+  "hasc": "EG.BS.SO",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "qism",
+  "pop": 22052
+ },
+ {
+  "name": "Unorganized in Bur Sa'id",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.BS.UO",
+  "govCode": "BS",
+  "gov": "port-said",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-'Ubur",
+  "ar": "Al-'Ubūr",
+  "code": "AB",
+  "hasc": "EG.QL.AB",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 43600
+ },
+ {
+  "name": "Al-Khankah",
+  "ar": "Al-Khānkah",
+  "code": "KH",
+  "hasc": "EG.QL.KH",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 436091
+ },
+ {
+  "name": "Al-Khusus",
+  "ar": "Al-Khuṣūṣ",
+  "code": "HS",
+  "hasc": "EG.QL.HS",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 291242
+ },
+ {
+  "name": "Al-Qanatir al-Khayriyah",
+  "ar": "Al-Qanāṭir al-Khayriyah",
+  "code": "KN",
+  "hasc": "EG.QL.KN",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 383102
+ },
+ {
+  "name": "Banha",
+  "ar": "Banhā",
+  "code": "BK",
+  "hasc": "EG.QL.BK",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 157701
+ },
+ {
+  "name": "Banha",
+  "ar": "Banhā",
+  "code": "BM",
+  "hasc": "EG.QL.BM",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 376175
+ },
+ {
+  "name": "Kafr Shukr",
+  "ar": "Kafr Shukr",
+  "code": "KS",
+  "hasc": "EG.QL.KS",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 148351
+ },
+ {
+  "name": "Qaha",
+  "ar": "Qahā",
+  "code": "KA",
+  "hasc": "EG.QL.KA",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 35655
+ },
+ {
+  "name": "Qalyub",
+  "ar": "Qalyūb",
+  "code": "KK",
+  "hasc": "EG.QL.KK",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 107303
+ },
+ {
+  "name": "Qalyub",
+  "ar": "Qalyūb",
+  "code": "KM",
+  "hasc": "EG.QL.KM",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 365892
+ },
+ {
+  "name": "Shibin al-Qanatir",
+  "ar": "Sibīn al-Qanāṭir",
+  "code": "SK",
+  "hasc": "EG.QL.SK",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 423783
+ },
+ {
+  "name": "Shubra al-Khaymah 1",
+  "ar": "Shubrā al-Khaymah 1",
+  "code": "SF",
+  "hasc": "EG.QL.SF",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 461689
+ },
+ {
+  "name": "Shubra al-Khaymah 2",
+  "ar": "Shubrā al-Khaymah 2",
+  "code": "SS",
+  "hasc": "EG.QL.SS",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "qism",
+  "pop": 563880
+ },
+ {
+  "name": "Tukh",
+  "ar": "Ṭūkh",
+  "code": "TO",
+  "hasc": "EG.QL.TO",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "markaz",
+  "pop": 457208
+ },
+ {
+  "name": "Unorganized in Al Qalyubiyah",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.QL.UO",
+  "govCode": "QL",
+  "gov": "qalyubia",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Abu Tisht",
+  "ar": "Abū Ṭisht",
+  "code": "AT",
+  "hasc": "EG.QN.AT",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 359443
+ },
+ {
+  "name": "Al-Waqf",
+  "ar": "Al-Waqf",
+  "code": "WA",
+  "hasc": "EG.QN.WA",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 67498
+ },
+ {
+  "name": "Dishna",
+  "ar": "Dishnā",
+  "code": "DS",
+  "hasc": "EG.QN.DS",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 310506
+ },
+ {
+  "name": "Farshut",
+  "ar": "Farshūṭ",
+  "code": "FR",
+  "hasc": "EG.QN.FR",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 145526
+ },
+ {
+  "name": "Naj' Hammadi",
+  "ar": "Naj' Ḥammādī",
+  "code": "NH",
+  "hasc": "EG.QN.NH",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 451891
+ },
+ {
+  "name": "Naqadah",
+  "ar": "Naqādah",
+  "code": "NE",
+  "hasc": "EG.QN.NE",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 136668
+ },
+ {
+  "name": "New Qina City",
+  "ar": "Madīnat Qinā al-Jadīdah",
+  "code": "QJ",
+  "hasc": "EG.QN.QJ",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "new city",
+  "pop": 0
+ },
+ {
+  "name": "Qift",
+  "ar": "Qifṭ",
+  "code": "QA",
+  "hasc": "EG.QN.QA",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 122279
+ },
+ {
+  "name": "Qina",
+  "ar": "Qinā",
+  "code": "QK",
+  "hasc": "EG.QN.QK",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "qism",
+  "pop": 201191
+ },
+ {
+  "name": "Qina",
+  "ar": "Qinā",
+  "code": "QM",
+  "hasc": "EG.QN.QM",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 343247
+ },
+ {
+  "name": "Qus",
+  "ar": "Qūṣ",
+  "code": "QS",
+  "hasc": "EG.QN.QS",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "markaz",
+  "pop": 361715
+ },
+ {
+  "name": "Unorganized in Qina",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.QN.UO",
+  "govCode": "QN",
+  "gov": "qena",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Al-Ghurdaqah",
+  "ar": "Al-Ghurdaqah",
+  "code": "GA",
+  "hasc": "EG.BA.GA",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 69616
+ },
+ {
+  "name": "Al-Ghurdaqah 2",
+  "ar": "Al-Ghurdaqah",
+  "code": "GS",
+  "hasc": "EG.BA.GS",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 91285
+ },
+ {
+  "name": "Al-Qusayr",
+  "ar": "Al-Quṣayr",
+  "code": "KO",
+  "hasc": "EG.BA.KO",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 35920
+ },
+ {
+  "name": "Ash-Shalatin",
+  "ar": "Ash-Shalātīn",
+  "code": "SH",
+  "hasc": "EG.BA.SH",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 15210
+ },
+ {
+  "name": "Halayib",
+  "ar": "Ḥalāyib",
+  "code": "HA",
+  "hasc": "EG.BA.HA",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 2268
+ },
+ {
+  "name": "Marsa 'Alam",
+  "ar": "Marsa 'Alam",
+  "code": "MA",
+  "hasc": "EG.BA.MA",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 6614
+ },
+ {
+  "name": "Ras Gharib",
+  "ar": "Ras Ghārib",
+  "code": "RG",
+  "hasc": "EG.BA.RG",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 32369
+ },
+ {
+  "name": "Safaja",
+  "ar": "Safājā",
+  "code": "SA",
+  "hasc": "EG.BA.SA",
+  "govCode": "BA",
+  "gov": "red-sea",
+  "type": "qism",
+  "pop": 35379
+ },
+ {
+  "name": "Akhmim",
+  "ar": "Akhmīm",
+  "code": "AK",
+  "hasc": "EG.SJ.AK",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 301294
+ },
+ {
+  "name": "Al-'Usayrat",
+  "ar": "Al-'Usayrāt",
+  "code": "AS",
+  "hasc": "EG.SJ.AS",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 138580
+ },
+ {
+  "name": "Al-Baliyana",
+  "ar": "Al-Baliyanā",
+  "code": "BL",
+  "hasc": "EG.SJ.BL",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 381900
+ },
+ {
+  "name": "Al-Kawtar",
+  "ar": "Al-Kawṭar",
+  "code": "KA",
+  "hasc": "EG.SJ.KA",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "qism",
+  "pop": 3036
+ },
+ {
+  "name": "Al-Manshah",
+  "ar": "Al-Manshāh",
+  "code": "MO",
+  "hasc": "EG.SJ.MO",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 313400
+ },
+ {
+  "name": "Al-Maraghah",
+  "ar": "Al-Marāghah",
+  "code": "MR",
+  "hasc": "EG.SJ.MR",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 303161
+ },
+ {
+  "name": "Dar as-Salam",
+  "ar": "Dar as-Salām",
+  "code": "DS",
+  "hasc": "EG.SJ.DS",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 308281
+ },
+ {
+  "name": "Jirja",
+  "ar": "Jirjā",
+  "code": "GK",
+  "hasc": "EG.SJ.GK",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "qism",
+  "pop": 108007
+ },
+ {
+  "name": "Jirja",
+  "ar": "Jirjā",
+  "code": "GM",
+  "hasc": "EG.SJ.GM",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 263850
+ },
+ {
+  "name": "Juhaynah al-Gharbiyah",
+  "ar": "Juhaynah al-Gharbīyah",
+  "code": "WG",
+  "hasc": "EG.SJ.WG",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 200209
+ },
+ {
+  "name": "New Akhmim City",
+  "ar": "Madīnat Akhmīm al-Jadīdah",
+  "code": "AJ",
+  "hasc": "EG.SJ.AJ",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "new city",
+  "pop": 0
+ },
+ {
+  "name": "New Sawhaj City",
+  "ar": "Madīnat Sawhāj al-Jadīdah",
+  "code": "SJ",
+  "hasc": "EG.SJ.SJ",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "new city",
+  "pop": 57
+ },
+ {
+  "name": "Saqultah",
+  "ar": "Sāqultah",
+  "code": "SA",
+  "hasc": "EG.SJ.SA",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 160809
+ },
+ {
+  "name": "Sawhaj",
+  "ar": "Sawhāj",
+  "code": "SO",
+  "hasc": "EG.SJ.SO",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 397200
+ },
+ {
+  "name": "Sawhaj 1",
+  "ar": "Sawhāj 1",
+  "code": "SF",
+  "hasc": "EG.SJ.SF",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "qism",
+  "pop": 111921
+ },
+ {
+  "name": "Sawhaj 2",
+  "ar": "Sawhāj 2",
+  "code": "SS",
+  "hasc": "EG.SJ.SS",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "qism",
+  "pop": 78211
+ },
+ {
+  "name": "Tahta",
+  "ar": "Ṭahṭā",
+  "code": "TK",
+  "hasc": "EG.SJ.TK",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "qism",
+  "pop": 111867
+ },
+ {
+  "name": "Tahta",
+  "ar": "Ṭahṭā",
+  "code": "TM",
+  "hasc": "EG.SJ.TM",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 244878
+ },
+ {
+  "name": "Tima",
+  "ar": "Ṭimā",
+  "code": "TA",
+  "hasc": "EG.SJ.TA",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "markaz",
+  "pop": 320628
+ },
+ {
+  "name": "Unorganized in Suhaj",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.SJ.UO",
+  "govCode": "SJ",
+  "gov": "sohag",
+  "type": "unorganised",
+  "pop": 0
+ },
+ {
+  "name": "Abu Radis",
+  "ar": "Abū Radīs",
+  "code": "AR",
+  "hasc": "EG.JS.AR",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 17813
+ },
+ {
+  "name": "Abu Zenima",
+  "ar": "",
+  "code": "AZ",
+  "hasc": "EG.JS.AZ",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 0
+ },
+ {
+  "name": "At-Tur",
+  "ar": "Aṭ-Ṭūr",
+  "code": "TO",
+  "hasc": "EG.JS.TO",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 26590
+ },
+ {
+  "name": "Dahab",
+  "ar": "Dahab",
+  "code": "DH",
+  "hasc": "EG.JS.DH",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 7494
+ },
+ {
+  "name": "Nuweiba'",
+  "ar": "Nuweība'",
+  "code": "NW",
+  "hasc": "EG.JS.NW",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 7970
+ },
+ {
+  "name": "Ras Sidr",
+  "ar": "Ras Sidr",
+  "code": "RS",
+  "hasc": "EG.JS.RS",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 12062
+ },
+ {
+  "name": "Saint Katrin",
+  "ar": "Sānt Kātrīn",
+  "code": "SK",
+  "hasc": "EG.JS.SK",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 5705
+ },
+ {
+  "name": "Sharm el-Sheikh",
+  "ar": "Sharm ash-Shaykh",
+  "code": "SS",
+  "hasc": "EG.JS.SS",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 69374
+ },
+ {
+  "name": "Taba",
+  "ar": "Shurṭah Ṭābā",
+  "code": "ST",
+  "hasc": "EG.JS.ST",
+  "govCode": "JS",
+  "gov": "south-sinai",
+  "type": "qism",
+  "pop": 3080
+ },
+ {
+  "name": "'Ataqah",
+  "ar": "'Atāqah",
+  "code": "AT",
+  "hasc": "EG.SW.AT",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "qism",
+  "pop": 26793
+ },
+ {
+  "name": "Al-Arb'in",
+  "ar": "Al-Arb'īn",
+  "code": "AR",
+  "hasc": "EG.SW.AR",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "qism",
+  "pop": 212852
+ },
+ {
+  "name": "Al-Janayin",
+  "ar": "Al-Janāyin",
+  "code": "GN",
+  "hasc": "EG.SW.GN",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "qism",
+  "pop": 88206
+ },
+ {
+  "name": "Faisal",
+  "ar": "Faīṣal",
+  "code": "FI",
+  "hasc": "EG.SW.FI",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "qism",
+  "pop": 132060
+ },
+ {
+  "name": "Port Suez Police Dept.",
+  "ar": "Idārah Shurṭah Mīnā' as-Suways",
+  "code": "SS",
+  "hasc": "EG.SW.SS",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "police",
+  "pop": 0
+ },
+ {
+  "name": "Suez",
+  "ar": "As-Suways",
+  "code": "SU",
+  "hasc": "EG.SW.SU",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "qism",
+  "pop": 52224
+ },
+ {
+  "name": "Unorganized in Suez",
+  "ar": "",
+  "code": "UO",
+  "hasc": "EG.SW.UO",
+  "govCode": "SW",
+  "gov": "suez",
+  "type": "unorganised",
+  "pop": 0
+ }
+]

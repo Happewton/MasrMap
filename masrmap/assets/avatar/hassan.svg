@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" width="160" height="220" role="img" aria-label="Hassan حسن">
+<!-- MasrMap avatar: Hassan (حسن) - desert guide
+     classes: av-root av-body av-head av-hair av-arm-l av-arm-r av-leg-l av-leg-r
+              av-foot-l av-foot-r av-eye-l av-eye-r av-brow-l av-brow-r av-mouth
+              av-cheek-l av-cheek-r av-hat av-prop
+     transform origins (viewBox units, transform-box:view-box):
+       av-root  80,208 (feet)   av-body 80,140   av-head 80,88 (neck)
+       av-arm-l 56,96 (shoulder) av-arm-r 104,96   av-leg-l 70,138  av-leg-r 90,138
+       av-foot-l 68,189         av-foot-r 92,189   av-eye-l 70,56  av-eye-r 90,56
+       av-brow-l 70,41          av-brow-r 90,41    av-mouth 80,68
+       av-cheek-l 62,66         av-cheek-r 98,66   av-hat 80,34    av-prop 112,131
+-->
+  <g class="av-root" style="transform-box:view-box; transform-origin:80px 208px">
+    <ellipse class="av-shadow" cx="80" cy="208" rx="42" ry="7" fill="#2A2118" opacity="0.12"/>
+<g class="av-leg-l" style="transform-box:view-box; transform-origin:70px 138px"><path d="M70 136 Q66 168 68 190" fill="none" stroke="#553D27" stroke-width="17" stroke-linecap="round"/><path d="M70 136 Q66 168 68 190" fill="none" stroke="#8A5A2B" stroke-width="12" stroke-linecap="round"/></g>
+    <g class="av-leg-r" style="transform-box:view-box; transform-origin:90px 138px"><path d="M90 136 Q94 168 92 190" fill="none" stroke="#553D27" stroke-width="17" stroke-linecap="round"/><path d="M90 136 Q94 168 92 190" fill="none" stroke="#8A5A2B" stroke-width="12" stroke-linecap="round"/></g>
+<g class="av-foot-l" style="transform-box:view-box; transform-origin:68px 189px"><path d="M52 187 L74 187 L74 198 Q74 206 66 206 L56 206 Q48 206 49 198 Q50 189 52 187 Z" fill="#2A2118" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/></g>
+    <g class="av-foot-r" style="transform-box:view-box; transform-origin:92px 189px"><path d="M108 187 L86 187 L86 198 Q86 206 94 206 L104 206 Q112 206 111 198 Q110 189 108 187 Z" fill="#2A2118" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="av-body" style="transform-box:view-box; transform-origin:80px 140px">
+      <path d="M58 93 Q80 88 102 93 Q107 99 106 111 L104 133 Q80 142 56 133 L54 111 Q53 99 58 93 Z" fill="#C97B4A" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/>
+      
+      <path d="M74 68 L74 82 Q74 92 80 92 Q86 92 86 82 L86 68 Z" fill="#D9A066"/>
+      <path d="M56 93 Q49 106 53 130 Q62 136 71 131 Q66 110 68 95 Z" fill="#FFF7E8" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/><path d="M104 93 Q111 106 107 130 Q98 136 89 131 Q94 110 92 95 Z" fill="#FFF7E8" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/><path d="M53 118 Q62 124 68 121 M107 118 Q98 124 92 121" fill="none" stroke="#D2543E" stroke-width="3" stroke-linecap="round"/>
+    </g>
+<g class="av-arm-l" style="transform-box:view-box; transform-origin:56px 96px">
+      <path d="M56 96 Q45 114 48 132" fill="none" stroke="#553D27" stroke-width="16" stroke-linecap="round"/>
+      <path d="M56 96 Q45 114 48 132" fill="none" stroke="#D9A066" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="54" cy="97" rx="11" ry="9" fill="#C97B4A" stroke="#553D27" stroke-width="3"/>
+      
+      <circle cx="48" cy="135" r="7" fill="#D9A066" stroke="#553D27" stroke-width="3"/>
+    </g>
+<g class="av-arm-r" style="transform-box:view-box; transform-origin:104px 96px">
+      <path d="M104 96 Q116 112 113 128" fill="none" stroke="#553D27" stroke-width="16" stroke-linecap="round"/>
+      <path d="M104 96 Q116 112 113 128" fill="none" stroke="#D9A066" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="106" cy="97" rx="11" ry="9" fill="#C97B4A" stroke="#553D27" stroke-width="3"/>
+      <g class="av-prop" style="transform-box:view-box; transform-origin:112px 131px"><path d="M122 48 Q117 90 112 130 L106 206" fill="none" stroke="#553D27" stroke-width="9" stroke-linecap="round"/><path d="M122 48 Q117 90 112 130 L106 206" fill="none" stroke="#8A5A2B" stroke-width="5.5" stroke-linecap="round"/><path d="M119 70 L124 71" stroke="#D9A227" stroke-width="6" stroke-linecap="round"/></g>
+      <circle cx="112" cy="131" r="7" fill="#D9A066" stroke="#553D27" stroke-width="3"/>
+    </g>
+<g class="av-head" style="transform-box:view-box; transform-origin:80px 88px">
+      <circle cx="54" cy="58" r="6" fill="#D9A066" stroke="#553D27" stroke-width="2.6"/>
+      <circle cx="106" cy="58" r="6" fill="#D9A066" stroke="#553D27" stroke-width="2.6"/>
+      <ellipse cx="80" cy="54" rx="25" ry="26" fill="#D9A066" stroke="#553D27" stroke-width="3"/>
+      <g class="av-hair" style="transform-box:view-box; transform-origin:80px 30px"><path d="M55 50 Q53 23 80 23 Q107 23 105 50 Q100 38 92 35 Q80 32 68 37 Q57 42 55 50 Z" fill="#2B2018" stroke="#553D27" stroke-width="2.6" stroke-linejoin="round"/></g>
+      <g class="av-eye-l" style="transform-box:view-box; transform-origin:70px 56px"><ellipse cx="70" cy="56" rx="6" ry="7" fill="#FFF7E8" stroke="#553D27" stroke-width="2.4"/><circle cx="70" cy="57" r="3" fill="#2A2118"/></g>
+        <g class="av-eye-r" style="transform-box:view-box; transform-origin:90px 56px"><ellipse cx="90" cy="56" rx="6" ry="7" fill="#FFF7E8" stroke="#553D27" stroke-width="2.4"/><circle cx="90" cy="57" r="3" fill="#2A2118"/></g>
+      <g class="av-brow-l" style="transform-box:view-box; transform-origin:70px 43px"><path d="M63 46 Q70 40 77 46" fill="none" stroke="#2B2018" stroke-width="3.2" stroke-linecap="round"/></g>
+        <g class="av-brow-r" style="transform-box:view-box; transform-origin:90px 43px"><path d="M83 46 Q90 40 97 46" fill="none" stroke="#2B2018" stroke-width="3.2" stroke-linecap="round"/></g>
+      <g class="av-cheek-l" style="transform-box:view-box; transform-origin:62px 66px"><ellipse cx="62" cy="66" rx="6" ry="4" fill="#E8A0A0" opacity="0.55"/></g>
+        <g class="av-cheek-r" style="transform-box:view-box; transform-origin:98px 66px"><ellipse cx="98" cy="66" rx="6" ry="4" fill="#E8A0A0" opacity="0.55"/></g>
+      <g class="av-mouth" style="transform-box:view-box; transform-origin:80px 68px"><path d="M70 67 Q80 75 90 67" fill="none" stroke="#553D27" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="av-hat" style="transform-box:view-box; transform-origin:80px 36px"><path d="M52 42 Q52 8 80 8 Q108 8 108 42 Q100 33 90 31 Q80 29 70 31 Q60 33 52 42 Z" fill="#FFF7E8" stroke="#553D27" stroke-width="3" stroke-linejoin="round"/><path d="M53 34 Q80 23 107 34 L107 40 Q80 29 53 40 Z" fill="#D2543E" stroke="#553D27" stroke-width="2.4" stroke-linejoin="round"/></g>
+    </g>
+  </g>
+</svg>

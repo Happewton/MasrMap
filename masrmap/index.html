@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#f3e3c0">
+<meta name="description" content="MasrMap — accessible mobile-first educational geography puzzle game for Egypt, for every age.">
+<title>MasrMap · مصر ماب — Egypt geography puzzle prototype</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MasrMap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3e3c0'/%3E%3Cpath d='M70 78 L62 60 L58 44 L52 30 L46 22 L40 20 L36 26 L38 38 L44 52 L52 66 L60 80 Z' fill='%23d7a632' stroke='%23553d27' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="stage">
+  <div class="device" id="device">
+
+    <!-- ══ persistent app chrome ══ -->
+    <header class="appbar" id="appbar">
+      <button class="appbar__back" id="btnBack" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="brand" id="brandBtn" role="button" tabindex="0" aria-label="MasrMap home">
+        <span class="brand__mark" id="brandMark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <b data-i18n="brand">MasrMap</b>
+          <i data-i18n="brandAr">مصر ماب</i>
+        </span>
+      </div>
+      <div class="appbar__tools">
+        <button class="chip chip--lang" id="btnLang" aria-label="Toggle language"><span>ع</span><span>EN</span></button>
+        <button class="iconbtn" id="btnSettings" aria-label="Settings" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M21.4 12h-3M5.6 12h-3M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1M18.6 18.6l-2.1-2.1M7.5 7.5L5.4 5.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ══ the reward strip: the rank, the XP and the coins ══ -->
+      <div class="reward-strip" id="rewardStrip">
+        <div class="reward-strip__rank">
+          <span class="reward-strip__icon" id="rpRankIcon" aria-hidden="true">🧭</span>
+          <span class="reward-strip__names">
+            <b id="rpRank">Explorer</b>
+            <i id="rpRankAr">مستكشف</i>
+          </span>
+        </div>
+        <div class="reward-strip__xp">
+          <div class="reward-strip__bar" aria-hidden="true"><span id="rpBar"></span></div>
+          <div class="reward-strip__meta">
+            <b><span id="rpXp">0</span> <small>XP</small></b>
+            <span class="reward-strip__next" id="rpNext">🗺️</span>
+          </div>
+        </div>
+        <div class="reward-strip__purse">
+          <span class="purse__coins" aria-label="coins">🪙 <b id="rpCoins">0</b></span>
+          <span class="purse__streak" id="rpStreak" hidden>🔥<b>0</b></span>
+        </div>
+      </div>
+
+      <!-- ══════════ HOME ══════════ -->
+      <section class="screen screen--home is-active" id="screen-home">
+        <div class="hero">
+          <div class="hero__map" id="heroMap" aria-hidden="true"></div>
+          <div class="hero__mascot" id="heroMascot" aria-hidden="true">
+            <div class="avatar-live hero__avatar" id="heroAvatar"></div>
+          </div>
+          <div class="hero__copy">
+            <p class="eyebrow" data-i18n="homeEyebrow">Egypt · geography &amp; history</p>
+            <h1 data-i18n="homeTitle">Build Egypt, piece by piece.</h1>
+            <p class="lede" data-i18n="homeLede">Fit Egypt together — 27 governorates, 140 landmarks, 115 cities.</p>
+            <div class="hero__stats">
+              <span class="hstat"><i>⭐</i><b id="statPoints">0</b><small data-i18n="statPoints">points</small></span>
+              <span class="hstat"><i>🏆</i><b id="statStars">0</b><small data-i18n="statStars">stars</small></span>
+              <span class="hstat"><i>🎖️</i><b id="statLevels">0</b><small data-i18n="statLevels">levels</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ the mission of the day ══ -->
+        <div class="mission" id="missionCard">
+          <span class="mission__icon" aria-hidden="true">📜</span>
+          <div class="mission__body">
+            <b data-i18n="rpDaily">Today</b>
+            <span id="missionLabel">Place 10 pieces</span>
+            <div class="mission__bar" aria-hidden="true"><span id="missionBar"></span></div>
+          </div>
+          <span class="mission__count" id="missionCount">0/10</span>
+        </div>
+
+        <div class="player-card" id="playerCard">
+          <button class="player-card__face" id="btnAvatar" aria-label="Choose your character">
+            <div class="avatar-live" id="avatarLive"></div>
+            <img id="avatarImg" src="assets/face/nura-idle.svg" alt="">
+          </button>
+          <div class="player-card__body">
+            <b id="playerName">Player</b>
+            <span data-i18n="playerHint">Tap your character to change it</span>
+          </div>
+          <button class="btn btn--soft player-card__btn" id="btnRename" data-i18n="rename">Rename</button>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card__ring">
+            <svg viewBox="0 0 88 88" aria-hidden="true">
+              <circle class="ring-bg" cx="44" cy="44" r="38"/>
+              <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38"/>
+            </svg>
+            <div class="progress-card__num"><b id="statDone">0</b><span id="statTotal">/27</span></div>
+          </div>
+          <div class="progress-card__meta">
+            <b data-i18n="statGovs">Governorates placed</b>
+            <span id="statLocs">0 localities</span>
+          </div>
+          <div class="progress-card__badges" id="badgeRow"></div>
+        </div>
+
+        <!-- ══ the level: three tiers, one slider ══ -->
+        <div class="level-pick">
+          <div class="section-head section-head--sm">
+            <h3 data-i18n="homeLevel">Choose your level</h3>
+            <p data-i18n="homeLevelSub">Your level decides how much help the map gives you.</p>
+          </div>
+          <div class="level-slider" id="levelSlider">
+            <div class="level-slider__now">
+              <span class="level-slider__badge" id="levelBadge" aria-hidden="true">🧭</span>
+              <span class="level-slider__body">
+                <b id="levelName">Explorer</b>
+                <span id="levelDesc">Guided outlines.</span>
+              </span>
+            </div>
+            <input type="range" class="level-slider__range" id="levelRange" min="0" max="2" step="1" value="0"
+                   aria-label="Choose your level">
+            <div class="level-slider__stops" id="levelStops"></div>
+          </div>
+        </div>
+
+        <!-- ══ the national map comes first: it is the heart of the game ══ -->
+        <div class="modes">
+          <button class="modecard modecard--hero" id="btnPlay">
+            <span class="modecard__art" aria-hidden="true"><img src="assets/icon/map-egypt.svg" alt=""></span>
+            <span class="modecard__body">
+              <b data-i18n="homePlay">Start the national map</b>
+              <span data-i18n="homePlaySub">Fit the 27 governorates on the map of Egypt.</span>
+              <span class="modecard__chips">
+                <i>27</i><i data-i18n="modeNationalChip">governorates</i>
+              </span>
+            </span>
+            <span class="modecard__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+
+          <!-- ══ find it on the map ══ -->
+          <div class="mode-banner">
+            <h3 data-i18n="modeFindTitle">Find it on the map</h3>
+            <p data-i18n="modeFindSub">You know the place — put your finger on it.</p>
+          </div>
+          <div class="mode-cards" id="modeCards">
+            <button class="mode-card" id="btnPlaces">
+              <span class="mode-card__ico" aria-hidden="true">📍</span>
+              <span class="mode-card__body">
+                <b data-i18n="modePlaces">Landmarks &amp; history</b>
+                <span data-i18n="modePlacesSub">Places from Egypt's long history</span>
+              </span>
+              <span class="mode-card__meta" id="placesMeta">0</span>
+            </button>
+            <button class="mode-card" id="btnCities">
+              <span class="mode-card__ico" aria-hidden="true">🏙</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeCities">Cities &amp; towns</b>
+                <span data-i18n="modeCitiesSub">Put the cities on the map</span>
+              </span>
+              <span class="mode-card__meta" id="citiesMeta">0</span>
+            </button>
+            <button class="mode-card" id="btnRoutes">
+              <span class="mode-card__ico" aria-hidden="true">🛣️</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeRoutes">Roads &amp; railways</b>
+                <span data-i18n="modeRoutesSub">Put every route on its own line</span>
+              </span>
+              <span class="mode-card__meta" id="routesMeta">0</span>
+            </button>
+          </div>
+
+          <!-- ══ the other rounds ══ -->
+          <div class="mode-banner">
+            <h3 data-i18n="modeMoreTitle">More rounds</h3>
+            <p data-i18n="modeMoreSub">Put the names of the map, and the metro, in their places.</p>
+          </div>
+          <div class="mode-cards" id="modeCards2">
+            <button class="mode-card" id="btnNames">
+              <span class="mode-card__ico" aria-hidden="true">🏷</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeNames">Place the names</b>
+                <span data-i18n="modeNamesSub" id="namesSub">Put every governorate name on the map</span>
+              </span>
+              <span class="mode-card__meta" id="namesMeta">27</span>
+            </button>
+            <button class="mode-card" id="btnMetro">
+              <span class="mode-card__ico" aria-hidden="true">🚇</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeMetro">Cairo Metro</b>
+                <span data-i18n="modeMetroSub">Place the stations on the network</span>
+              </span>
+              <span class="mode-card__meta" id="metroMeta">0</span>
+            </button>
+            <button class="mode-card" id="btnRush">
+              <span class="mode-card__ico" aria-hidden="true">⏱️</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeRush">Name Rush</b>
+                <span data-i18n="modeRushSub">All 27 names against the clock — 3 minutes</span>
+              </span>
+              <span class="mode-card__meta" id="rushMeta">3:00</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn--ghost btn--wide home-lb" id="btnLeaderboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V10h3v10M13 20V4h3v16M11 20v-7h1"/></svg>
+          <span data-i18n="leaderboard">Leaderboard</span>
+        </button>
+
+        <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
+        <div class="section-head section-head--sm">
+          <h3 data-i18n="figuresTitle">Faces of Egypt</h3>
+          <button class="pill" id="hookShuffle" title="Shuffle" aria-label="Shuffle the figures">🔄</button>
+        </div>
+        <div class="hook-strip" id="hookStrip"></div>
+      </section>
+
+      <!-- ══════════ LEADERBOARD ══════════ -->
+      <section class="screen screen--lb" id="screen-leaderboard">
+        <div class="board-top">
+          <div class="crumbs" id="lbCrumbs"></div>
+          <div class="board-top__meta">
+            <span class="pill" id="lbStatus">…</span>
+            <button class="iconbtn iconbtn--sm" id="btnLbRefresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button>
+          </div>
+        </div>
+        <div class="lb-wrap">
+          <div class="lb-me" id="lbMe"></div>
+          <ol class="lb-list" id="lbList"></ol>
+          <p class="lb-note" id="lbNote"></p>
+        </div>
+      </section>
+
+      <!-- ══════════ SELECT ══════════ -->
+      <section class="screen screen--select" id="screen-select">
+        <div class="section-head">
+          <h2 data-i18n="selTitle">Choose a starting point</h2>
+          <p data-i18n="selSub">Start with the whole country, or jump straight into one governorate.</p>
+        </div>
+
+        <div class="level-bar">
+          <span class="level-bar__label" data-i18n="selLevel">Level</span>
+          <span class="pill pill--level" id="selTier"></span>
+          <button class="linkbtn" id="btnChangeLevel" data-i18n="selChange">Change</button>
+        </div>
+
+        <div class="section-head section-head--sm">
+          <h3 data-i18n="selRegions">Focus on a region</h3>
+        </div>
+        <div class="chip-row" id="regionChips"></div>
+
+        <div class="section-head section-head--sm">
+          <h3 data-i18n="selGoves">Governorates</h3>
+          <button class="linkbtn" id="btnAllGovs" data-i18n="selAll">all 27</button>
+        </div>
+        <div class="gov-list" id="govList"></div>
+      </section>
+
+      <!-- ══════════ BOARD ══════════ -->
+      <section class="screen screen--board" id="screen-board">
+        <div class="board-top">
+          <div class="crumbs" id="crumbs"></div>
+          <div class="board-top__meta">
+            <span class="pill pill--score" id="boardScore">⭐ 0</span>
+            <span class="pill pill--level" id="boardTier"></span>
+            <span class="pill" id="boardCount">0/27</span>
+            <span class="pill pill--timer" id="boardTimer" hidden>00:00</span>
+            <button class="iconbtn iconbtn--sm" id="btnLayers" aria-label="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="rivals" id="rivals" hidden></div>
+
+        <!-- the metro round: the lines of the network are the legend and the filter -->
+        <div class="linebar" id="lineBar" hidden></div>
+
+        <div class="board" id="board">
+          <svg class="board__svg" id="boardSvg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Puzzle board">
+            <defs>
+              <clipPath id="clipOutline"><path id="clipOutlinePath" d=""/></clipPath>
+              <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="lift" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#553d27" flood-opacity=".38"/>
+              </filter>
+            </defs>
+            <!-- the country silhouette is painted first, the physical overlays
+                 on top of it — otherwise they are hidden under its fill -->
+            <g id="layerFrame" class="layer-frame"></g>
+            <g id="layerMap" class="layer-map"></g>
+            <g id="layerRoads" class="layer-roads"></g>
+            <g id="layerMetro" class="layer-metro"></g>
+            <g id="layerFeatures" class="layer-features"></g>
+            <g id="layerSlots" class="layer-slots"></g>
+            <g id="layerSubs" class="layer-subs"></g>
+            <g id="layerPlaced" class="layer-placed"></g>
+            <g id="layerDrag" class="layer-drag"></g>
+            <g id="layerLabels" class="layer-labels"></g>
+          </svg>
+
+          <div class="loupe" id="loupe" hidden aria-hidden="true">
+            <svg id="loupeSvg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><g id="loupeGroup"></g></svg>
+          </div>
+
+          <div class="board__hint" id="boardHint" hidden></div>
+          <div class="mascot" id="mascot" hidden aria-hidden="true"><img id="mascotImg" src="assets/face/nura-idle.svg" alt=""></div>
+          <div class="zoom-ctl" id="zoomCtl" hidden>
+            <button class="board__zoom" id="btnZoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+            <button class="board__zoom" id="btnZoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13"/></svg></button>
+            <button class="board__zoom" id="btnResetView" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg></button>
+          </div>
+        </div>
+
+        <div class="tray" id="tray">
+          <div class="tray__head">
+            <b id="trayTitle" data-i18n="trayTitle">Your pieces</b>
+            <span id="trayCount" class="muted"></span>
+            <button class="linkbtn" id="btnMode" data-i18n="modeDrag">Drag mode</button>
+          </div>
+          <div class="tray__strip" id="trayStrip" role="list"></div>
+        </div>
+
+        <div class="board-actions">
+          <button class="btn btn--soft" id="btnHint"><span data-i18n="hint">Hint</span></button>
+          <button class="btn btn--soft" id="btnResetLevel"><span data-i18n="resetLevel">Reset level</span></button>
+          <button class="btn btn--soft" id="btnZoomInside"><span data-i18n="zoomLocal">Zoom inside</span></button>
+          <button class="btn btn--soft" id="btnToggleHints"><span data-i18n="toggleHints">Outlines</span></button>
+        </div>
+      </section>
+
+      <!-- ══════════ SPEC ══════════ -->
+      <section class="screen screen--spec" id="screen-spec">
+        <div class="section-head">
+          <h2 data-i18n="specTitle">Product specification</h2>
+          <p data-i18n="specSub">Screen flow, the GIS → mobile-vector pipeline, and the asset checklist this prototype is built on.</p>
+        </div>
+        <div class="chip-row" id="specTabs"></div>
+        <div class="spec-body" id="specBody"></div>
+      </section>
+
+    </main>
+
+    <!-- ══ field guide sheet ══ -->
+    <div class="sheet" id="guideSheet" hidden role="dialog" aria-modal="true" aria-label="Field guide card">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="guideCard"></div>
+    </div>
+
+    <!-- ══ settings sheet ══ -->
+    <div class="sheet" id="settingsSheet" hidden role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card sheet__card--settings" id="settingsCard"></div>
+    </div>
+
+    <!-- ══ player profile sheet ══ -->
+    <div class="sheet" id="profileSheet" hidden role="dialog" aria-modal="true" aria-label="Your player">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="profileCard"></div>
+    </div>
+
+    <!-- ══ toast ══ -->
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="places.js"></script>
+<script src="cities.js"></script>
+<script src="metro.js"></script>
+<script src="metro_geo.js"></script>
+<script src="roads.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="progress.js"></script>
+<script src="hooks.js"></script>
+<script src="app.js"></script>
+<script>
+// PWA service worker — only on http(s), never on file:// or Capacitor's local scheme.
+(function () {
+  try {
+    if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  } catch (e) { /* no-op */ }
+})();
+</script>
+</body>
+</html>

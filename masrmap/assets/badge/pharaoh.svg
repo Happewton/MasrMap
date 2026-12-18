@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Pharaoh round" color="#D9A227">
+<!-- MasrMap badge: pharaoh
+     classes: bdg-medal (whole badge) bdg-rim (outer ring) bdg-symbol (tintable icon)
+     the symbol uses currentColor; set color: <tint> on the badge (or inline the svg) to tint it -->
+  <g class="bdg-medal">
+    <circle class="bdg-rim" cx="48" cy="48" r="41" fill="#7BA05B" stroke="#2A2118" stroke-width="3"/>
+    <circle cx="48" cy="48" r="31" fill="#FFF7E8" stroke="#2A2118" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#7BA05B" stroke-width="1.6" opacity="0.35"/>
+    <g class="bdg-symbol" fill="currentColor">
+      <ellipse cx="48" cy="31" rx="11" ry="13" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M48 44 L48 72" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M28 50 L68 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

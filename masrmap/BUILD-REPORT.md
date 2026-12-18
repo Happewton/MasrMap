@@ -1,0 +1,289 @@
+# MasrMap build report
+
+## Coordinate transform (WGS84 -> shipped 800x800 artwork space)
+
+```
+x = 62.78651209·lon -0.00007971·lat -1533.024613
+y = 0.00001539·lon -69.85668309·lat +2273.899808
+```
+Maximum residual against the shipped outline: **0.0081 SVG units** (~0.02 km).
+
+## Vector payload
+
+| layer | pieces | shipped artwork | playable geometry |
+|---|---|---|---|
+| national (ADM1, clipped to the country outline) | 27 | 64771 chars | 290703 chars |
+| district pieces (ADM2 markaz / kism / new city) | 333 | – | 152 KB (`data.js`) |
+| official units listed (no shape needed) | 395 | – | – |
+| country outline (shipped) | 1 | 3422 chars | – |
+| physical features (shipped) | 28 | 14727 chars | – |
+| landmark illustrations (hand-built vector) | 6 | – | 6643 bytes |
+| landmarks & history places | 140 | – | 67.3 KB (`places.js`) |
+| cities & towns | 115 | – | 46.6 KB (`cities.js`) |
+| Cairo Metro stations (3 lines, 4 routes) | 84 | – | 32.3 KB (`metro.js`) |
+| trunk roads & main railway lines | 22 | – | 14.4 KB (`roads.js`) |
+| category icons / characters / emblems / avatars / fx / badges | 52 / 32 / 27 / 8 / 4 / 12 | – | 485 KB of SVG |
+
+Geometry payload `data.js`: **706.5 KB** — no raster images, no baked-in fonts.
+
+| `index.html` | app shell | 19.1 KB |
+| `styles.css` | design system | 60.1 KB |
+| `app.js` | game engine + screens + points + board | 231.2 KB |
+| `audio.js` | the Web Audio engine (5 tracks, 15 effects) | 34.5 KB |
+| `progress.js` | XP, coins, streak, ranks, badges, missions | 12.3 KB |
+| `hooks.js` | the 32 famous-people / teams / places hooks | 11.1 KB |
+| `places.js` | 140 landmarks & events | 67.3 KB |
+| `cities.js` | 115 cities & towns | 46.6 KB |
+| `metro.js` | the real Cairo Metro network | 31.5 KB |
+| `roads.js` | the roads & railways | 14.4 KB |
+| `art.js` | icon + character index | 1.7 KB |
+| `assets/` | icons, faces, avatars, emblems, fx, badges, landmark art | 485 KB |
+
+**Total prototype payload: 1.6 MB** (the display font is the only external asset
+and it degrades to the local stack without a network).
+
+## What the front-page round added
+
+- **The national map comes first.** It is now the first and the loudest card on
+  the start page — a full-width card with the country icon
+  (`assets/icon/map-egypt.svg`, drawn from the shipped outline with the pin on
+  Cairo) instead of a button under the other rounds.
+- **"Find it on the map"** is a real banner: the landmarks, the cities and the
+  roads sit under it, and the names and the metro rounds sit under a second
+  banner. The order of the board is now the order of the page.
+- **The level is a slider.** Explorer, Adventurer and Master stand next to each
+  other on one small horizontal control: a range handle chooses the level, the
+  three stops under the track name it, and the active level is written out with
+  its badge and its description.
+- **The crowded name boards got a deep camera.** The name boards of the dense
+  governorates (Cairo, Giza and the Delta) now zoom to **24×** instead of 8×,
+  the provincial names board to **14×**, and the boards frame the **names
+  themselves** with the whole governorate one zoom out — Giza is mostly desert
+  and used to open on 21 dots in one corner of an empty rectangle.
+- **Every name carries its own radius** — a little less than half the way to
+  its closest neighbour, and wider on Explorer than on Master — so a name can
+  never be dropped on its neighbour's spot by mistake.
+- **The hint follows the card the player chose** — the card being carried, the
+  card armed in tap mode, or the card whose drop just failed. The halo lands on
+  that spot, the camera stays there so the card can be dropped, and the hint
+  also gives the compass direction and speaks the name. With nothing chosen it
+  still falls back on the card nearest the middle of the view.
+- **Engine fixes found while testing.** The pin and its name were measured in
+  the units of the drawing with two decimals, which rounded them to nothing on
+  a board zoomed in twenty-four times (now three decimals); a framing that is
+  set at once did not stop a running camera animation, so the old frames pulled
+  the view back; and the metro's line bar and tray title stayed on the board of
+  the round that came after it.
+
+## What the overhaul round added
+
+- **A game around the map.** Points, stars and levels, a named player with one
+  of eight cartoon characters, and a shared leaderboard. A finished round is
+  published to a public `ntfy.sh` topic and read back with a plain `fetch`, so
+  no account or server is needed; without a connection the board stays on the
+  device and the screen says so. A "playing now" strip shows the other players
+  at the map — an experiment, not a moderated service.
+- **Vector art.** 51 category icons (one per landmark kind), 8 characters with
+  4 expressions each and 27 governorate emblems, all hand-authored SVG and
+  generated by `build/make_art.py`.
+- **140 landmarks & events** (up from 32) in nine regions: the north (52), the
+  south and the deserts (56) and Greater Cairo (16), all bilingual with one
+  checkable fact each.
+- **115 cities and towns** in the same nine regions, with real ADM2 coordinates.
+- **The Cairo Metro** as its own round: the **real** network, rebuilt from the
+  published diagram of the Cairo Metro — 84 stations on three coloured lines
+  (35 / 20 / 34), the five interchanges (Al-Shohadaa, Nasser, Sadat, Attaba,
+  Cairo University) and the six termini, plus the Cairo University branch of
+  the green line as a route of its own. The sheet is drawn in the language of
+  the diagram: coloured lines, white stops, a double ring on an interchange, a
+  wide ring on a terminus. The row of chips above the board is the legend
+  *and* the filter — tap a line and the other lines fade back while the tray
+  keeps only that line's cards; an interchange pays +5 and a finished line
+  pays +50. Picking a card up moves the camera 6.5× into the *segment* the
+  stop belongs to, never to the stop itself, and the placed names are
+  re-measured on every zoom so they stay readable at any magnification.
+- **Roads & railways** as a layer and as a round: 22 real corridors (12 trunk
+  highways, 10 main railway lines) drawn from the towns they pass through, and
+  a placement rule that measures the distance to the *line* instead of to a
+  point.
+- **The school framing is gone.** The three levels are now Explorer · Easy,
+  Adventurer · Medium and Master · Hard; nothing in the interface, the in-app
+  specification or the metadata mentions grades any more.
+
+### The placement rule, rebuilt
+
+The old rule was "nearest target wins", which cannot work when two places are
+only a few hundred metres apart. Every place, city and station now carries its
+**own radius** — a little less than half the way to its closest neighbour — and
+the drop is measured against the card in hand. Two neighbouring places can
+therefore never both accept the same drop, and zooming in (the radius is fixed
+in map units) makes a target easier to hit rather than harder. A floor of a few
+per cent of the region keeps a dense spot such as Greater Cairo reachable with
+a fingertip.
+
+## Interaction fixes and additions (round 2)
+
+- **Card placement on the landmark and names boards.** Two independent faults made
+  most cards unplaceable: a spurious `window blur` fired in the middle of a drag
+  and cancelled the carried card, and the "a sideways swipe scrolls the tray"
+  guard threw away every drag that merely headed rightwards. The blur handler now
+  ignores focus losses that are not a real backgrounding (a `visibilitychange`
+  listener covers those), and the guard only fires for a swipe that stays inside
+  the tray row — the moment the finger leaves the row the card is lifted, so a
+  card whose place lies to the right of it can always be picked up.
+- **Free zoom.** Buttons on the map, a two-finger pinch, ctrl+wheel and one
+  finger of panning all drive the same framing. Caps: 2.2× on the national map,
+  8× inside a governorate, 8× on the landmark boards, 16× on the metro network.
+  The drop tolerance on the marker boards is fixed in map units, so zooming in
+  makes a place easier to hit.
+- **Pins that survive the zoom.** A pin and its name are measured in the units
+  of the drawing, so on a board whose camera travels deep into the sheet they
+  used to grow with the zoom and then vanish when the camera came back. They
+  are re-measured on every view change now, and on the metro the names of the
+  placed stops are hidden while the whole sheet is in view — 84 names only fit
+  on the screen when the camera is close to the network.
+- **The board options that never reached the board.** `tolUnitsOverride`,
+  `zoomCapOverride`, `focusOnPickup` and `focusZoom` were passed by the metro
+  and the cities boards but never copied onto the board instance, so the
+  per-board tolerance, the deep camera and the pickup zoom silently did
+  nothing. They are wired now: the metro drops onto its own radii and the
+  camera follows the card into the line it belongs to.
+- **Reset.** A button on the board puts the level that is being played back to
+  zero. Winning the last level (national map, 9 landmark regions, the metro, the
+  roads and the names round) puts the whole game back to zero.
+- **Celebration.** A star, the level name and 30 confetti pieces over the map,
+  with a six-note fanfare synthesised by the Web Audio API.
+- **Hint.** On the marker boards the place nearest the middle of the view is
+  marked with a breathing halo while the camera moves there for a moment.
+- **Latent crashes fixed:** `applyLang` and `applySettings` assumed every board
+  had a `pieces` array and threw on the marker boards, and the front page still
+  referenced the two buttons that were removed from it.
+## The district layer, rebuilt from official sources
+
+The sub-province layer used to be OSM noise with names like "Tanta 1" and
+"15 Mayu". It is now built from four sources, and every board piece carries a
+real English name, a real Arabic spelling, its official type and its
+population.
+
+| source | what it gives | licence |
+|---|---|---|
+| [CAPMAS division table (statoids)](https://statoids.com/yeg.html) | the canonical unit list: name, type, population | public compilation |
+| [Wikipedia governorate articles](https://en.wikipedia.org/wiki/Subdivisions_of_Egypt) | the Arabic spelling, the Jan-2023 population, the units the 2014 CMS table has no row for | CC BY-SA |
+| [geoBoundaries ADM2 (EGY)](https://www.geoboundaries.org/api/EGY/ADM2/) | the district polygons | ODbL |
+| [GeoNames EG](https://download.geonames.org/export/dump/EG.zip) | the Arabic fallback and the reference point of every district | CC BY 4.0 |
+
+The rules that decide what a board piece is:
+
+1. **The CMS wins on the type**, Wikipedia wins on the population, the CMS
+   Arabic is used when it has one, GeoNames fills the rest.
+2. The names are matched to the polygons **globally, best score first**, so the
+   near-duplicates in the official list ("Kirdasah" / "Kerdasa", "Awsim" /
+   "Ossim") cannot steal each other's polygon.
+3. A polygon named "<X> City" is the town itself → it belongs to the *qism*,
+   not to the markaz around it.
+4. **A qism is carved out of the markaz of the same name**, so the two never
+   overlap.
+5. **The unorganised desert is not a district.** Most of Egypt's governorates
+   are mostly desert that belongs to no markaz. It is part of the governorate
+   and it is the backdrop of the board — it is never poured into a neighbouring
+   district. (Before this rule the Aswan board gave the whole governorate to
+   "Idfu" and the Western Desert to "Bahariya Oasis".)
+6. A district that has no polygon of its own **may only take one that contains
+   its own place** (its GeoNames reference point). If nothing does, it keeps no
+   board piece and is listed in `subdivisions` with `board:false`.
+
+Result: **395 official units** are listed, **332** of them have a shape to play
+with, and **zero pieces overlap**.
+
+### The coordinate audit
+
+All **255 landmarks, cities and towns** were checked against GeoNames,
+Wikipedia and Wikidata. **61 coordinates were wrong** and are fixed: four had
+latitude and longitude swapped, ten had the longitude typed 1°–4.2° too far east
+(up to 416 km off), seven were off by 0.4°–1°, eight were off in latitude and
+thirty-two had drifted onto the wrong spot. Four items moved to the region they
+belong to and three Arabic labels were corrected. The full table — fault, old
+and new position, error size and the source that settles it — is in
+[`coord_report.md`](coord_report.md).
+
+## What the revamp round added
+
+- **A reward loop that never stops.** Every correct placement pays points **+
+  XP + coins**; a combo multiplies them; a daily streak keeps the fire lit.
+  Eight ranks (Explorer → Legend of Egypt), twelve badges, six daily missions
+  and six unlockable characters give the loop somewhere to go. Hints are free
+  once per round and cost 10 coins after that.
+- **A procedural audio engine** (`audio.js`, 35 KB): five tracks (menu, map,
+  win, lose, reward) and fifteen effects, all synthesised with the Web Audio
+  API — zero bytes of audio shipped. The music ducks under the spoken
+  commentary, and the context is created inside the first user gesture so it
+  works on iOS Safari.
+- **Eight animated characters** (`assets/avatar/*.svg`): full-body figures that
+  blink, breathe, wave and nod, each with a personality. The one you pick is
+  your face on the start page, the mascot on the board and the figure in the
+  celebration.
+- **Celebration and defeat art** (`assets/fx/*.svg`): a sunburst with stars,
+  rewards and badges on a win, and a deliberately kind "a seedling, not a
+  scolding" on a loss.
+- **Famous people, teams and places** (`hooks.js`): 32 bilingual hooks — one
+  floating card after a placement, three rotating cards on the front page.
+- **A new palette**: papyrus, Nile blue, palm green, gold and lapis, with the
+  old brown shadows re-tinted to the new ink (45 replacements).
+
+## Parent coverage after gap-closing
+
+The district boards tile their governorate: the backdrop is the governorate's
+own outline (the unorganised desert included) plus the pieces the CMS moved
+into it, and the pieces themselves never overlap.
+
+| governorate | pieces | coverage |
+|---|---|---|
+| damietta | 10 | 99.6% |
+| gharbia | 14 | 99.8% |
+| monufia | 10 | 99.9% |
+| south-sinai | 8 | 99.9% |
+| qalyubia | 16 | 99.9% |
+| alexandria | 9 | 99.9% |
+| ismailia | 8 | 99.9% |
+| port-said | 6 | 99.9% |
+| dakahlia | 19 | 99.9% |
+| beheira | 18 | 99.9% |
+| north-sinai | 11 | 100.0% |
+| suez | 5 | 100.0% |
+| red-sea | 8 | 100.0% |
+| kafr-el-sheikh | 12 | 100.0% |
+| matrouh | 9 | 100.0% |
+| giza | 21 | 100.0% |
+| al-sharqia | 18 | 100.0% |
+| faiyum | 8 | 100.0% |
+| minya | 12 | 100.0% |
+| sohag | 15 | 100.0% |
+| new-valley | 7 | 100.0% |
+| beni-suef | 9 | 100.0% |
+| qena | 10 | 100.0% |
+| luxor | 5 | 100.0% |
+| asyut | 11 | 100.0% |
+| aswan | 9 | 100.0% |
+| cairo | 22 | 100.0% |
+
+Mean coverage **99.95%** — every locality board tiles its governorate silhouette.
+
+## Data-vintage notes
+
+- Shipped governorate artwork (Natural Earth 1:10m) carries known defects: Luxor degenerates to a 4-unit sliver and the inland desert attribution of Aswan/Luxor/Qena/Sohag differs strongly from the real governorate boundaries.
+- The prototype therefore uses geoBoundaries ADM1/ADM2 for the playable geometry while keeping the **shipped country outline** and **all 29 shipped physical-feature overlays** as the artwork backbone.
+- Production recommendation: rebuild against CAPMAS/ESRI official boundaries, which are the ones printed in Egyptian atlases.
+- The places catalogue keeps a place and the event that happened there on the
+  same spot, so both cards share a target; the per-place radius makes that
+  safe. The metro sheet is a diagram, not geography: it is drawn in its own
+  1000 x 1000 space and is never overlaid on the country map as if it were.
+- The metro network is the real one (Cairo Metro Line 1 New Marg → Helwan,
+  Line 2 Shubra El-Kheima → El Monib, Line 3 Rod El Farag → Adly Mansour with
+  the Cairo University branch), taken from the published diagram and checked
+  against the operator's station lists; the published sheet is a stylised
+  drawing, so the stations of Line 2 that the diagram paints on the red line
+  (Opera, Dokki, El Bohoth) and the Line 1 stop of Orabi follow the real
+  network, not the picture.
+- The roads and railways follow the real corridors as closely as a hand-built
+  polyline through the towns they serve allows; they are teaching lines, not a
+  survey of the national road network.

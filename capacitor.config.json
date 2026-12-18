@@ -1,0 +1,11 @@
+{
+  "appId": "com.masrquest.masrmap",
+  "appName": "MasrMap",
+  "webDir": "masrmap",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

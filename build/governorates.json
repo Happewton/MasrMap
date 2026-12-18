@@ -1,0 +1,2633 @@
+{
+ "cairo": {
+  "en": "Cairo",
+  "ar": "القاهرة",
+  "slug": "Cairo_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "1st Settlement",
+    "ar": "التجمع الأول",
+    "translit": "'Al Tagmou Al Khames Than Al Qahira",
+    "pop": 96996,
+    "type": "qism"
+   },
+   {
+    "name": "El Shorouk",
+    "ar": "الشروق",
+    "translit": "'El Shorouk",
+    "pop": 94582,
+    "type": "qism"
+   },
+   {
+    "name": "5th Settlement",
+    "ar": "التجمع الخامس",
+    "translit": "'Al Tagmou Al Khames Aoal Al Qahira",
+    "pop": 145286,
+    "type": "qism"
+   },
+   {
+    "name": "15 May City",
+    "ar": "15 مايو",
+    "translit": "15 Māyū",
+    "pop": 100074,
+    "type": "qism"
+   },
+   {
+    "name": "Abdeen",
+    "ar": "عابدين",
+    "translit": "'Ābidīn",
+    "pop": 40450,
+    "type": "qism"
+   },
+   {
+    "name": "El Darb El Ahmar",
+    "ar": "الدرب الأحمر",
+    "translit": "Al-Darb Al-Aḥmar",
+    "pop": 62563,
+    "type": "qism"
+   },
+   {
+    "name": "Al Qatamia",
+    "ar": "القطامية",
+    "translit": "Al Qatamia Thalth Al Qahira Al Jadida",
+    "pop": 75810,
+    "type": "qism"
+   },
+   {
+    "name": "Ain Shams",
+    "ar": "عين شمس",
+    "translit": "'Ain Schams",
+    "pop": 657226,
+    "type": "qism"
+   },
+   {
+    "name": "Amreya",
+    "ar": "الاميريه",
+    "translit": "Al-Amīriīah",
+    "pop": 163206,
+    "type": "qism"
+   },
+   {
+    "name": "Azbakeya",
+    "ar": "الأزبكية",
+    "translit": "Al-Azbakiyah",
+    "pop": 21148,
+    "type": "qism"
+   },
+   {
+    "name": "El Basatin",
+    "ar": "البساتين",
+    "translit": "Al-Basātīn",
+    "pop": 529875,
+    "type": "qism"
+   },
+   {
+    "name": "El Gamaliya",
+    "ar": "الجمالية",
+    "translit": "Al-Jamāliyah",
+    "pop": 38908,
+    "type": "qism"
+   },
+   {
+    "name": "El Khalifa",
+    "ar": "الخليفة",
+    "translit": "Al-Khalīfah",
+    "pop": 112568,
+    "type": "qism"
+   },
+   {
+    "name": "Maadi",
+    "ar": "المعادي",
+    "translit": "Al-Ma'ādī",
+    "pop": 94777,
+    "type": "qism"
+   },
+   {
+    "name": "El Marg",
+    "ar": "المرج",
+    "translit": "Al-Marj",
+    "pop": 854284,
+    "type": "qism"
+   },
+   {
+    "name": "El Masara",
+    "ar": "المعصره",
+    "translit": "Al-Ma'ṣarah",
+    "pop": 288880,
+    "type": "qism"
+   },
+   {
+    "name": "El Matareya",
+    "ar": "المطرية",
+    "translit": "Al-Maṭariyah",
+    "pop": 644436,
+    "type": "qism"
+   },
+   {
+    "name": "El Mokattam",
+    "ar": "المقطم",
+    "translit": "Al-Muqaṭṭam",
+    "pop": 239750,
+    "type": "qism"
+   },
+   {
+    "name": "El Muski",
+    "ar": "الموسكي",
+    "translit": "Al-Mūskī",
+    "pop": 16715,
+    "type": "qism"
+   },
+   {
+    "name": "New Cairo 1",
+    "ar": "القاهرة الجديدة",
+    "translit": "Al-Qāhirah al-Jadīdah 1",
+    "pop": 136271,
+    "type": "new city"
+   }
+  ]
+ },
+ "alexandria": {
+  "en": "Alexandria",
+  "ar": "الإسكندرية",
+  "slug": "Alexandria_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Alexandria Port Police Dept.",
+    "ar": "ادارة شرطه ميناء الإسكندرية",
+    "translit": "Edaret Shortet Mīna Eskenderiyyah",
+    "pop": 0,
+    "type": "police"
+   },
+   {
+    "name": "El Dekhela",
+    "ar": "الدخيله",
+    "translit": "El-Dekheilah",
+    "pop": 502094,
+    "type": "qism"
+   },
+   {
+    "name": "1st El Amreya",
+    "ar": "العامريه",
+    "translit": "Esm Awwal El-ʻamreyyah",
+    "pop": 504562,
+    "type": "qism"
+   },
+   {
+    "name": "2nd El Amreya",
+    "ar": "العامريه",
+    "translit": "Esm Tani El-ʻamriyyah",
+    "pop": 295528,
+    "type": "qism"
+   },
+   {
+    "name": "El Atareen",
+    "ar": "العطارين",
+    "translit": "El-ʻattārīn",
+    "pop": 39159,
+    "type": "qism"
+   },
+   {
+    "name": "El Gomrok",
+    "ar": "الجمرك",
+    "translit": "El-Gomrok",
+    "pop": 98055,
+    "type": "qism"
+   },
+   {
+    "name": "El Labban",
+    "ar": "اللبان",
+    "translit": "El-Labbān",
+    "pop": 43578,
+    "type": "qism"
+   },
+   {
+    "name": "El Manshiyya",
+    "ar": "المنشيه",
+    "translit": "El-Mansheyyah",
+    "pop": 24903,
+    "type": "qism"
+   },
+   {
+    "name": "1st El Montaza",
+    "ar": "المنتزه",
+    "translit": "Esm Awwal El-Montazah",
+    "pop": 1109010,
+    "type": "qism"
+   },
+   {
+    "name": "2nd El Montaza",
+    "ar": "المنتزه",
+    "translit": "Esm Tāni El-Montazah",
+    "pop": 575067,
+    "type": "qism"
+   },
+   {
+    "name": "1st El Raml",
+    "ar": "الرمل",
+    "translit": "Esm Awwal Er-Raml 1",
+    "pop": 294477,
+    "type": "qism"
+   },
+   {
+    "name": "2nd El Raml",
+    "ar": "الرمل",
+    "translit": "Esm Tani El-Raml 2",
+    "pop": 669233,
+    "type": "qism"
+   },
+   {
+    "name": "North Coast",
+    "ar": "الساحل الشمالى",
+    "translit": "El-Sāḥel El-Shamāli",
+    "pop": 2963,
+    "type": "qism"
+   },
+   {
+    "name": "Bab Shar'",
+    "ar": "باب شرق",
+    "translit": "Bāb Shar'",
+    "pop": 240760,
+    "type": "qism"
+   },
+   {
+    "name": "Borg El Arab",
+    "ar": "برج العرب",
+    "translit": "Borg el-ʻarab",
+    "pop": 92175,
+    "type": "markaz"
+   },
+   {
+    "name": "Karmouz",
+    "ar": "كرموز",
+    "translit": "Karmūz",
+    "pop": 110533,
+    "type": "qism"
+   },
+   {
+    "name": "New Borg El Arab City",
+    "ar": "برج العرب الجديده",
+    "translit": "Borg el-ʻarab el-Gedīdah",
+    "pop": 43921,
+    "type": "new city"
+   },
+   {
+    "name": "Mina El Basal",
+    "ar": "مينا البصل",
+    "translit": "Mīna el-Basal",
+    "pop": 268252,
+    "type": "qism"
+   },
+   {
+    "name": "Moharam Bek",
+    "ar": "محرم بك",
+    "translit": "Mḥarram Beh",
+    "pop": 297318,
+    "type": "qism"
+   },
+   {
+    "name": "Sidi Gaber",
+    "ar": "سيدى جابر",
+    "translit": "Sīdi Gāber",
+    "pop": 267152,
+    "type": "qism"
+   }
+  ]
+ },
+ "giza": {
+  "en": "Giza",
+  "ar": "الجيزة",
+  "slug": "Giza_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Monshaat El Kanater",
+    "ar": "",
+    "translit": "Monshaat Al-Anater",
+    "pop": 0,
+    "type": "markaz"
+   },
+   {
+    "name": "Abu El Numrus",
+    "ar": "أبو النمرس",
+    "translit": "Abo Al-Namras",
+    "pop": 410656,
+    "type": "markaz"
+   },
+   {
+    "name": "Dokki",
+    "ar": "الدقي",
+    "translit": "Ad-Duqqī",
+    "pop": 76180,
+    "type": "qism"
+   },
+   {
+    "name": "Pyramids",
+    "ar": "الأهرام",
+    "translit": "Al-Ahrām",
+    "pop": 707958,
+    "type": "qism"
+   },
+   {
+    "name": "Agouza",
+    "ar": "العجوزة",
+    "translit": "Al-'Ajūzah",
+    "pop": 299064,
+    "type": "qism"
+   },
+   {
+    "name": "El Ayyat",
+    "ar": "العياط",
+    "translit": "Al-'Ayyāṭ",
+    "pop": 553389,
+    "type": "markaz"
+   },
+   {
+    "name": "Badrashin",
+    "ar": "البدرشين",
+    "translit": "Al-Badrashayn",
+    "pop": 601810,
+    "type": "markaz"
+   },
+   {
+    "name": "El Hawamdeya",
+    "ar": "الحوامدية",
+    "translit": "Al-Ḥawāmidiyah",
+    "pop": 207392,
+    "type": "qism"
+   },
+   {
+    "name": "Giza",
+    "ar": "الجيزة",
+    "translit": "Al-Jīzah",
+    "pop": 306861,
+    "type": "qism"
+   },
+   {
+    "name": "El Omraniya",
+    "ar": "العمرانية",
+    "translit": "Al-'Umrāniyah",
+    "pop": 393104,
+    "type": "qism"
+   },
+   {
+    "name": "El Wahat El Bahariya",
+    "ar": "الواحات البحرية",
+    "translit": "Al-Wāḥāt al-Baḥariyah",
+    "pop": 43501,
+    "type": "qism"
+   },
+   {
+    "name": "El Warraq",
+    "ar": "الوراق",
+    "translit": "Al-Warrāq",
+    "pop": 724963,
+    "type": "qism"
+   },
+   {
+    "name": "Sheikh Zayed City",
+    "ar": "الشيخ زايد",
+    "translit": "Ash-Shaykh Zāyid",
+    "pop": 97406,
+    "type": "qism"
+   },
+   {
+    "name": "El Saff",
+    "ar": "الصف",
+    "translit": "Aṣ-Ṣaff",
+    "pop": 469172,
+    "type": "markaz"
+   },
+   {
+    "name": "Atfeh",
+    "ar": "أطفيح",
+    "translit": "Aṭfīḥ",
+    "pop": 414488,
+    "type": "markaz"
+   },
+   {
+    "name": "Talbia",
+    "ar": "الطالبيه",
+    "translit": "Aṭ-Ṭālbīah",
+    "pop": 491529,
+    "type": "qism"
+   },
+   {
+    "name": "Ossim",
+    "ar": "أوسيم",
+    "translit": "Awsīm",
+    "pop": 384527,
+    "type": "markaz"
+   },
+   {
+    "name": "Bulaq El Dakrour",
+    "ar": "بولاق الدكرور",
+    "translit": "Būlāq al-Dakrūr",
+    "pop": 1030958,
+    "type": "qism"
+   },
+   {
+    "name": "Imbaba",
+    "ar": "امبابة",
+    "translit": "Imbābah",
+    "pop": 679276,
+    "type": "qism"
+   },
+   {
+    "name": "Kerdasa",
+    "ar": "كرداسة",
+    "translit": "Kirdāsah",
+    "pop": 498225,
+    "type": "markaz"
+   },
+   {
+    "name": "6th of October (city) (1)",
+    "ar": "6 أكتوبر",
+    "translit": "Madīnat Sittah Uktūbar 1",
+    "pop": 99867,
+    "type": "qism"
+   },
+   {
+    "name": "6th of October (city) (2)",
+    "ar": "6 أكتوبر",
+    "translit": "Madīnat Sittah Uktūbar 2",
+    "pop": 210859,
+    "type": "qism"
+   },
+   {
+    "name": "6th of October City (3)",
+    "ar": "6 أكتوبر",
+    "translit": "Madīnat Sittah Uktūbar 3",
+    "pop": 63883,
+    "type": "qism"
+   }
+  ]
+ },
+ "qalyubia": {
+  "en": "Qalyubia",
+  "ar": "القليوبية",
+  "slug": "Qalyubia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Khanka",
+    "ar": "الخانكه",
+    "translit": "Al-Khānkah",
+    "pop": 83420,
+    "type": "qism"
+   },
+   {
+    "name": "Khusus",
+    "ar": "الخصوص",
+    "translit": "Al-Khuṣūṣ",
+    "pop": 499514,
+    "type": "qism"
+   },
+   {
+    "name": "El Qanater El Khayreya",
+    "ar": "القناطر الخيرية",
+    "translit": "Al-Qanāṭir al-Khayriyah",
+    "pop": 546560,
+    "type": "markaz"
+   },
+   {
+    "name": "El Ubour",
+    "ar": "العبور",
+    "translit": "Al-'Ubūr",
+    "pop": 142003,
+    "type": "qism"
+   },
+   {
+    "name": "Banha",
+    "ar": "بنها",
+    "translit": "Banhā",
+    "pop": 519640,
+    "type": "markaz"
+   },
+   {
+    "name": "Banha 1",
+    "ar": "بنها",
+    "translit": "Banhā 1",
+    "pop": 116113,
+    "type": "qism"
+   },
+   {
+    "name": "Banha 2",
+    "ar": "بنها",
+    "translit": "Banhā 2",
+    "pop": 70105,
+    "type": "qism"
+   },
+   {
+    "name": "Kafr Shukr",
+    "ar": "كفر شكر",
+    "translit": "Kafr Shukr",
+    "pop": 203522,
+    "type": "markaz"
+   },
+   {
+    "name": "Qaha",
+    "ar": "قها",
+    "translit": "Qahā",
+    "pop": 51917,
+    "type": "qism"
+   },
+   {
+    "name": "Qalyub",
+    "ar": "قليوب",
+    "translit": "Qalyūb",
+    "pop": 159760,
+    "type": "qism"
+   },
+   {
+    "name": "Shubra El Kheima 1",
+    "ar": "شبرا الخيمة",
+    "translit": "Shubrā al-Khaymah 1",
+    "pop": 525812,
+    "type": "qism"
+   },
+   {
+    "name": "Shubra El Kheima 2",
+    "ar": "شبرا الخيمة",
+    "translit": "Shubrā al-Khaymah 2",
+    "pop": 741395,
+    "type": "qism"
+   },
+   {
+    "name": "Shibin El Qanater",
+    "ar": "شبين القناطر",
+    "translit": "Sibīn al-Qanāṭir",
+    "pop": 581892,
+    "type": "markaz"
+   },
+   {
+    "name": "Tukh",
+    "ar": "طوخ",
+    "translit": "Ṭūkh",
+    "pop": 639329,
+    "type": "markaz"
+   }
+  ]
+ },
+ "port-said": {
+  "en": "Port Said",
+  "ar": "بورسعيد",
+  "slug": "Port_Said_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Al Dawahi",
+    "ar": "الضواحي",
+    "translit": "Aḍ-Ḍawāḥy",
+    "pop": 148624,
+    "type": "qism"
+   },
+   {
+    "name": "Al Arab",
+    "ar": "العرب",
+    "translit": "Al-'Arab",
+    "pop": 60251,
+    "type": "qism"
+   },
+   {
+    "name": "Al Janoub",
+    "ar": "الجنوب",
+    "translit": "Al-Janūb",
+    "pop": 41901,
+    "type": "qism"
+   },
+   {
+    "name": "Al Janoub 2",
+    "ar": "الجنوب",
+    "translit": "Al-Janūb 2",
+    "pop": 38273,
+    "type": "qism"
+   },
+   {
+    "name": "Al Manakh",
+    "ar": "المناخ",
+    "translit": "Al-Manākh",
+    "pop": 84679,
+    "type": "qism"
+   },
+   {
+    "name": "Al Manasra",
+    "ar": "المناصرة",
+    "translit": "Al-Manāṣrah",
+    "pop": 5587,
+    "type": "qism"
+   },
+   {
+    "name": "Al Sharq",
+    "ar": "الشرق",
+    "translit": "Ash-Sharq",
+    "pop": 34679,
+    "type": "qism"
+   },
+   {
+    "name": "Al Zohur",
+    "ar": "شرطة الزهور",
+    "translit": "Az-Zuhūr",
+    "pop": 266381,
+    "type": "qism"
+   },
+   {
+    "name": "Port Fuad",
+    "ar": "بورفؤاد",
+    "translit": "Būr Fuād",
+    "pop": 89541,
+    "type": "qism"
+   },
+   {
+    "name": "Port Fuad 2",
+    "ar": "بورفؤاد",
+    "translit": "Būr Fuād 2",
+    "pop": 12026,
+    "type": "qism"
+   },
+   {
+    "name": "Police Department Port Said",
+    "ar": "ميناء بورسعيد",
+    "translit": "Idārah Shurṭah Mīnā' Būr Sa'īd",
+    "pop": 0,
+    "type": "police"
+   },
+   {
+    "name": "Mubarak East",
+    "ar": "شرق التفريعة",
+    "translit": "Mubārak - Sharq at-Tafrī'tah",
+    "pop": 7299,
+    "type": "qism"
+   }
+  ]
+ },
+ "suez": {
+  "en": "Suez",
+  "ar": "السويس",
+  "slug": "Suez_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Arbaeen",
+    "ar": "الأربعين",
+    "translit": "Al-Arba'īn",
+    "pop": 287620,
+    "type": "qism"
+   },
+   {
+    "name": "Ganayen",
+    "ar": "الجناين",
+    "translit": "Al-Janāyin",
+    "pop": 142504,
+    "type": "qism"
+   },
+   {
+    "name": "Suez",
+    "ar": "السويس",
+    "translit": "As-Suways",
+    "pop": 88356,
+    "type": "qism"
+   },
+   {
+    "name": "Attaka",
+    "ar": "عتاقة",
+    "translit": "Atāqah",
+    "pop": 75698,
+    "type": "qism"
+   },
+   {
+    "name": "Faisal",
+    "ar": "فيصل",
+    "translit": "Fayṣal",
+    "pop": 194243,
+    "type": "qism"
+   },
+   {
+    "name": "Port Suez Police Department",
+    "ar": "ميناء السويس",
+    "translit": "Idārah Shurṭah Mīnā' as-Suways",
+    "pop": 0,
+    "type": "police"
+   }
+  ]
+ },
+ "dakahlia": {
+  "en": "Dakahlia",
+  "ar": "الدقهلية",
+  "slug": "Dakahlia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Aga",
+    "ar": "أجا",
+    "translit": "Agā",
+    "pop": 567756,
+    "type": "markaz"
+   },
+   {
+    "name": "El Gamaliya",
+    "ar": "الجمالية",
+    "translit": "Al-Gamāliyah",
+    "pop": 138291,
+    "type": "markaz"
+   },
+   {
+    "name": "El Kurdi",
+    "ar": "الكردى",
+    "translit": "Al-Kurdi",
+    "pop": 45592,
+    "type": "qism"
+   },
+   {
+    "name": "El Mansoura",
+    "ar": "المنصورة",
+    "translit": "Al-Manṣūrah",
+    "pop": 650178,
+    "type": "markaz"
+   },
+   {
+    "name": "El Mansoura 1",
+    "ar": "المنصورة",
+    "translit": "Al-Manṣūrah 1",
+    "pop": 360534,
+    "type": "qism"
+   },
+   {
+    "name": "El Mansoura 2",
+    "ar": "المنصورة",
+    "translit": "Al-Manṣūrah 2",
+    "pop": 270948,
+    "type": "qism"
+   },
+   {
+    "name": "El Manzala",
+    "ar": "المنزلة",
+    "translit": "Al-Manzilah",
+    "pop": 360649,
+    "type": "markaz"
+   },
+   {
+    "name": "El Matareya",
+    "ar": "المطرية",
+    "translit": "Al-Maṭariyah",
+    "pop": 202191,
+    "type": "markaz"
+   },
+   {
+    "name": "El Senbellawein",
+    "ar": "السنبلاوين",
+    "translit": "As-Sinbillāwayn",
+    "pop": 605340,
+    "type": "markaz"
+   },
+   {
+    "name": "Beni Ebeid",
+    "ar": "بنى عبيد",
+    "translit": "Banī Ubayd",
+    "pop": 141856,
+    "type": "markaz"
+   },
+   {
+    "name": "Belqas",
+    "ar": "بلقاس",
+    "translit": "Bilqās",
+    "pop": 568532,
+    "type": "markaz"
+   },
+   {
+    "name": "Dikirnis",
+    "ar": "دكرنس",
+    "translit": "Dikirnis",
+    "pop": 379591,
+    "type": "markaz"
+   },
+   {
+    "name": "Gamasa",
+    "ar": "جمصة",
+    "translit": "Gamaṣah",
+    "pop": 4520,
+    "type": "qism"
+   },
+   {
+    "name": "Maḥallat Damanah",
+    "ar": "محلة دمنة",
+    "translit": "Maḥallat Damanah",
+    "pop": 67665,
+    "type": "markaz"
+   },
+   {
+    "name": "Minyet El Nasr",
+    "ar": "منية النصر",
+    "translit": "Minyat an-Naṣr",
+    "pop": 287468,
+    "type": "markaz"
+   },
+   {
+    "name": "Mit Ghamr",
+    "ar": "ميت غمر",
+    "translit": "Mīt Ghamr",
+    "pop": 156109,
+    "type": "qism"
+   },
+   {
+    "name": "Mit Salsil",
+    "ar": "ميت سلسيل",
+    "translit": "Mīt Salsīl",
+    "pop": 73417,
+    "type": "markaz"
+   },
+   {
+    "name": "Nabaroh",
+    "ar": "نبروة",
+    "translit": "Nabarūh",
+    "pop": 301631,
+    "type": "markaz"
+   },
+   {
+    "name": "Shirbin",
+    "ar": "شربين",
+    "translit": "Shirbīn",
+    "pop": 454737,
+    "type": "markaz"
+   },
+   {
+    "name": "Talkha",
+    "ar": "طلخا",
+    "translit": "Ṭalkhā",
+    "pop": 421037,
+    "type": "markaz"
+   },
+   {
+    "name": "Timay El Imdid",
+    "ar": "تمى الأمديد",
+    "translit": "Timay al-Imdīd",
+    "pop": 209103,
+    "type": "markaz"
+   }
+  ]
+ },
+ "al-sharqia": {
+  "en": "Sharqia",
+  "ar": "الشرقية",
+  "slug": "Sharqia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Hammad",
+    "ar": "أبو حماد",
+    "translit": "Abū Ḥammād",
+    "pop": 465376,
+    "type": "markaz"
+   },
+   {
+    "name": "Abu Kebir",
+    "ar": "أبو كبير",
+    "translit": "Abū Kabīr",
+    "pop": 491984,
+    "type": "markaz"
+   },
+   {
+    "name": "El Husseiniya",
+    "ar": "الحسينية",
+    "translit": "El-Ḥusayniya",
+    "pop": 373774,
+    "type": "markaz"
+   },
+   {
+    "name": "El Ibrahimiya",
+    "ar": "الأبراهيمية",
+    "translit": "El-Ibrāhīmiya",
+    "pop": 200590,
+    "type": "markaz"
+   },
+   {
+    "name": "El Qanayat",
+    "ar": "القنايات",
+    "translit": "El-Qanāyāt",
+    "pop": 74611,
+    "type": "qism"
+   },
+   {
+    "name": "El Qurein",
+    "ar": "القرين",
+    "translit": "El-Qurayn",
+    "pop": 99884,
+    "type": "qism"
+   },
+   {
+    "name": "New Salhia",
+    "ar": "الصالحية الجديدة",
+    "translit": "Eṣ-Ṣaliḥiyah el-Jedīda",
+    "pop": 62610,
+    "type": "qism"
+   },
+   {
+    "name": "Awlad Saqr",
+    "ar": "أولاد صقر",
+    "translit": "Awlād Ṣaqr",
+    "pop": 244870,
+    "type": "markaz"
+   },
+   {
+    "name": "Zagazig 1",
+    "ar": "الزقازيق",
+    "translit": "Ez-Zaqāzīq 1",
+    "pop": 208682,
+    "type": "qism"
+   },
+   {
+    "name": "Zagazig 2",
+    "ar": "الزقازيق",
+    "translit": "Ez-Zaqāzīq 2",
+    "pop": 245662,
+    "type": "qism"
+   },
+   {
+    "name": "Zagazig",
+    "ar": "الزقازيق",
+    "translit": "Ez-Zaqāzīq",
+    "pop": 933504,
+    "type": "markaz"
+   },
+   {
+    "name": "Bilbeis",
+    "ar": "بلبيس",
+    "translit": "Bilbays",
+    "pop": 889709,
+    "type": "markaz"
+   },
+   {
+    "name": "Diyarb Negm",
+    "ar": "ديرب نجم",
+    "translit": "Diyarb Najm",
+    "pop": 532950,
+    "type": "markaz"
+   },
+   {
+    "name": "Faqous",
+    "ar": "فاقوس",
+    "translit": "Fāqūs",
+    "pop": 104244,
+    "type": "qism"
+   },
+   {
+    "name": "Hihya",
+    "ar": "ههيا",
+    "translit": "Hihyā",
+    "pop": 326627,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr Saqr",
+    "ar": "كفر صقر",
+    "translit": "Kafr Ṣaqr",
+    "pop": 302084,
+    "type": "markaz"
+   },
+   {
+    "name": "10th of Ramadan City 1",
+    "ar": "مدينة عشرة رمضان",
+    "translit": "Madīnat 'Ashirh min-Ramaḍān 1",
+    "pop": 87808,
+    "type": "qism"
+   },
+   {
+    "name": "10th of Ramadan City 2",
+    "ar": "مدينة عشرة رمضان",
+    "translit": "Madīnat 'Ashirh min-Ramaḍān 2",
+    "pop": 171997,
+    "type": "qism"
+   },
+   {
+    "name": "Mashtool El Souk",
+    "ar": "مشتول السوق",
+    "translit": "Mashtūl es-Sūq",
+    "pop": 241857,
+    "type": "markaz"
+   },
+   {
+    "name": "Minya El Qamh",
+    "ar": "منيا القمح",
+    "translit": "Minyā el-Qamḥ",
+    "pop": 831505,
+    "type": "markaz"
+   },
+   {
+    "name": "Minshat Abu Omar",
+    "ar": "منشاه ابوعمر",
+    "translit": "Munshāh Abū 'Umar",
+    "pop": 86670,
+    "type": "markaz"
+   },
+   {
+    "name": "Tanis",
+    "ar": "صان الحجر",
+    "translit": "Ṣān el-Ḥajar",
+    "pop": 158443,
+    "type": "markaz"
+   }
+  ]
+ },
+ "gharbia": {
+  "en": "Gharbia",
+  "ar": "الغربية",
+  "slug": "Gharbia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "El Mahalla El Kubra",
+    "ar": "المحله الكبرى",
+    "translit": "Al‑Maḥallah al‑Kubrā",
+    "pop": 829692,
+    "type": "markaz"
+   },
+   {
+    "name": "El Mahalla El Kubra 1",
+    "ar": "المحلة الكبرى",
+    "translit": "Al‑Maḥallah al‑Kubrā 1",
+    "pop": 186805,
+    "type": "qism"
+   },
+   {
+    "name": "El Mahalla El Kubra 2",
+    "ar": "المحلة الكبرى",
+    "translit": "Al‑Maḥallah al‑Kubrā 2",
+    "pop": 289541,
+    "type": "qism"
+   },
+   {
+    "name": "El Mahalla El Kubra 3",
+    "ar": "المحلة الكبرى",
+    "translit": "Al‑Maḥallah al‑Kubrā 3",
+    "pop": 133652,
+    "type": "qism"
+   },
+   {
+    "name": "El Sunta",
+    "ar": "السنطة",
+    "translit": "As‑Sanṭah",
+    "pop": 507934,
+    "type": "markaz"
+   },
+   {
+    "name": "Basyoun",
+    "ar": "بسيون",
+    "translit": "Basyūn",
+    "pop": 318370,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr El Zayat",
+    "ar": "كفر الزيات",
+    "translit": "Kafr az‑Zayyāt",
+    "pop": 486055,
+    "type": "markaz"
+   },
+   {
+    "name": "Kotoor",
+    "ar": "قطور",
+    "translit": "Quṭūr",
+    "pop": 357643,
+    "type": "markaz"
+   },
+   {
+    "name": "Samanoud",
+    "ar": "سمنود",
+    "translit": "Samannūd",
+    "pop": 426257,
+    "type": "markaz"
+   },
+   {
+    "name": "Tanta",
+    "ar": "طنطا",
+    "translit": "Ṭanṭā",
+    "pop": 716116,
+    "type": "markaz"
+   },
+   {
+    "name": "Tanta 1",
+    "ar": "طنطا",
+    "translit": "Ṭanṭā 1",
+    "pop": 315737,
+    "type": "qism"
+   },
+   {
+    "name": "Tanta 2",
+    "ar": "طنطا",
+    "translit": "Ṭanṭā 2",
+    "pop": 277863,
+    "type": "qism"
+   },
+   {
+    "name": "Zefta",
+    "ar": "زفتى",
+    "translit": "Ziftā",
+    "pop": 449066,
+    "type": "markaz"
+   },
+   {
+    "name": "Zefta (urban)",
+    "ar": "زفتى",
+    "translit": "Ziftā",
+    "pop": 114983,
+    "type": "qism"
+   }
+  ]
+ },
+ "monufia": {
+  "en": "Monufia",
+  "ar": "المنوفية",
+  "slug": "Monufia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "El Bagour",
+    "ar": "الباجور",
+    "translit": "Al-Bājūr",
+    "pop": 436371,
+    "type": "markaz"
+   },
+   {
+    "name": "Ashmoun",
+    "ar": "أشمون",
+    "translit": "Ashmūn",
+    "pop": 920871,
+    "type": "markaz"
+   },
+   {
+    "name": "El Shohada",
+    "ar": "الشهداء",
+    "translit": "Ash-Shuhadā'",
+    "pop": 377133,
+    "type": "markaz"
+   },
+   {
+    "name": "Birket el Sab",
+    "ar": "بركة السبع",
+    "translit": "Birkat as-Sab'",
+    "pop": 338111,
+    "type": "markaz"
+   },
+   {
+    "name": "Sadat City",
+    "ar": "و مدينة السادات",
+    "translit": "Madīnat as-Sādāt",
+    "pop": 196666,
+    "type": "markaz"
+   },
+   {
+    "name": "Menouf",
+    "ar": "مدينة منوف",
+    "translit": "Minūf",
+    "pop": 129179,
+    "type": "qism"
+   },
+   {
+    "name": "Quweisna",
+    "ar": "قويسنا",
+    "translit": "Quwaysinā",
+    "pop": 537968,
+    "type": "markaz"
+   },
+   {
+    "name": "Shibin el Kom",
+    "ar": "شبين الكوم",
+    "translit": "Shibīn al-Kawm",
+    "pop": 275347,
+    "type": "qism"
+   },
+   {
+    "name": "Sers El Lyan",
+    "ar": "سرس الليان",
+    "translit": "Sirs al-Layyānah",
+    "pop": 80327,
+    "type": "qism"
+   },
+   {
+    "name": "Tala",
+    "ar": "تلا",
+    "translit": "Talā",
+    "pop": 422980,
+    "type": "markaz"
+   }
+  ]
+ },
+ "beheira": {
+  "en": "Beheira",
+  "ar": "البحيرة",
+  "slug": "Beheira_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu El Matamir",
+    "ar": "ابو المطامير",
+    "translit": "Abū al-Maṭāmīr",
+    "pop": 603640,
+    "type": "markaz"
+   },
+   {
+    "name": "Abu Hummus",
+    "ar": "أبو حمص",
+    "translit": "Abū Ḥummuṣ",
+    "pop": 581820,
+    "type": "markaz"
+   },
+   {
+    "name": "El Delengat",
+    "ar": "الدلنجات",
+    "translit": "Ad-Dilinjāt",
+    "pop": 400570,
+    "type": "markaz"
+   },
+   {
+    "name": "Mahmoudiyah",
+    "ar": "المحمودية",
+    "translit": "Al-Maḥmūdiyah",
+    "pop": 305974,
+    "type": "markaz"
+   },
+   {
+    "name": "Rahmaniya",
+    "ar": "الرحمانية",
+    "translit": "Ar-Raḥmāniyah",
+    "pop": 176315,
+    "type": "markaz"
+   },
+   {
+    "name": "Badr",
+    "ar": "بدر",
+    "translit": "Badr",
+    "pop": 208542,
+    "type": "markaz"
+   },
+   {
+    "name": "Damanhour",
+    "ar": "دمنهور",
+    "translit": "Damanhūr",
+    "pop": 327352,
+    "type": "qism"
+   },
+   {
+    "name": "West Nubariyah",
+    "ar": "غرب النوبارية",
+    "translit": "Gharb an-Nūbāriyah",
+    "pop": 130405,
+    "type": "qism"
+   },
+   {
+    "name": "Hosh Essa",
+    "ar": "حوش عيسى",
+    "translit": "Ḥawsh 'Īsā",
+    "pop": 339556,
+    "type": "markaz"
+   },
+   {
+    "name": "Edku",
+    "ar": "إدكو",
+    "translit": "Idkū",
+    "pop": 257873,
+    "type": "markaz"
+   },
+   {
+    "name": "Itay El Barud",
+    "ar": "إيتاى البارود",
+    "translit": "Ityāy al-Bārūd",
+    "pop": 476197,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr El Dawwar",
+    "ar": "كفر الدوار",
+    "translit": "Kafr ad-Dawwār",
+    "pop": 344133,
+    "type": "qism"
+   },
+   {
+    "name": "Kom Hamada",
+    "ar": "كوم حمادة",
+    "translit": "Kawm Ḥamādah",
+    "pop": 496752,
+    "type": "markaz"
+   },
+   {
+    "name": "Rosetta",
+    "ar": "رشيد",
+    "translit": "Rashīd",
+    "pop": 309188,
+    "type": "markaz"
+   },
+   {
+    "name": "Shubrakhit",
+    "ar": "شبرا خيت",
+    "translit": "Shubrākhīt",
+    "pop": 302429,
+    "type": "markaz"
+   },
+   {
+    "name": "Natrn Valley",
+    "ar": "وادى النطرون",
+    "translit": "Wadi an-Natrun",
+    "pop": 90576,
+    "type": "markaz"
+   }
+  ]
+ },
+ "kafr-el-sheikh": {
+  "en": "Kafr El Sheikh",
+  "ar": "كفر الشيخ",
+  "slug": "Kafr_El_Sheikh_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Burullus",
+    "ar": "البرلس",
+    "translit": "Al-Burulus",
+    "pop": 259358,
+    "type": "markaz"
+   },
+   {
+    "name": "El Hamool",
+    "ar": "الحامول",
+    "translit": "Al-Ḥāmūl",
+    "pop": 317687,
+    "type": "markaz"
+   },
+   {
+    "name": "El Reyad",
+    "ar": "الرياض",
+    "translit": "Ar-Riyād",
+    "pop": 204100,
+    "type": "markaz"
+   },
+   {
+    "name": "Bila",
+    "ar": "بيلا",
+    "translit": "Bilā",
+    "pop": 90380,
+    "type": "qism"
+   },
+   {
+    "name": "Desouk",
+    "ar": "دسوق",
+    "translit": "Disūq",
+    "pop": 151492,
+    "type": "qism"
+   },
+   {
+    "name": "Fuwa",
+    "ar": "فوه",
+    "translit": "Fuwah",
+    "pop": 197682,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr el Sheikh",
+    "ar": "كفر الشيخ",
+    "translit": "Kafr ash-Shaykh",
+    "pop": 489054,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr el Sheikh 1",
+    "ar": "كفر الشيخ",
+    "translit": "Kafr ash-Shaykh 1",
+    "pop": 157222,
+    "type": "qism"
+   },
+   {
+    "name": "Kafr el Sheikh 2",
+    "ar": "كفر الشيخ",
+    "translit": "Kafr ash-Shaykh 2",
+    "pop": 40212,
+    "type": "qism"
+   },
+   {
+    "name": "Metoubes",
+    "ar": "مطوبس",
+    "translit": "Muṭūbis",
+    "pop": 331460,
+    "type": "markaz"
+   },
+   {
+    "name": "Qallin",
+    "ar": "قلين",
+    "translit": "Qallīn",
+    "pop": 290876,
+    "type": "markaz"
+   },
+   {
+    "name": "Sidi Salem",
+    "ar": "سيدى سالم",
+    "translit": "Sīdī Sālim",
+    "pop": 479594,
+    "type": "markaz"
+   }
+  ]
+ },
+ "damietta": {
+  "en": "Damietta",
+  "ar": "دمياط",
+  "slug": "Damietta_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Al Sarw",
+    "ar": "السرو",
+    "translit": "As-Sarw",
+    "pop": 29782,
+    "type": "qism"
+   },
+   {
+    "name": "El Zarqa",
+    "ar": "الزرقا",
+    "translit": "Az-Zarqā",
+    "pop": 151020,
+    "type": "markaz"
+   },
+   {
+    "name": "Damietta",
+    "ar": "دمياط",
+    "translit": "Dumyāṭ",
+    "pop": 354716,
+    "type": "markaz"
+   },
+   {
+    "name": "Damietta 1",
+    "ar": "دمياط",
+    "translit": "Dumyāṭ 1",
+    "pop": 120752,
+    "type": "qism"
+   },
+   {
+    "name": "Damietta 2",
+    "ar": "دمياط",
+    "translit": "Dumyāṭ 2",
+    "pop": 190357,
+    "type": "qism"
+   },
+   {
+    "name": "Faraskur",
+    "ar": "فارسكور",
+    "translit": "Fāraskūr",
+    "pop": 273979,
+    "type": "markaz"
+   },
+   {
+    "name": "Police Dept. Port of Damietta",
+    "ar": "إداره شرطه ميناء دمياط الجديد",
+    "translit": "Idārah Shurṭah Mīnā' Dumyāṭ al-Jadīd",
+    "pop": 0,
+    "type": "police"
+   },
+   {
+    "name": "Kafr El Battikh",
+    "ar": "كفر البطيخ",
+    "translit": "Kafr al-Baṭṭīkh",
+    "pop": 142627,
+    "type": "markaz"
+   },
+   {
+    "name": "Kafr Saad",
+    "ar": "كفر سعد",
+    "translit": "Kafr Sa'd",
+    "pop": 281533,
+    "type": "markaz"
+   },
+   {
+    "name": "New Damietta",
+    "ar": "مدينه دمياط الجديده",
+    "translit": "Madīnat Dumyāṭ al-Jadīdah",
+    "pop": 55434,
+    "type": "qism"
+   },
+   {
+    "name": "Ras El Bar",
+    "ar": "رأس البر",
+    "translit": "Ra's al-Bar",
+    "pop": 10386,
+    "type": "qism"
+   }
+  ]
+ },
+ "aswan": {
+  "en": "Aswan",
+  "ar": "أسوان",
+  "slug": "Aswan_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Simbel",
+    "ar": "أبو سمبل",
+    "translit": "Abū Simbil",
+    "pop": 8317,
+    "type": "markaz"
+   },
+   {
+    "name": "Aswan",
+    "ar": "أسوان",
+    "translit": "Aswān",
+    "pop": 73387,
+    "type": "markaz"
+   },
+   {
+    "name": "Aswan 1",
+    "ar": "أسوان",
+    "translit": "Aswān 1",
+    "pop": 188712,
+    "type": "qism"
+   },
+   {
+    "name": "Aswan 2",
+    "ar": "أسوان",
+    "translit": "Aswān 2",
+    "pop": 208408,
+    "type": "qism"
+   },
+   {
+    "name": "Daraw",
+    "ar": "دراو",
+    "translit": "Daraw",
+    "pop": 151380,
+    "type": "markaz"
+   },
+   {
+    "name": "Edfu",
+    "ar": "أدفو",
+    "translit": "Idfū",
+    "pop": 499577,
+    "type": "markaz"
+   },
+   {
+    "name": "Kom Ombo",
+    "ar": "كوم امبو",
+    "translit": "Kawm Umbū",
+    "pop": 418006,
+    "type": "markaz"
+   },
+   {
+    "name": "New Aswan",
+    "ar": "مدينة أسوان الجديدة",
+    "translit": "Madīnat Aswān al-Jadīdah",
+    "pop": 118,
+    "type": "new city"
+   },
+   {
+    "name": "New Tushka",
+    "ar": "مدينة توشكى الجديدة",
+    "translit": "Madīnat Tūshka al-Jadīdah",
+    "pop": 0,
+    "type": "new city"
+   },
+   {
+    "name": "Nasr",
+    "ar": "نصر",
+    "translit": "Naṣr",
+    "pop": 95306,
+    "type": "markaz"
+   }
+  ]
+ },
+ "asyut": {
+  "en": "Asyut",
+  "ar": "أسيوط",
+  "slug": "Asyut_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abnub",
+    "ar": "أبنوب",
+    "translit": "Abnūb",
+    "pop": 469686,
+    "type": "markaz"
+   },
+   {
+    "name": "Abu Tig",
+    "ar": "ابو تيج",
+    "translit": "Abū Tīj",
+    "pop": 110510,
+    "type": "qism"
+   },
+   {
+    "name": "El Badari",
+    "ar": "البدارى",
+    "translit": "Al-Badārī",
+    "pop": 307072,
+    "type": "markaz"
+   },
+   {
+    "name": "El Fateh",
+    "ar": "الفتح",
+    "translit": "Al-Fatḥ",
+    "pop": 359263,
+    "type": "markaz"
+   },
+   {
+    "name": "El Ghanayem",
+    "ar": "الغنايم",
+    "translit": "Al-Ghanāyim",
+    "pop": 154088,
+    "type": "markaz"
+   },
+   {
+    "name": "El Qusiya",
+    "ar": "القوصية",
+    "translit": "Al-Qūṣiyah",
+    "pop": 526837,
+    "type": "markaz"
+   },
+   {
+    "name": "Asyut",
+    "ar": "أسيوط",
+    "translit": "Asyūṭ",
+    "pop": 578782,
+    "type": "markaz"
+   },
+   {
+    "name": "Asyut 1",
+    "ar": "أسيوط",
+    "translit": "Asyūṭ 1",
+    "pop": 299892,
+    "type": "qism"
+   },
+   {
+    "name": "Asyut 2",
+    "ar": "أسيوط",
+    "translit": "Asyūṭ 2",
+    "pop": 254312,
+    "type": "qism"
+   },
+   {
+    "name": "Dairut",
+    "ar": "ديروط",
+    "translit": "Dayrūṭ",
+    "pop": 674516,
+    "type": "markaz"
+   },
+   {
+    "name": "New Asyut",
+    "ar": "مدينة اسيوط الجديدة",
+    "translit": "Madīnat Asyūṭ al-Jadīdah",
+    "pop": 9674,
+    "type": "new city"
+   },
+   {
+    "name": "Manfalut",
+    "ar": "منفلوط",
+    "translit": "Manfalūṭ",
+    "pop": 595750,
+    "type": "markaz"
+   },
+   {
+    "name": "Sahel Selim",
+    "ar": "ساحل سليم",
+    "translit": "Sāḥīl Salim",
+    "pop": 205847,
+    "type": "markaz"
+   },
+   {
+    "name": "Sidfa",
+    "ar": "صدفا",
+    "translit": "Ṣidfa",
+    "pop": 207303,
+    "type": "markaz"
+   }
+  ]
+ },
+ "beni-suef": {
+  "en": "Beni Suef",
+  "ar": "بني سويف",
+  "slug": "Beni_Suef_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Beni Suef",
+    "ar": "بنى سويف",
+    "translit": "Banī Suwayf",
+    "pop": 288642,
+    "type": "qism"
+   },
+   {
+    "name": "Biba",
+    "ar": "ببا",
+    "translit": "Bibā",
+    "pop": 524012,
+    "type": "markaz"
+   },
+   {
+    "name": "El Fashn",
+    "ar": "الفشن",
+    "translit": "Al-Fashn",
+    "pop": 527561,
+    "type": "markaz"
+   },
+   {
+    "name": "El Wasta",
+    "ar": "الواسطى",
+    "translit": "Al-Wāsṭā",
+    "pop": 545989,
+    "type": "markaz"
+   },
+   {
+    "name": "Ihnasiya",
+    "ar": "إهناسيا",
+    "translit": "Ihnāsiyā",
+    "pop": 435532,
+    "type": "markaz"
+   },
+   {
+    "name": "Nasser",
+    "ar": "ناصر",
+    "translit": "Nāṣir",
+    "pop": 373510,
+    "type": "markaz"
+   },
+   {
+    "name": "New Beni Suef",
+    "ar": "مدينة بنى سويف الجديدة",
+    "translit": "Madīnat Banī Suwayf al-Jadīdah",
+    "pop": 34108,
+    "type": "qism"
+   },
+   {
+    "name": "Sumusta El Waqf",
+    "ar": "سمسطا",
+    "translit": "Sumusṭā al-Waqf",
+    "pop": 310449,
+    "type": "markaz"
+   }
+  ]
+ },
+ "minya": {
+  "en": "Minya",
+  "ar": "المنيا",
+  "slug": "Minya_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Qirqas",
+    "ar": "ابو قرقاص",
+    "translit": "Abū Qurqās",
+    "pop": 684612,
+    "type": "markaz"
+   },
+   {
+    "name": "El Idwa",
+    "ar": "العدوة",
+    "translit": "Al-'Idwah",
+    "pop": 281729,
+    "type": "markaz"
+   },
+   {
+    "name": "Minya",
+    "ar": "المنيا",
+    "translit": "Al-Minyā",
+    "pop": 762530,
+    "type": "markaz"
+   },
+   {
+    "name": "Minya 1",
+    "ar": "المنيا",
+    "translit": "Al-Minyā 1",
+    "pop": 56487,
+    "type": "qism"
+   },
+   {
+    "name": "Minya 2",
+    "ar": "المنيا",
+    "translit": "Al-Minyā 2",
+    "pop": 130622,
+    "type": "qism"
+   },
+   {
+    "name": "Minya 3",
+    "ar": "المنيا",
+    "translit": "Al-Minyā 3",
+    "pop": 107907,
+    "type": "qism"
+   },
+   {
+    "name": "Beni Mazar",
+    "ar": "بنى مزار",
+    "translit": "Banī Mazār",
+    "pop": 639122,
+    "type": "markaz"
+   },
+   {
+    "name": "Deir Mawas",
+    "ar": "دير مواس",
+    "translit": "Dayr Mawās",
+    "pop": 466443,
+    "type": "markaz"
+   },
+   {
+    "name": "New Minya",
+    "ar": "المنيا الجديدة",
+    "translit": "Madīnat al-Minyā al-Jadīdah",
+    "pop": 18173,
+    "type": "qism"
+   },
+   {
+    "name": "Maghagha",
+    "ar": "مغاغة",
+    "translit": "Maghāghah",
+    "pop": 596474,
+    "type": "markaz"
+   },
+   {
+    "name": "Mallawi",
+    "ar": "ملوى",
+    "translit": "Mallawī",
+    "pop": 839418,
+    "type": "markaz"
+   },
+   {
+    "name": "Matai",
+    "ar": "مطاى",
+    "translit": "Maṭāy",
+    "pop": 364183,
+    "type": "markaz"
+   },
+   {
+    "name": "Samalut East",
+    "ar": "سمالوط شرق",
+    "translit": "Samālūṭ Sharq",
+    "pop": 359601,
+    "type": "markaz"
+   },
+   {
+    "name": "Samalut West",
+    "ar": "سمالوط غرب",
+    "translit": "Samālūṭ Gharb",
+    "pop": 547908,
+    "type": "markaz"
+   }
+  ]
+ },
+ "qena": {
+  "en": "Qena",
+  "ar": "قنا",
+  "slug": "Qena_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Tesht",
+    "ar": "أبوتشت",
+    "translit": "Abū Tisht",
+    "pop": 530798,
+    "type": "markaz"
+   },
+   {
+    "name": "Dishna",
+    "ar": "دشنا",
+    "translit": "Dishnā",
+    "pop": 443079,
+    "type": "markaz"
+   },
+   {
+    "name": "El Waqf",
+    "ar": "الوقف",
+    "translit": "Al-Waqf",
+    "pop": 92142,
+    "type": "markaz"
+   },
+   {
+    "name": "Farshut",
+    "ar": "فرشوط",
+    "translit": "Farshūṭ",
+    "pop": 214387,
+    "type": "markaz"
+   },
+   {
+    "name": "Nag Hammadi",
+    "ar": "نجع حمادى",
+    "translit": "Naj' Ḥammādī",
+    "pop": 660690,
+    "type": "markaz"
+   },
+   {
+    "name": "Naqada",
+    "ar": "نقادة",
+    "translit": "Naqādah",
+    "pop": 171910,
+    "type": "markaz"
+   },
+   {
+    "name": "New Qena",
+    "ar": "مدينة قنا الجديدة",
+    "translit": "Madīnat Qinā al-Jadīdah",
+    "pop": 1699,
+    "type": "new city"
+   },
+   {
+    "name": "Qena",
+    "ar": "قنا",
+    "translit": "Qinā",
+    "pop": 261945,
+    "type": "qism"
+   },
+   {
+    "name": "Qift (Gebtu/Coptos)",
+    "ar": "قفط",
+    "translit": "Qifṭ",
+    "pop": 162438,
+    "type": "markaz"
+   },
+   {
+    "name": "Qus",
+    "ar": "قوص",
+    "translit": "Qūṣ",
+    "pop": 466855,
+    "type": "markaz"
+   }
+  ]
+ },
+ "luxor": {
+  "en": "Luxor",
+  "ar": "الأقصر",
+  "slug": "Luxor_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Qurnah",
+    "ar": "القرنه",
+    "translit": "Al-Qarnah",
+    "pop": 180120,
+    "type": "markaz"
+   },
+   {
+    "name": "Luxor",
+    "ar": "الأقصر",
+    "translit": "Al-Uqṣur",
+    "pop": 280525,
+    "type": "qism"
+   },
+   {
+    "name": "Armant",
+    "ar": "أرمنت",
+    "translit": "Armant",
+    "pop": 193337,
+    "type": "markaz"
+   },
+   {
+    "name": "Esna",
+    "ar": "إسنا",
+    "translit": "Isnā",
+    "pop": 472175,
+    "type": "markaz"
+   },
+   {
+    "name": "Thebes (Tiba)",
+    "ar": "طيبة",
+    "translit": "Ṭībah",
+    "pop": 80351,
+    "type": "markaz"
+   }
+  ]
+ },
+ "red-sea": {
+  "en": "Red Sea",
+  "ar": "البحر الأحمر",
+  "slug": "Red_Sea_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Hurghada 1",
+    "ar": "الغردقة",
+    "translit": "Al-Ghurdaqah 1",
+    "pop": 83888,
+    "type": "qism"
+   },
+   {
+    "name": "Hurghada 2",
+    "ar": "الغردقة",
+    "translit": "Al-Ghurdaqah 2",
+    "pop": 128713,
+    "type": "qism"
+   },
+   {
+    "name": "El Qusair",
+    "ar": "القصير",
+    "translit": "Al-Quṣayr",
+    "pop": 53230,
+    "type": "qism"
+   },
+   {
+    "name": "Shalateen",
+    "ar": "الشلاتين",
+    "translit": "Ash-Shalātīn",
+    "pop": 13761,
+    "type": "qism"
+   },
+   {
+    "name": "Halaib",
+    "ar": "حلايب",
+    "translit": "Ḥalāyib",
+    "pop": 8312,
+    "type": "qism"
+   },
+   {
+    "name": "Marsa Alam",
+    "ar": "مرسى علم",
+    "translit": "Marsā 'Alam",
+    "pop": 9147,
+    "type": "qism"
+   },
+   {
+    "name": "Ras Ghareb",
+    "ar": "رأس غارب",
+    "translit": "Ras Ghārib",
+    "pop": 46297,
+    "type": "qism"
+   },
+   {
+    "name": "Safaga",
+    "ar": "سفاجا",
+    "translit": "Safājā",
+    "pop": 56721,
+    "type": "qism"
+   }
+  ]
+ },
+ "new-valley": {
+  "en": "New Valley",
+  "ar": "الوادي الجديد",
+  "slug": "New_Valley_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Kharga",
+    "ar": "الواحات الخارجة",
+    "translit": "Al-Wāḥāt al-Khārijah",
+    "pop": 104683,
+    "type": "qism"
+   },
+   {
+    "name": "Balat",
+    "ar": "بلاط",
+    "translit": "Balāṭ",
+    "pop": 13025,
+    "type": "markaz"
+   },
+   {
+    "name": "Dakhla",
+    "ar": "الداخلة",
+    "translit": "Al-Dākhlah",
+    "pop": 95019,
+    "type": "markaz"
+   },
+   {
+    "name": "Farafra",
+    "ar": "الفرافرة",
+    "translit": "Al-Farāfirah",
+    "pop": 37509,
+    "type": "markaz"
+   },
+   {
+    "name": "Baris",
+    "ar": "باريس",
+    "translit": "Bārīs",
+    "pop": 14767,
+    "type": "markaz"
+   },
+   {
+    "name": "Kharga Oasis",
+    "ar": "الخارجة",
+    "translit": "Al-Khārijah",
+    "pop": 72558,
+    "type": "qism"
+   }
+  ]
+ },
+ "sohag": {
+  "en": "Sohag",
+  "ar": "سوهاج",
+  "slug": "Sohag_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Akhmim",
+    "ar": "أخميم",
+    "translit": "Akhmīm",
+    "pop": 498670,
+    "type": "markaz"
+   },
+   {
+    "name": "El Balyana",
+    "ar": "البلينا",
+    "translit": "Al-Balyanā",
+    "pop": 595606,
+    "type": "markaz"
+   },
+   {
+    "name": "El Kawthar",
+    "ar": "الكوثر",
+    "translit": "Al-Kawthar",
+    "pop": 5543,
+    "type": "qism"
+   },
+   {
+    "name": "El Maragha",
+    "ar": "المراغة",
+    "translit": "Al-Marāghah",
+    "pop": 447222,
+    "type": "markaz"
+   },
+   {
+    "name": "El Munsha",
+    "ar": "المنشأة",
+    "translit": "Al-Munsha'āh",
+    "pop": 458552,
+    "type": "markaz"
+   },
+   {
+    "name": "Aserat",
+    "ar": "العسيرات",
+    "translit": "Al-'Usayrāt",
+    "pop": 195927,
+    "type": "markaz"
+   },
+   {
+    "name": "Dar El Salam",
+    "ar": "دار السلام",
+    "translit": "Dar as-Salām",
+    "pop": 466727,
+    "type": "markaz"
+   },
+   {
+    "name": "Girga",
+    "ar": "جرجا",
+    "translit": "Jirjā",
+    "pop": 146756,
+    "type": "qism"
+   },
+   {
+    "name": "Juhaynah West",
+    "ar": "جهينة الغربية",
+    "translit": "Juhaynah al-Gharbiyah",
+    "pop": 309544,
+    "type": "markaz"
+   },
+   {
+    "name": "New Akhmim",
+    "ar": "مدينة أخميم الجديدة",
+    "translit": "Madīnat Akhmīm al-Jadīdah",
+    "pop": 0,
+    "type": "new city"
+   },
+   {
+    "name": "New Sohag",
+    "ar": "مدينة سوهاج الجديدة",
+    "translit": "Madīnat Sawhāj al-Jadīdah",
+    "pop": 200,
+    "type": "new city"
+   },
+   {
+    "name": "Saqultah",
+    "ar": "ساقلته",
+    "translit": "Sāqultah",
+    "pop": 235361,
+    "type": "markaz"
+   },
+   {
+    "name": "Sohag",
+    "ar": "سوهاج",
+    "translit": "Sawhāj",
+    "pop": 608574,
+    "type": "markaz"
+   },
+   {
+    "name": "Sohag 1",
+    "ar": "سوهاج",
+    "translit": "Sawhāj 1",
+    "pop": 150616,
+    "type": "qism"
+   },
+   {
+    "name": "Sohag 2",
+    "ar": "سوهاج",
+    "translit": "Sawhāj 2",
+    "pop": 124746,
+    "type": "qism"
+   },
+   {
+    "name": "Tahta",
+    "ar": "طهطا",
+    "translit": "Ṭahṭā",
+    "pop": 187903,
+    "type": "qism"
+   },
+   {
+    "name": "Tima",
+    "ar": "طما",
+    "translit": "Ṭimā",
+    "pop": 486899,
+    "type": "markaz"
+   }
+  ]
+ },
+ "matrouh": {
+  "en": "Matrouh",
+  "ar": "مطروح",
+  "slug": "Matrouh_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "El Dabaa",
+    "ar": "الضبعة",
+    "translit": "Aḍ-Ḍab'ah",
+    "pop": 61363,
+    "type": "qism"
+   },
+   {
+    "name": "El Alamein",
+    "ar": "العلمين",
+    "translit": "Al-'Alamayn",
+    "pop": 12398,
+    "type": "qism"
+   },
+   {
+    "name": "El Hamam",
+    "ar": "الحمام",
+    "translit": "Al-Ḥammām",
+    "pop": 65780,
+    "type": "qism"
+   },
+   {
+    "name": "El Negaila",
+    "ar": "النجيله",
+    "translit": "An-Najīlah",
+    "pop": 34593,
+    "type": "qism"
+   },
+   {
+    "name": "North Coast",
+    "ar": "الساحل الشمالى-جزء",
+    "translit": "As-Sāḥal ash-Shamāli",
+    "pop": 0,
+    "type": "qism"
+   },
+   {
+    "name": "Sallum",
+    "ar": "السلوم",
+    "translit": "As-Sallūm",
+    "pop": 20479,
+    "type": "qism"
+   },
+   {
+    "name": "Mersa Matrouh",
+    "ar": "مرسى مطروح",
+    "translit": "Marsá Maṭrūḥ",
+    "pop": 241625,
+    "type": "qism"
+   },
+   {
+    "name": "Sidi Barrani",
+    "ar": "سيدى برانى",
+    "translit": "Sīdī Barrānī",
+    "pop": 66319,
+    "type": "qism"
+   },
+   {
+    "name": "Siwa Oasis",
+    "ar": "سيوة",
+    "translit": "Sīwa",
+    "pop": 35901,
+    "type": "qism"
+   }
+  ]
+ },
+ "north-sinai": {
+  "en": "North Sinai",
+  "ar": "شمال سيناء",
+  "slug": "North_Sinai_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "El Arish 1",
+    "ar": "العريش",
+    "translit": "Al-'Arīsh 1",
+    "pop": 60219,
+    "type": "qism"
+   },
+   {
+    "name": "El Arish 2",
+    "ar": "العريش",
+    "translit": "Al-'Arīsh 2",
+    "pop": 70856,
+    "type": "qism"
+   },
+   {
+    "name": "El Arish 3",
+    "ar": "العريش",
+    "translit": "Al-'Arīsh 3",
+    "pop": 47701,
+    "type": "qism"
+   },
+   {
+    "name": "El Arish 4",
+    "ar": "العريش",
+    "translit": "Al-'Arīsh 4",
+    "pop": 29343,
+    "type": "qism"
+   },
+   {
+    "name": "El Hassana",
+    "ar": "الحسنة",
+    "translit": "Al-Ḥasanah",
+    "pop": 21213,
+    "type": "qism"
+   },
+   {
+    "name": "Sheikh Zuweid",
+    "ar": "الشيخ زويد",
+    "translit": "Ash-Shaykh Zuwayd",
+    "pop": 65964,
+    "type": "qism"
+   },
+   {
+    "name": "Bir El Abd",
+    "ar": "بئر العبد",
+    "translit": "B'īr al-'Abd",
+    "pop": 60827,
+    "type": "qism"
+   },
+   {
+    "name": "Nakhl",
+    "ar": "نخل",
+    "translit": "Nakhl",
+    "pop": 6662,
+    "type": "qism"
+   },
+   {
+    "name": "Rafah",
+    "ar": "رفح",
+    "translit": "Rafaḥ",
+    "pop": 82793,
+    "type": "qism"
+   },
+   {
+    "name": "Shurtet El Qasima",
+    "ar": "القسيمة",
+    "translit": "Al-Qasīmah",
+    "pop": 13331,
+    "type": "qism"
+   },
+   {
+    "name": "Shurtet Rumana",
+    "ar": "رمانة",
+    "translit": "Rumānah",
+    "pop": 45292,
+    "type": "qism"
+   }
+  ]
+ },
+ "south-sinai": {
+  "en": "South Sinai",
+  "ar": "جنوب سيناء",
+  "slug": "South_Sinai_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Redis (incl. Abu Zenima )",
+    "ar": "أبو رديس",
+    "translit": "Abū Radīs incl. Abū Zanīmah",
+    "pop": 12535,
+    "type": "qism"
+   },
+   {
+    "name": "Dahab",
+    "ar": "دهب",
+    "translit": "Dahab",
+    "pop": 3156,
+    "type": "qism"
+   },
+   {
+    "name": "El Tor",
+    "ar": "الطور",
+    "translit": "Aṭ-Ṭūr",
+    "pop": 45449,
+    "type": "qism"
+   },
+   {
+    "name": "Nuweiba",
+    "ar": "نويبع",
+    "translit": "Nuwaybi'a",
+    "pop": 7713,
+    "type": "qism"
+   },
+   {
+    "name": "Ras Sedr",
+    "ar": "رأس سدر",
+    "translit": "Ras Sidr",
+    "pop": 17932,
+    "type": "qism"
+   },
+   {
+    "name": "Saint Catherine",
+    "ar": "سانت كاترين",
+    "translit": "Sānt Kātirīn",
+    "pop": 4863,
+    "type": "qism"
+   },
+   {
+    "name": "Sharm El Sheikh 1",
+    "ar": "شرم الشيخ",
+    "translit": "Sharm ash-Shaykh 1",
+    "pop": 13616,
+    "type": "qism"
+   },
+   {
+    "name": "Sharm El Sheikh 2",
+    "ar": "شرم الشيخ",
+    "translit": "Sharm ash-Shaykh 2",
+    "pop": 1445,
+    "type": "qism"
+   },
+   {
+    "name": "Taba",
+    "ar": "طابا",
+    "translit": "Ṭābā",
+    "pop": 814,
+    "type": "qism"
+   },
+   {
+    "name": "South Sinai Governorate",
+    "ar": "جنوب سيناء",
+    "translit": "Muḥāfaẓah Ganūb Sīnāʾv",
+    "pop": 0,
+    "type": "qism"
+   }
+  ]
+ },
+ "ismailia": {
+  "en": "Ismailia",
+  "ar": "الإسماعيلية",
+  "slug": "Ismailia_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Abu Suwir",
+    "ar": "أبو صوير",
+    "translit": "Abū Ṣuwīr",
+    "pop": 221994,
+    "type": "markaz"
+   },
+   {
+    "name": "Ismailia",
+    "ar": "الاسماعيلية",
+    "translit": "Al-Ismā'īliyah",
+    "pop": 170065,
+    "type": "markaz"
+   },
+   {
+    "name": "Ismailia 1",
+    "ar": "الاسماعيلية",
+    "translit": "Al-Ismā'īliyah 1",
+    "pop": 49859,
+    "type": "qism"
+   },
+   {
+    "name": "Ismailia 2",
+    "ar": "الاسماعيلية",
+    "translit": "Al-Ismā'īliyah 2",
+    "pop": 264376,
+    "type": "qism"
+   },
+   {
+    "name": "Ismailia 3",
+    "ar": "الاسماعيلية",
+    "translit": "Al-Ismā'īliyah 3",
+    "pop": 131422,
+    "type": "qism"
+   },
+   {
+    "name": "El Qantara West",
+    "ar": "القنطرة غرب",
+    "translit": "Al-Qanṭarah Gharb",
+    "pop": 162101,
+    "type": "markaz"
+   },
+   {
+    "name": "El Qantara El Sharqiya",
+    "ar": "القنطرة شرق",
+    "translit": "Al-Qanṭarah Sharq",
+    "pop": 62600,
+    "type": "markaz"
+   },
+   {
+    "name": "New Kasaseen",
+    "ar": "القصاصين الجديده",
+    "translit": "Al-Qaṣāṣīn al-Jadīdah",
+    "pop": 120788,
+    "type": "markaz"
+   },
+   {
+    "name": "Tell El Kebir",
+    "ar": "التل الكبير",
+    "translit": "At-Tall al-Kabīr",
+    "pop": 111635,
+    "type": "markaz"
+   },
+   {
+    "name": "Fayid",
+    "ar": "فايد",
+    "translit": "Fa'id",
+    "pop": 147562,
+    "type": "markaz"
+   },
+   {
+    "name": "Abu Suwir El Mahata",
+    "ar": "أبو صوير المحطة",
+    "translit": "Abū Ṣuwayr al-Maḥaṭṭah",
+    "pop": 29476,
+    "type": "qism"
+   },
+   {
+    "name": "Ismalia",
+    "ar": "الإسماعيلية",
+    "translit": "Al-Ismā'īliyah",
+    "pop": 386372,
+    "type": "qism"
+   }
+  ]
+ },
+ "faiyum": {
+  "en": "Faiyum",
+  "ar": "الفيوم",
+  "slug": "Faiyum_Governorate",
+  "pop": 0,
+  "units": [
+   {
+    "name": "Al Shawashna",
+    "ar": "الشواشنة",
+    "translit": "Al-Shawashnah",
+    "pop": 257768,
+    "type": "markaz"
+   },
+   {
+    "name": "Faiyum",
+    "ar": "الفيوم",
+    "translit": "Al-Fayyūm",
+    "pop": 625249,
+    "type": "markaz"
+   },
+   {
+    "name": "Faiyum 1",
+    "ar": "الفيوم",
+    "translit": "Al-Fayyūm 1",
+    "pop": 281676,
+    "type": "qism"
+   },
+   {
+    "name": "Faiyum 2",
+    "ar": "الفيوم",
+    "translit": "Al-Fayyūm 2",
+    "pop": 248210,
+    "type": "qism"
+   },
+   {
+    "name": "Ibsheway",
+    "ar": "إبشواى",
+    "translit": "Ibshawāy",
+    "pop": 467862,
+    "type": "markaz"
+   },
+   {
+    "name": "Itsa",
+    "ar": "إطسا",
+    "translit": "Iṭsā",
+    "pop": 797962,
+    "type": "markaz"
+   },
+   {
+    "name": "New Faiyum",
+    "ar": "مدينة الفيوم الجديدة",
+    "translit": "Madīnat al-Fayyūm al-Jadīdah",
+    "pop": 442,
+    "type": "new city"
+   },
+   {
+    "name": "Sinnuris",
+    "ar": "سنورس",
+    "translit": "Sinnūris",
+    "pop": 714085,
+    "type": "markaz"
+   },
+   {
+    "name": "Tamiya",
+    "ar": "طامية",
+    "translit": "Ṭāmiyah",
+    "pop": 502444,
+    "type": "markaz"
+   },
+   {
+    "name": "Yousef El Seddik",
+    "ar": "يوسف الصديق",
+    "translit": "Yūsuf aṣ-Ṣiddīq incl. Ash-Shawāshnah",
+    "pop": 151689,
+    "type": "markaz"
+   }
+  ]
+ }
+}

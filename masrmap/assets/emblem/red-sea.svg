@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<circle cx="%(cx)s" cy="%(cy)s" r="%(r)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s"/>
+<circle cx="%(cx)s" cy="%(cy)s" r="%(r)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s"/>
+<path d="%(d)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="%(d)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="%(cx)s" cy="%(cy)s" r="%(r)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s"/>
+<polyline points="%(pts)s" fill="%(fill)s" stroke="%(stroke)s" stroke-width="%(sw)s" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="3 in a row" color="#D9A227">
+<!-- MasrMap badge: streak-3
+     classes: bdg-medal (whole badge) bdg-rim (outer ring) bdg-symbol (tintable icon)
+     the symbol uses currentColor; set color: <tint> on the badge (or inline the svg) to tint it -->
+  <g class="bdg-medal">
+    <circle class="bdg-rim" cx="48" cy="48" r="41" fill="#F2B33D" stroke="#2A2118" stroke-width="3"/>
+    <circle cx="48" cy="48" r="31" fill="#FFF7E8" stroke="#2A2118" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#F2B33D" stroke-width="1.6" opacity="0.35"/>
+    <g class="bdg-symbol" fill="currentColor">
+      <circle cx="48" cy="48" r="10"/>
+      <path d="M62.0 48.0 L69.0 48.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M57.9 57.9 L62.8 62.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48.0 62.0 L48.0 69.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38.1 57.9 L33.2 62.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34.0 48.0 L27.0 48.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38.1 38.1 L33.2 33.2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M48.0 34.0 L48.0 27.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M57.9 38.1 L62.8 33.2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,131 @@
+# -*- coding: utf-8 -*-
+"""MasrMap — the Cairo Metro schematic.
+
+Takes the hand-authored network (build/metro.py) and turns it into the shapes
+the board draws: the coloured lines of the real network — one path per route,
+so the green line's Cairo University branch is a path of its own — plus every
+station with the focus point the camera moves to when a station card is picked
+up (the middle of the stretch the station belongs to, so the player still has
+to choose the right dot) and the drop tolerance, which is derived from the
+closest pair of stations so that two stations can never be confused.
+
+Output: masrmap/metro.js  (window.MASRMETRO)
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, 'masrmap', 'metro.js')
+sys.path.insert(0, HERE)
+
+
+def main():
+    from metro import ROUTES, STATIONS
+
+    byid = {s['id']: s for s in STATIONS}
+
+    # the neighbours of every station along every route it stands on
+    neigh = {}
+    for r in ROUTES:
+        seq = r['order']
+        for i, sid in enumerate(seq):
+            prev = seq[i - 1] if i > 0 else None
+            nxt = seq[i + 1] if i + 1 < len(seq) else None
+            neigh.setdefault(sid, []).append((prev, nxt))
+
+    lines = []
+    for r in ROUTES:
+        pts = ' '.join('%s,%s' % (p[0], p[1]) for p in r['points'])
+        lines.append(dict(id=r['id'], route=r['route'], en=r['en'], ar=r['ar'],
+                          color=r['color'], width=r.get('width', 7),
+                          d='M ' + ' L '.join('%s %s' % (p[0], p[1]) for p in r['points']),
+                          pts=pts, order=r['order']))
+
+    stations = []
+    for s in STATIONS:
+        # the focus point: the middle of the stretch this station sits on, so
+        # the camera lands on the right part of the line without giving the
+        # exact dot away
+        fx, fy = s['x'], s['y']
+        spots = []
+        for prev, nxt in neigh.get(s['id'], []):
+            p = byid.get(prev) if prev else None
+            n = byid.get(nxt) if nxt else None
+            if p and n:
+                spots.append(((p['x'] + n['x']) / 2, (p['y'] + n['y']) / 2))
+            elif p:
+                spots.append(((p['x'] + s['x']) / 2, (p['y'] + s['y']) / 2))
+            elif n:
+                spots.append(((n['x'] + s['x']) / 2, (n['y'] + s['y']) / 2))
+        if spots:
+            fx = sum(p[0] for p in spots) / len(spots)
+            fy = sum(p[1] for p in spots) / len(spots)
+        stations.append(dict(id=s['id'], en=s['en'], ar=s['ar'], x=s['x'], y=s['y'],
+                             lines=s['lines'], interchange=bool(s.get('interchange')),
+                             terminal=bool(s.get('terminal')),
+                             en_f=s.get('en_f', ''), ar_f=s.get('ar_f', ''),
+                             fx=round(fx, 1), fy=round(fy, 1)))
+
+    # Every station carries its own drop radius: a little less than half the
+    # way to its closest neighbour. A drop that lands on one station can
+    # therefore never be accepted by the card of the one next to it, and the
+    # generously spaced stops stay comfortable to hit.
+    for i, a1 in enumerate(stations):
+        nd = 1e9
+        for j, b1 in enumerate(stations):
+            if i == j:
+                continue
+            dd = ((a1['x'] - b1['x']) ** 2 + (a1['y'] - b1['y']) ** 2) ** 0.5
+            if dd < nd:
+                nd = dd
+        a1['tol'] = round(nd * 0.45, 1)
+
+    # the tightest pair in the whole network — the worst case for the rule
+    mind = 1e9
+    pair = ('', '')
+    for i in range(len(stations)):
+        for j in range(i + 1, len(stations)):
+            a1, b1 = stations[i], stations[j]
+            dd = ((a1['x'] - b1['x']) ** 2 + (a1['y'] - b1['y']) ** 2) ** 0.5
+            if dd < mind:
+                mind = dd
+                pair = (a1['id'], b1['id'])
+    tol = round(mind * 0.45, 1)
+
+    # one entry per line for the legend and the line filter of the round
+    lineMeta = []
+    seen = set()
+    for r in ROUTES:
+        if r['id'] in seen:
+            continue
+        seen.add(r['id'])
+        count = len([s for s in stations if r['id'] in s['lines']])
+        lineMeta.append(dict(id=r['id'], en=r['en'], ar=r['ar'],
+                             short_en=r.get('short_en', r['en']),
+                             short_ar=r.get('short_ar', r['ar']),
+                             color=r['color'], count=count))
+
+    # the sheet the network is drawn on: the tight frame around the lines
+    xs = [p[0] for r in ROUTES for p in r['points']]
+    ys = [p[1] for r in ROUTES for p in r['points']]
+    pad = 22
+    bbox = [round(min(xs) - pad, 1), round(min(ys) - pad, 1),
+            round(max(xs) + pad, 1), round(max(ys) + pad, 1)]
+
+    payload = dict(lines=lines, stations=stations, lineMeta=lineMeta,
+                   tol=tol, minGap=round(mind, 1), bbox=bbox)
+    js = ('/* MasrMap — the Cairo Metro schematic (generated by build/make_metro.py) */\n'
+          'window.MASRMETRO = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(js)
+    print('· wrote masrmap/metro.js — %d routes, %d stations, per-station tolerance %.1f–%.1f units '
+          '(tightest pair %s / %s at %.1f), %.1f KB'
+          % (len(lines), len(stations),
+             min(s['tol'] for s in stations), max(s['tol'] for s in stations),
+             pair[0], pair[1], mind, len(js.encode('utf-8')) / 1024))
+
+
+if __name__ == '__main__':
+    main()

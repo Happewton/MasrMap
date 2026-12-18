@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Pyramids" color="#D9A227">
+<!-- MasrMap badge: pyramids
+     classes: bdg-medal (whole badge) bdg-rim (outer ring) bdg-symbol (tintable icon)
+     the symbol uses currentColor; set color: <tint> on the badge (or inline the svg) to tint it -->
+  <g class="bdg-medal">
+    <circle class="bdg-rim" cx="48" cy="48" r="41" fill="#A9713F" stroke="#2A2118" stroke-width="3"/>
+    <circle cx="48" cy="48" r="31" fill="#FFF7E8" stroke="#2A2118" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#A9713F" stroke-width="1.6" opacity="0.35"/>
+    <g class="bdg-symbol" fill="currentColor">
+      <path d="M24 68 L46 26 L68 68 Z"/>
+      <path d="M54 68 L66 48 L78 68 Z" fill-opacity="0.75"/>
+      <path d="M20 72 L82 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

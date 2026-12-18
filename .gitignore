@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build outputs
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+*.keystore
+!debug.keystore
+
+# work / scratch
+work/
+assets_cap/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="First place" color="#D9A227">
+<!-- MasrMap badge: first-place
+     classes: bdg-medal (whole badge) bdg-rim (outer ring) bdg-symbol (tintable icon)
+     the symbol uses currentColor; set color: <tint> on the badge (or inline the svg) to tint it -->
+  <g class="bdg-medal">
+    <circle class="bdg-rim" cx="48" cy="48" r="41" fill="#D9A227" stroke="#2A2118" stroke-width="3"/>
+    <circle cx="48" cy="48" r="31" fill="#FFF7E8" stroke="#2A2118" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#D9A227" stroke-width="1.6" opacity="0.35"/>
+    <g class="bdg-symbol" fill="currentColor">
+      <path d="M48.00 27.00 L53.29 40.72 L67.97 41.51 L56.56 50.78 L60.34 64.99 L48.00 57.00 L35.66 64.99 L39.44 50.78 L28.03 41.51 L42.71 40.72 Z"/>
+    </g>
+  </g>
+</svg>
