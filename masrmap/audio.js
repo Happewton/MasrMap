@@ -63,8 +63,11 @@
 
   /* ───────────────────────────── constants ───────────────────────────── */
 
-  const LOOKAHEAD_MS = 25;    // scheduler tick interval (A Tale of Two Clocks)
-  const SCHEDULE_AHEAD = 0.12; // seconds of notes scheduled in advance
+  const LOOKAHEAD_MS = 40;    // scheduler tick interval (A Tale of Two Clocks)
+  const SCHEDULE_AHEAD = 0.22; // seconds of notes scheduled in advance — the
+                               // extra headroom absorbs main-thread jank, so
+                               // notes never arrive late and stutter
+  const MAX_CATCHUP = 4;       // never schedule more than this many steps in one tick
   const CROSSFADE = 0.55;      // seconds, music → music crossfade
   const DUCK_FADE = 0.12;      // seconds, duck attack/release
 
@@ -655,7 +658,12 @@
     for (let i = 0; i < voices.length; i++) {
       const v = voices[i];
       if (v.dead || v.stopping) continue;
-      while (v.nextTime < horizon) {
+      // after a stall (a backgrounded tab, a heavy frame) the clock may have
+      // run far ahead of the schedule: jump to now instead of firing a burst
+      // of late notes all at once — that burst is what sounded like jitter
+      if (v.nextTime < now - 0.25) v.nextTime = now + 0.05;
+      let guard = 0;
+      while (v.nextTime < horizon && guard++ < MAX_CATCHUP * 8) {
         try { v.track.play(v.step, v.nextTime, v.gain); } catch (e) { /* never break the music */ }
         v.step++;
         v.nextTime += v.stepDur;
@@ -760,9 +768,27 @@
 
   /* ───────────────────────────── sound effects ───────────────────────────── */
 
+  /* how far the music ducks under each effect, and for how long: the big
+     moments get out of the way of the music, small taps barely touch it */
+  const SFX_DUCK = {
+    correct: [0.22, 450],
+    combo: [0.30, 500],
+    wrong: [0.18, 320],
+    drop: [0.14, 260],
+    pick: [0.10, 200],
+    coin: [0.18, 350],
+    star: [0.50, 1000],
+    levelup: [0.55, 1400],
+    unlock: [0.50, 1100],
+    crowd: [0.60, 1600],
+    heartbeat: [0.25, 500]
+  };
+
   function sfx(name, arg) {
     if (!ctx || !name) return;
     try {
+      const d = SFX_DUCK[name];
+      if (d) duckMusic(d[0], d[1]);   // keep the band under the effect
       const t = ct() + 0.002;
       switch (name) {
         case 'tap':

@@ -34,6 +34,9 @@
       </div>
       <div class="appbar__tools">
         <button class="chip chip--lang" id="btnLang" aria-label="Toggle language"><span>ع</span><span>EN</span></button>
+        <button class="iconbtn" id="btnLeaderboard" aria-label="Leaderboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V10h3v10M13 20V4h3v16M11 20v-7h1"/></svg>
+        </button>
         <button class="iconbtn" id="btnSettings" aria-label="Settings" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M21.4 12h-3M5.6 12h-3M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1M18.6 18.6l-2.1-2.1M7.5 7.5L5.4 5.4"/></svg>
         </button>
@@ -219,13 +222,15 @@
               </span>
               <span class="mode-card__meta" id="rushMeta">3:00</span>
             </button>
+            <button class="mode-card" id="btnVersus">
+              <span class="mode-card__ico" aria-hidden="true">⚔️</span>
+              <span class="mode-card__body">
+                <b data-i18n="modeVersus">Versus duel</b>
+                <span data-i18n="modeVersusSub">Two players take turns on one device</span>
+              </span>
+            </button>
           </div>
         </div>
-
-        <button class="btn btn--ghost btn--wide home-lb" id="btnLeaderboard">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V10h3v10M13 20V4h3v16M11 20v-7h1"/></svg>
-          <span data-i18n="leaderboard">Leaderboard</span>
-        </button>
 
         <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
         <div class="section-head section-head--sm">
@@ -248,6 +253,17 @@
           <div class="lb-me" id="lbMe"></div>
           <ol class="lb-list" id="lbList"></ol>
           <p class="lb-note" id="lbNote"></p>
+          <div class="cmp" id="lbCompare">
+            <h3 data-i18n="cmpTitle">Compare players</h3>
+            <div class="cmp__picks">
+              <select id="cmpA" aria-label="First player"></select>
+              <span class="cmp__vs" data-i18n="cmpVs">vs</span>
+              <select id="cmpB" aria-label="Second player"></select>
+            </div>
+            <div class="cmp__bars" id="cmpBars"></div>
+            <h3 data-i18n="cmpHistory">Duel history</h3>
+            <ul class="cmp__history" id="cmpHistory"></ul>
+          </div>
         </div>
       </section>
 
@@ -282,6 +298,7 @@
           <div class="crumbs" id="crumbs"></div>
           <div class="board-top__meta">
             <span class="pill pill--score" id="boardScore">⭐ 0</span>
+            <span class="pill pill--vs" id="vsTurn" hidden></span>
             <span class="pill pill--level" id="boardTier"></span>
             <span class="pill" id="boardCount">0/27</span>
             <span class="pill pill--timer" id="boardTimer" hidden>00:00</span>
@@ -382,6 +399,8 @@
 
     <!-- ══ toast ══ -->
     <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+    <!-- ══ themed sweep between pages ══ -->
+    <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
   </div>
 </div>
 

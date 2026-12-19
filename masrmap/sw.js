@@ -1,5 +1,5 @@
 /* MasrMap service worker — cache-first, versioned. */
-const CACHE = 'masrmap-v1';
+const CACHE = 'masrmap-v2';
 const CORE = [
   './',
   './index.html',

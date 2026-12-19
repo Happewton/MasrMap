@@ -15,6 +15,14 @@
   /* ───────────────────────────── i18n ───────────────────────────── */
   const T = {
     en: {
+      versus: 'Versus', modeVersus: 'Versus duel',
+      modeVersusSub: 'Two players take turns on one device',
+      vsTitle: 'Versus — two players', vsPlayer: 'Player', vsName: 'Name',
+      vsRound: 'Round', vsRoundNational: 'National map', vsRoundGov: 'Inside a governorate',
+      vsStart: 'Start the duel', vsTurn: 'Turn:', vsWinner: 'wins the duel!', vsDraw: 'It’s a draw!',
+      vsResultTitle: 'Duel result', vsRematch: 'Rematch', vsHome: 'Home', vsPlaced: 'placed',
+      cmpTitle: 'Compare players', cmpVs: 'vs', cmpHistory: 'Duel history',
+      cmpNoHistory: 'No duels yet — start one from the home screen.',
       brand: 'MasrMap', brandAr: 'مصر ماب',
       homeTitle: 'Build Egypt, piece by piece.',
       statGovs: 'Governorates placed', homePlay: 'Start the national map',
@@ -129,6 +137,14 @@
       playOn: 'Play on', tryAgain: 'Not this time'
     },
     ar: {
+      versus: 'تواجها', modeVersus: 'تحدي لشخصين',
+      modeVersusSub: 'لاعبان يتبادلان الأدوار على جهاز واحد',
+      vsTitle: 'تواجها — لاعبان', vsPlayer: 'اللاعب', vsName: 'الاسم',
+      vsRound: 'الجولة', vsRoundNational: 'الخريطة الوطنية', vsRoundGov: 'داخل محافظة',
+      vsStart: 'ابدأ التحدي', vsTurn: 'الدور:', vsWinner: 'يفوز بالتحدي!', vsDraw: 'التعادل!',
+      vsResultTitle: 'نتيجة التحدي', vsRematch: 'إعادة', vsHome: 'الرئيسية', vsPlaced: 'تم وضعها',
+      cmpTitle: 'مقارنة اللاعبين', cmpVs: 'ضد', cmpHistory: 'سجل التحديات',
+      cmpNoHistory: 'لا تحديات بعد — ابدأ واحدًا من الشاشة الرئيسية.',
       brand: 'مصر ماب', brandAr: 'MasrMap',
       homeTitle: 'ابني مصر قطعةً قطعة.',
       statGovs: 'محافظات موضوعة', homePlay: 'ابدأ الخريطة الوطنية',
@@ -530,10 +546,30 @@
     if (state.screen === 'board' && state.board && state.board.rush) return 'rush';
     return state.screen === 'board' ? 'map' : 'menu';
   }
+  /* a themed sweep between pages: sand, river blue and gold — quick,
+     and skipped entirely when the player prefers reduced motion */
+  function playPageTransition(screen) {
+    if (!state.motion) return;
+    const sc = document.getElementById('screen-' + screen);
+    if (sc) {
+      sc.classList.remove('page-enter');
+      void sc.offsetWidth;
+      sc.classList.add('page-enter');
+    }
+    const wipe = document.getElementById('pageWipe');
+    if (wipe) {
+      wipe.classList.remove('is-on');
+      void wipe.offsetWidth;
+      wipe.classList.add('is-on');
+    }
+    fx('page');
+  }
+
   function go(screen, opts) {
     state.screen = screen;
     const tt = $('#toast'); if (tt) { tt.hidden = true; clearTimeout(notify._t); }
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === 'screen-' + screen));
+    playPageTransition(screen);
     $('#btnBack').hidden = (screen === 'home');
     if (screen === 'home') renderHome();
     if (screen === 'select') renderSelect();
@@ -545,6 +581,8 @@
       state.board.destroy();
       state.board = null;
     }
+    // leaving the board abandons a hot-seat duel in progress
+    if (screen !== 'board' && VS.on) { VS.on = false; vsTurnChip(); }
     music(boardMusic());
     window.scrollTo(0, 0);
     $$('.screen').forEach(sc => { sc.scrollTop = 0; });
@@ -944,10 +982,13 @@
     el.innerHTML = roadsLayerMarkup(kinds || activeRoadKinds());
   }
 
-  function featureMarkup(extra) {
+  function featureMarkup(extra, opts) {
     // the player picks the overlays; nothing is drawn until they are switched on.
-    // The regional landmark boards always carry the river as context — without
-    // the Nile a child cannot tell where in the valley they are.
+    // The placement boards always carry the river as context — without
+    // the Nile a child cannot tell where in the valley they are. On those
+    // boards the river is drawn as a thin, fine line (opts.thin) so it
+    // guides without covering the small shapes the player is placing.
+    const thin = !!(opts && opts.thin);
     const on = (state.layers || []).slice();
     (extra || []).forEach(k => { if (on.indexOf(k) < 0) on.push(k); });
     let html = '';
@@ -967,8 +1008,8 @@
       if (on.indexOf(gk) < 0) return;
       if (gk === 'nile') {
         const dr = D.nile['nile-route'], dd = D.nile['nile-delta'];
-        if (dd) html += '<path d="' + dd + '" fill="#41a9d6" fill-opacity=".34" stroke="#2382b0" stroke-width="2.2" stroke-linejoin="round"/>';
-        if (dr) html += '<path d="' + dr + '" fill="none" stroke="#1685b8" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>';
+        if (dd) html += '<path d="' + dd + '" fill="#41a9d6" fill-opacity="' + (thin ? '.18' : '.34') + '" stroke="#2382b0" stroke-width="' + (thin ? '.8' : '2.2') + '" stroke-linejoin="round"/>';
+        if (dr) html += '<path d="' + dr + '" fill="none" stroke="#1685b8" stroke-width="' + (thin ? '1.5' : '4.6') + '" stroke-linecap="round" stroke-linejoin="round"/>';
         return;
       }
       LAYER_GROUPS[gk].forEach(id => {
@@ -1325,10 +1366,14 @@
   function mountAvatar(host, id, cls) {
     if (!host) return;
     const key = id || 'nura';
+    const faceBtn = host.closest ? host.closest('.player-card__face') : null;
     const paint = (html) => {
       host.innerHTML = html;
       host.classList.add('is-live');
       if (cls) host.classList.add(cls);
+      // the live full-body avatar replaces the plain face picture: one
+      // character on the card, never two stacked on top of each other
+      if (faceBtn) faceBtn.classList.add('has-live');
     };
     if (AVATAR_SVG[key]) { paint(AVATAR_SVG[key]); return; }
     fetch('assets/avatar/' + key + '.svg')
@@ -1338,8 +1383,10 @@
         if ((player.avatar || 'nura') === key) paint(txt);
       })
       .catch(() => {
-        host.innerHTML = '<img class="avatar-live__img" src="assets/face/' + key +
-          '-idle.svg" alt="">';
+        // the plain face picture stays as the fallback on its own
+        host.innerHTML = '';
+        host.classList.remove('is-live');
+        if (faceBtn) faceBtn.classList.remove('has-live');
       });
   }
   function mountAvatars() {
@@ -1458,6 +1505,7 @@
       } catch (e) { this.online = false; }
       this.loaded = true;
       renderLeaderboard();
+      if ($('#cmpA')) renderCompare();
     },
     async push(entry) {
       entry.ts = Date.now();
@@ -1511,6 +1559,147 @@
     }
   };
 
+  /* ── versus: two players, one device, alternating turns ──
+     A hot-seat duel on the national map or inside one governorate.
+     Correct placements score for whoever's turn it is; the turn passes
+     after every placement. The result is compared here and both duelists
+     are published to the shared board, so they can be compared there too. */
+  const VS_KEY = 'masrmap.versus.v1';
+  const VS = { on: false, players: [], turn: 0, round: null, history: [], _loaded: false };
+  function vsLoadHistory() {
+    if (VS._loaded) return;      // load once: never wipe duels held in memory
+    VS._loaded = true;
+    try { VS.history = JSON.parse(localStorage.getItem(VS_KEY) || '[]'); } catch (e) { VS.history = []; }
+    if (!Array.isArray(VS.history)) VS.history = [];
+  }
+  function vsSaveHistory() {
+    try { localStorage.setItem(VS_KEY, JSON.stringify(VS.history.slice(0, 30))); } catch (e) { }
+  }
+  function vsTurnChip() {
+    const chip = $('#vsTurn');
+    if (!chip) return;
+    chip.hidden = !VS.on;
+    if (!VS.on) { chip.innerHTML = ''; return; }
+    const me = VS.players[VS.turn];
+    if (!me) return;
+    chip.innerHTML = '<img src="assets/face/' + esc(me.avatar) + '-idle.svg" alt="">' +
+      '<span>' + esc(t('vsTurn')) + ' <b>' + esc(me.name) + '</b></span>' +
+      '<i>' + me.points + '</i>';
+  }
+  function versusPlace(board) {
+    if (!VS.on) return;
+    const me = VS.players[VS.turn];
+    if (!me) return;
+    me.points += 10 + (board.combo || 0) * 2;
+    me.placed += 1;
+    VS.turn = 1 - VS.turn;      // the turn passes after every placement
+    vsTurnChip();
+  }
+  function vsStart(players, round) {
+    VS.on = true;
+    VS.players = players.map(p => ({ name: p.name, avatar: p.avatar, points: 0, placed: 0 }));
+    VS.turn = 0;
+    VS.round = round;
+    if (round && round.kind === 'locality' && GOV[round.govId]) startLocality(round.govId);
+    else startNational();
+  }
+  function versusFinish() {
+    if (!VS.on) return;
+    VS.on = false;
+    vsTurnChip();
+    const a = VS.players[0], b = VS.players[1];
+    const winner = (a.points === b.points) ? null : (a.points > b.points ? a : b);
+    vsLoadHistory();
+    VS.history.unshift({
+      ts: Date.now(),
+      round: (VS.round && VS.round.govId && GOV[VS.round.govId]) ? L(GOV[VS.round.govId]) : t('vsRoundNational'),
+      players: VS.players.map(p => ({ name: p.name, avatar: p.avatar, points: p.points, placed: p.placed }))
+    });
+    vsSaveHistory();
+    // both duelists join the shared board, so the comparison reaches further
+    VS.players.forEach((p, i) => {
+      LB.push({ id: 'vs-' + player.id + '-' + i + '-' + Date.now(), name: p.name, avatar: p.avatar,
+        points: p.points, stars: 0, levels: 0 });
+    });
+    showVersusResult(winner);
+  }
+  function showVersusResult(winner) {
+    let s = $('#vsSheet');
+    if (!s) {
+      s = el('div', 'sheet'); s.id = 'vsSheet'; s.setAttribute('role', 'dialog');
+      s.innerHTML = '<div class="sheet__scrim" data-close></div><div class="sheet__card" id="vsCard"></div>';
+      $('#device').appendChild(s);
+    }
+    const a = VS.players[0], b = VS.players[1];
+    const row = (p) => {
+      const win = winner && winner === p;
+      return '<div class="vs-row' + (win ? ' is-winner' : '') + '">' +
+        '<img src="assets/face/' + esc(p.avatar) + '-idle.svg" alt="">' +
+        '<span class="vs-row__name"><b>' + esc(p.name) + '</b>' +
+        (win ? '<i>🏆 ' + esc(t('vsWinner')) + '</i>' : '') + '</span>' +
+        '<span class="vs-row__score"><b>' + p.points + '</b><small>' + esc(t('statPoints')) + '</small></span>' +
+        '<span class="vs-row__score"><b>' + p.placed + '</b><small>' + esc(t('vsPlaced')) + '</small></span></div>';
+    };
+    $('#vsCard').innerHTML = '<div class="sheet__grab"></div>' +
+      '<h3 style="margin:0 0 10px">' + esc(t('vsResultTitle')) + '</h3>' +
+      (!winner ? '<p class="vs-draw">🤝 ' + esc(t('vsDraw')) + '</p>' : '') +
+      row(a) + row(b) +
+      '<div class="sheet-actions"><button class="btn btn--ghost" id="vsHome">' + esc(t('vsHome')) + '</button>' +
+      '<button class="btn btn--primary" id="vsRematch">' + esc(t('vsRematch')) + '</button></div>';
+    s.hidden = false;
+    $('#vsHome').addEventListener('click', () => { s.hidden = true; go('home'); });
+    $('#vsRematch').addEventListener('click', () => {
+      s.hidden = true;
+      const round = VS.round;
+      const ps = VS.players.map(p => ({ name: p.name, avatar: p.avatar }));
+      vsStart(ps, round);
+    });
+    $$('#vsSheet [data-close]').forEach(x => x.addEventListener('click', () => { s.hidden = true; }));
+  }
+  /* the versus setup sheet: two names, two faces, one round */
+  function openVersusSetup() {
+    let s = $('#vsSetupSheet');
+    if (!s) {
+      s = el('div', 'sheet'); s.id = 'vsSetupSheet'; s.setAttribute('role', 'dialog');
+      s.innerHTML = '<div class="sheet__scrim" data-close></div><div class="sheet__card" id="vsSetupCard"></div>';
+      $('#device').appendChild(s);
+    }
+    const faces = CHARS.length ? CHARS.map(c => c.id) : ['nura'];
+    const p2face = faces[(faces.indexOf(player.avatar) + 1) % faces.length] || 'omar';
+    const govOpts = D.governorates.map(g => '<option value="gov:' + esc(g.id) + '">' + esc(L(g)) + '</option>').join('');
+    $('#vsSetupCard').innerHTML = '<div class="sheet__grab"></div>' +
+      '<h3 style="margin:0 0 10px">' + esc(t('vsTitle')) + '</h3>' +
+      [0, 1].map(i => '<div class="vs-setup__row">' +
+        '<img class="vs-setup__face" id="vsFace' + i + '" src="assets/face/' + (i ? p2face : player.avatar) + '-idle.svg" alt="">' +
+        '<input id="vsName' + i + '" type="text" maxlength="16" value="' + esc(i ? (state.lang === 'ar' ? 'المنافس' : 'Rival') : playerName()) + '" aria-label="' + esc(t('vsName')) + ' ' + (i + 1) + '">' +
+        '<button class="iconbtn iconbtn--sm" id="vsCycle' + i + '" aria-label="Change face">🔀</button></div>').join('') +
+      '<label class="name-row"><span>' + esc(t('vsRound')) + '</span>' +
+      '<select id="vsRoundSel"><option value="national">' + esc(t('vsRoundNational')) + '</option>' + govOpts + '</select></label>' +
+      '<div class="sheet-actions"><button class="btn btn--ghost" id="vsCancel">' + esc(t('close')) + '</button>' +
+      '<button class="btn btn--primary" id="vsGo">' + esc(t('vsStart')) + '</button></div>';
+    s.hidden = false;
+    const avs = [player.avatar, p2face];
+    [0, 1].forEach(i => {
+      $('#vsCycle' + i).addEventListener('click', () => {
+        avs[i] = faces[(faces.indexOf(avs[i]) + 1) % faces.length];
+        $('#vsFace' + i).src = 'assets/face/' + avs[i] + '-idle.svg';
+        SFX.select();
+      });
+    });
+    $('#vsCancel').addEventListener('click', () => { s.hidden = true; });
+    $$('#vsSetupSheet [data-close]').forEach(x => x.addEventListener('click', () => { s.hidden = true; }));
+    $('#vsGo').addEventListener('click', () => {
+      const ps = [0, 1].map(i => ({
+        name: ($('#vsName' + i).value || '').trim().slice(0, 16) || (t('vsPlayer') + ' ' + (i + 1)),
+        avatar: avs[i]
+      }));
+      const rv = $('#vsRoundSel').value;
+      const round = rv.indexOf('gov:') === 0 ? { kind: 'locality', govId: rv.slice(4) } : { kind: 'national' };
+      s.hidden = true;
+      vsStart(ps, round);
+    });
+  }
+
   /* the leaderboard screen */
   function renderLeaderboard() {
     const list = $('#lbList');
@@ -1550,9 +1739,52 @@
         : t('lbNoteOffline');
     }
   }
+  /* the comparative board: any two players side by side, plus the duels */
+  function cmpBars() {
+    const host = $('#cmpBars'); if (!host) return;
+    const A = LB.rows.find(r => r.id === ($('#cmpA') || {}).value);
+    const B = LB.rows.find(r => r.id === ($('#cmpB') || {}).value);
+    if (!A || !B) { host.innerHTML = '<p class="muted">' + esc(t('lbEmpty')) + '</p>'; return; }
+    const max = Math.max(A.points || 0, B.points || 0, 1);
+    const line = (label, va, vb) => {
+      const wA = Math.round(100 * (va || 0) / max), wB = Math.round(100 * (vb || 0) / max);
+      return '<div class="cmp__line"><span class="cmp__lab">' + esc(label) + '</span>' +
+        '<i class="cmp__a" style="width:' + wA + '%"></i><b>' + (va || 0) + '</b>' +
+        '<i class="cmp__b" style="width:' + wB + '%"></i><b>' + (vb || 0) + '</b></div>';
+    };
+    host.innerHTML = '<div class="cmp__names"><b>' + esc(A.name || 'Player') + '</b><span>' + esc(t('cmpVs')) + '</span><b>' + esc(B.name || 'Player') + '</b></div>' +
+      line(t('statPoints'), A.points, B.points) +
+      line(t('statStars'), A.stars, B.stars) +
+      line(t('statLevels'), A.levels, B.levels);
+  }
+  function renderCompare() {
+    const a = $('#cmpA'), b = $('#cmpB');
+    if (!a || !b) return;
+    const rows = LB.rows.slice(0, 30);
+    const opts = rows.map(r => '<option value="' + esc(r.id) + '">' + esc(r.name || 'Player') + '</option>').join('');
+    const keepA = a.value, keepB = b.value;
+    a.innerHTML = opts; b.innerHTML = opts;
+    if (rows.some(r => r.id === player.id)) a.value = player.id;
+    else if (keepA && rows.some(r => r.id === keepA)) a.value = keepA;
+    const other = rows.find(r => r.id !== a.value);
+    if (keepB && rows.some(r => r.id === keepB && r.id !== a.value)) b.value = keepB;
+    else if (other) b.value = other.id;
+    a.onchange = cmpBars; b.onchange = cmpBars;
+    cmpBars();
+    vsLoadHistory();
+    const hist = $('#cmpHistory');
+    if (hist) {
+      hist.innerHTML = VS.history.length ? VS.history.slice(0, 5).map(h => {
+        const p1 = h.players[0] || {}, p2 = h.players[1] || {};
+        return '<li><span>' + esc(h.round || '') + '</span><b>' + esc(p1.name || '?') + ' ' + (p1.points || 0) +
+          ' – ' + (p2.points || 0) + ' ' + esc(p2.name || '?') + '</b></li>';
+      }).join('') : '<li class="muted">' + esc(t('cmpNoHistory')) + '</li>';
+    }
+  }
   function openLeaderboard() {
     LB.load();
     renderLeaderboard();
+    renderCompare();
     const cr = $('#lbCrumbs');
     if (cr) {
       cr.innerHTML = '<button data-crumb="home">MasrMap</button><span class="sep">▸</span><b>' + t('leaderboard') + '</b>';
@@ -1686,7 +1918,7 @@
 
       const labels = $('#layerLabels'); labels.innerHTML = '';
       const feats = $('#layerFeatures'); feats.innerHTML = '';
-      if (this.kind === 'national') this.renderFeatures(feats);
+      this.renderFeatures(feats);
       renderRoadLayer();
 
       this.fitView(false);
@@ -1699,6 +1931,7 @@
       }
       this.renderTray();
       this.updateHeader();
+      vsTurnChip();
       this.startTimerIfNeeded();
       this.bindBoard();
       bindMapZoom(this);
@@ -1709,7 +1942,11 @@
 
     /* ---- features overlay ---- */
     renderFeatures(feats) {
-      if (feats) feats.innerHTML = featureMarkup();
+      if (!feats) return;
+      // the national map keeps its overlays opt-in; inside a governorate the
+      // thin Nile line stays on as context for the small locality shapes
+      if (this.kind === 'locality') feats.innerHTML = featureMarkup(['nile'], { thin: true });
+      else feats.innerHTML = featureMarkup();
     }
 
     /* ---- outline mode ---- */
@@ -2351,6 +2588,7 @@
       this.updateHeader();
       this.renderTray();
       this.bumpCombo();
+      versusPlace(this);      // a hot-seat duel scores and passes the turn
       const rw = rewardPlace(this.combo);
       if (rw) {
         floatReward(p.c[0], p.c[1], '+' + rw.xp + ' XP  +' + rw.coins + ' 🪙', this.unitsPerPx());
@@ -2405,12 +2643,12 @@
             state.namesUnlocked = true;
             setTimeout(() => notify(t('namesUnlocked')), 2200);
           }
-          setTimeout(() => openSummary({ board: this, guide: g ? g.id : null }), 700);
+          setTimeout(() => { if (VS.on) versusFinish(); else openSummary({ board: this, guide: g ? g.id : null }); }, 700);
         } else {
           notify(t('locDone'));
           const g = GOV[this.govId];
           if (g) state.unlocked.add(g.id);
-          setTimeout(() => openSummary({ board: this }), 700);
+          setTimeout(() => { if (VS.on) versusFinish(); else openSummary({ board: this }); }, 700);
         }
       } else if (this.kind === 'locality') {
         const g = GOV[this.govId];
@@ -2763,9 +3001,9 @@
       $('#clipOutlinePath').setAttribute('d', this.map.outlineD || '');
       const layer = $('#layerMap');
       this.drawMapLayer(layer);
-      // the valley routes follow the Nile, so the river is context there too
-      $('#layerFeatures').innerHTML = featureMarkup(
-        (this.kind === 'places' || this.kind === 'routes') ? ['nile'] : []);
+      // every placement map carries the Nile as a thin, fine line by default
+      // (the metro board is a schematic in its own coordinates — no river)
+      this.renderFeatures($('#layerFeatures'));
       renderRoadLayer(this.kind === 'routes' ? ['road', 'rail'] : null);
       $('#layerPlaced').innerHTML = '';
       $('#layerLabels').innerHTML = '';
@@ -2840,8 +3078,12 @@
         });
       }
       if (this.map.outlineD) html += '<path d="' + this.map.outlineD + '" fill="#f6ead0"/>';
+      // the provinces are painted the way the completed national map paints
+      // them — each its own colour — with a fine border that never thickens
+      // when the camera zooms in
       (this.map.pieces || []).forEach(pc => {
-        if (pc.color) html += '<path d="' + pc.d + '" style="fill:' + pc.color + '"/>';
+        if (pc.color) html += '<path d="' + pc.d + '" style="fill:' + pc.color +
+          ';stroke:#553d27;stroke-width:.9;stroke-opacity:.38;stroke-linejoin:round;vector-effect:non-scaling-stroke"/>';
         else html += '<path d="' + pc.d + '"/>';
       });
       el.innerHTML = html;
@@ -3127,7 +3369,9 @@
       $('#zoomCtl').hidden = false;
     }
     renderFeatures(feats) {
-      if (feats) feats.innerHTML = featureMarkup();
+      if (!feats) return;
+      const nileDefault = this.kind !== 'metro';
+      feats.innerHTML = featureMarkup(nileDefault ? ['nile'] : null, { thin: nileDefault });
     }
     renderTray() {
       const strip = $('#trayStrip');
@@ -3589,7 +3833,6 @@
   // is the map every atlas of Egypt shows — the names mode
   // uses it as its background
   const GOV_SHIPPED = D.governorates.map(g => ({ d: g.shippedD || g.d, color: g._color }));
-  const GOV_FLAT = D.governorates.map(g => ({ d: g.d, color: null }));
 
   function makePlacesBoard(regionId) {
     const reg = (PLACES.regions || []).find(r => r.id === regionId);
@@ -3603,7 +3846,7 @@
     return new MarkerBoard({
       kind: 'places', region: reg, items: items,
       placedSet: state.placePlaced[reg.id],
-      map: { outlineD: D.outline.d, pieces: GOV_FLAT },
+      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
       labelOf: (it) => (state.lang === 'ar' ? it.ar : it.en),
@@ -3635,7 +3878,7 @@
     return new MarkerBoard({
       kind: 'cities', region: reg, items: items,
       placedSet: state.cityPlaced[reg.id],
-      map: { outlineD: D.outline.d, pieces: GOV_FLAT },
+      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
       zoomCapOverride: 16,      // the dense cities of Greater Cairo need a deep camera
@@ -3800,7 +4043,7 @@
     return new MarkerBoard({
       kind: 'routes', items: items,
       placedSet: state.routePlaced,
-      map: { outlineD: D.outline.d, pieces: GOV_FLAT },
+      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
       bbox: ROADS.bbox || [18, 62, 782, 737],
       focusOnPickup: true,
       labelOf: (s) => (state.lang === 'ar' ? s.ar : s.en),
@@ -4616,6 +4859,7 @@
     const br = $('#btnRoutes');
     if (br) br.addEventListener('click', () => { closeSheets(); startRoutes(); });
     $('#btnLeaderboard').addEventListener('click', () => { closeSheets(); openLeaderboard(); });
+    $('#btnVersus').addEventListener('click', () => { closeSheets(); openVersusSetup(); });
     // the level slider: one control, three tiers
     const lr = $('#levelRange');
     if (lr) lr.addEventListener('input', () => {
@@ -4790,7 +5034,9 @@
       startMetro: startMetro, startRoutes: startRoutes, go: go,
       startLocality: startLocality, startNational: startNational,
       celebrate: celebrate, defeat: defeat,
-      PROG: PROG, rewardPlace: rewardPlace, levelUp: levelUp, showHook: showHook
+      PROG: PROG, rewardPlace: rewardPlace, levelUp: levelUp, showHook: showHook,
+      VS: VS, versusPlace: versusPlace, versusFinish: versusFinish, vsStart: vsStart,
+      renderCompare: renderCompare, featureMarkup: featureMarkup, updateScoreUI: updateScoreUI
     };
   }
   document.addEventListener('DOMContentLoaded', boot);

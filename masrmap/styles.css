@@ -126,6 +126,15 @@ svg{display:block}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 .screen{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}
 .screen.is-active{display:flex}
+/* the themed page transition: the new page settles in, and a sand-to-river
+   sweep crosses the device. Both are skipped when motion is off. */
+.screen.page-enter{animation:pageIn .34s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
+.page-wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,#f3e3c0 0%,#dceef5 38%,#7fc4dd 50%,#1d5b7a 62%,#f3e3c0 100%);
+  background-size:320% 100%;background-position:100% 0}
+.page-wipe.is-on{animation:pageWipe .42s var(--ease)}
+@keyframes pageWipe{0%{opacity:0;background-position:100% 0}35%{opacity:.55}100%{opacity:0;background-position:0 0}}
 .screen--home,.screen--select,.screen--spec{overflow-y:auto;padding:16px 16px 28px;gap:0}
 /* scrolling screens keep their natural heights and scroll instead of squashing */
 .screen--home>*,.screen--select>*,.screen--spec>*{flex:0 0 auto}
@@ -134,7 +143,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .screen--spec{background:var(--sand-0)}
 
 /* ── home ───────────────────────────────────────────────── */
-.hero{position:relative;border-radius:var(--r-lg);background:linear-gradient(160deg,#FFFDF6,#F7E6C6);box-shadow:var(--shadow-2);padding:18px 16px 16px;overflow:hidden;margin-bottom:14px;min-height:186px}
+.hero{position:relative;border-radius:var(--r-lg);background:linear-gradient(160deg,#FFFDF6,#F7E6C6);box-shadow:var(--shadow-2);padding:13px 14px 12px;overflow:hidden;margin-bottom:10px;min-height:148px}
 .hero__map{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.34;pointer-events:none}
 .hero__map svg{height:100%;width:auto;filter:drop-shadow(0 6px 14px rgba(43,29,18,.18))}
 .hero__copy{position:relative;z-index:3;max-width:62%}
@@ -143,11 +152,11 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .lede{margin:0;font-size:.92rem;color:var(--ink-2);max-width:38ch}
 h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font-family:var(--font-display)}
 /* the mascot that greets the player and the score he has collected */
-.hero__mascot{position:absolute;inset-inline-end:4px;bottom:0;width:118px;pointer-events:none;z-index:2;
+.hero__mascot{position:absolute;inset-inline-end:4px;bottom:0;width:100px;pointer-events:none;z-index:2;
   animation:mascotFloat 4.5s ease-in-out infinite}
 .hero__mascot img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(43,29,18,.25))}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
-.hero__stats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero__stats{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .hstat{display:inline-flex;align-items:center;gap:5px;background:var(--paper);border-radius:999px;
   padding:4px 10px;box-shadow:var(--shadow-1);font-size:.76rem;color:var(--ink-2)}
 .hstat i{font-style:normal;font-size:.9rem}
@@ -156,7 +165,7 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 
 /* the player: a name and a face */
 .player-card{display:flex;align-items:center;gap:11px;background:linear-gradient(120deg,var(--paper),var(--sand-1));
-  border-radius:var(--r-md);padding:9px 11px;box-shadow:var(--shadow-1);margin-bottom:13px;border:1px solid rgba(43,29,18,.08)}
+  border-radius:var(--r-md);padding:9px 11px;box-shadow:var(--shadow-1);margin-bottom:10px;border:1px solid rgba(43,29,18,.08)}
 .player-card__face{width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:var(--sand-2);
   border:2px solid transparent;padding:0;cursor:pointer;overflow:hidden;transition:transform .14s var(--ease)}
 .player-card__face:hover{transform:translateY(-2px)}
@@ -167,7 +176,6 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 .player-card__btn{flex:0 0 auto;padding:7px 11px;font-size:.74rem}
 
 /* the leaderboard */
-.home-lb{margin-top:9px}
 .lb-wrap{padding:12px 14px 26px;overflow-y:auto;flex:1}
 .lb-me{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--paper),var(--sand-1));
   border-radius:var(--r-md);padding:12px 13px;box-shadow:var(--shadow-1);margin-bottom:12px;border:1px solid rgba(43,29,18,.08)}
@@ -256,7 +264,7 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 .region-row__art--emblem{width:44px;height:44px}
 
 
-.progress-card{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow-1);margin-bottom:14px;border:1px solid rgba(43,29,18,.08)}
+.progress-card{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--shadow-1);margin-bottom:10px;border:1px solid rgba(43,29,18,.08)}
 .progress-card__ring{position:relative;width:64px;height:64px;flex:0 0 auto}
 .progress-card__ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:var(--sand-2);stroke-width:9}
@@ -286,23 +294,23 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 .btn--soft{background:var(--sand-2);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(43,29,18,.1);font-size:.85rem;padding:10px 12px;flex:1}
 
 /* ── the two extra modes on the start page ── */
-.modes{display:grid;gap:11px;margin-top:19px}
-.mode-cards{display:grid;gap:9px}
-.mode-card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border-radius:var(--r-md);padding:12px 13px;box-shadow:var(--shadow-1);border:2px solid transparent;transition:transform .12s var(--ease),border-color .15s}
+.modes{display:grid;gap:9px;margin-top:12px}
+.mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mode-card{display:flex;align-items:center;gap:9px;width:100%;text-align:start;background:var(--paper);border-radius:var(--r-md);padding:10px;box-shadow:var(--shadow-1);border:2px solid transparent;transition:transform .12s var(--ease),border-color .15s}
 .mode-card:active{transform:translateY(1px)}
-.mode-card__ico{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:var(--sand-2)}
+.mode-card__ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-size:1rem;background:var(--sand-2)}
 .mode-card__body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.mode-card__body b{font-size:.92rem}
+.mode-card__body b{font-size:.85rem;line-height:1.2}
 .mode-card__body span{font-size:.74rem;color:var(--ink-3);line-height:1.3}
 .mode-card__meta{font-size:.74rem;font-weight:700;color:var(--ink-3);flex:0 0 auto}
 .mode-card.is-locked{opacity:.7}
 .mode-card.is-locked .mode-card__ico{filter:grayscale(.55)}
 
 /* ── the banner that names a group of rounds ── */
-.mode-banner{display:flex;flex-direction:column;gap:1px;margin:6px 0 -3px;padding-bottom:7px;
+.mode-banner{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:4px 0 -2px;padding-bottom:5px;
   border-bottom:1px dashed rgba(43,29,18,.22)}
-.mode-banner h3{margin:0;font-size:1rem}
-.mode-banner p{margin:0;font-size:.76rem;color:var(--ink-3);line-height:1.35}
+.mode-banner h3{margin:0;font-size:.95rem}
+.mode-banner p{margin:0;font-size:.72rem;color:var(--ink-3);line-height:1.3}
 
 /* ── the national map: the first and the loudest choice ── */
 .modecard--hero{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:15px 14px;
@@ -328,14 +336,14 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 
 /* ── shared section heads ──────────────────────────────── */
 .section-head{margin:2px 0 12px}
-.section-head--sm{margin:20px 0 9px}
+.section-head--sm{margin:14px 0 8px}
 .section-head h2{margin:0 0 3px;font-size:1.18rem}
 .section-head h3{margin:0;font-size:1rem}
 .section-head p{margin:0;font-size:.82rem;color:var(--ink-3)}
 .linkbtn{color:var(--water);font-weight:700;font-size:.8rem;text-decoration:underline;text-underline-offset:3px;padding:4px}
 
 /* ── the level slider: three tiers, one small control ── */
-.level-pick{margin-top:18px}
+.level-pick{margin-top:12px}
 .level-bar{display:flex;align-items:center;gap:9px;margin:-6px 0 16px;background:var(--paper);border-radius:var(--r-md);padding:10px 13px;box-shadow:var(--shadow-1)}
 .level-bar__label{font-size:.76rem;color:var(--ink-3);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .pill--level{background:var(--sand-2);border-color:transparent}
@@ -680,7 +688,7 @@ html[data-patterns="on"]{}
    THE MISSION OF THE DAY
    ════════════════════════════════════════════════════════════ */
 .mission{
-  display:flex;align-items:center;gap:11px;margin-bottom:12px;
+  display:flex;align-items:center;gap:11px;margin-bottom:10px;
   background:linear-gradient(120deg,#FFF6E2,#FDEBCB);
   border:1px solid rgba(43,29,18,.1);border-radius:var(--r-md);
   padding:10px 13px;box-shadow:var(--shadow-1);position:relative;overflow:hidden
@@ -729,11 +737,14 @@ html[data-patterns="on"]{}
 .hero__avatar{width:100%;filter:drop-shadow(0 8px 12px rgba(43,29,18,.26));animation:heroFloat 4.2s ease-in-out infinite}
 @keyframes heroFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
 
-/* the player card keeps a small face, with the body behind it */
+/* the player card: the animated full-body avatar OR the plain face —
+   one character at a time, never both stacked together */
 .player-card__face{position:relative;width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:var(--sand-1);
   display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(43,29,18,.1)}
 .player-card__face .avatar-live{position:absolute;bottom:-10px;width:54px;z-index:1}
+.player-card__face .avatar-live:not(.is-live){display:none}
 .player-card__face #avatarImg{position:relative;z-index:2;width:38px;height:38px;margin-top:-4px}
+.player-card__face.has-live #avatarImg{display:none}
 .avatar-live__img{width:100%;display:block}
 
 /* ════════════════════════════════════════════════════════════
@@ -799,7 +810,9 @@ html[data-patterns="on"]{}
 /* ════════════════════════════════════════════════════════════
    THE HOOK — a person, a team, a place
    ════════════════════════════════════════════════════════════ */
-.hook{position:absolute;inset-inline:0;bottom:18%;z-index:43;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+/* the card floats high, under the app bar — well away from the options
+   tray at the bottom, so it never covers the names the player is choosing */
+.hook{position:absolute;inset-inline:0;top:64px;bottom:auto;z-index:43;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 .hook__card{
   background:linear-gradient(150deg,#123E5C,#1D5B7A);color:#F3FBFF;border-radius:18px;padding:11px 15px;
   max-width:min(420px,92vw);box-shadow:var(--shadow-2);border:1px solid rgba(255,255,255,.16);
@@ -808,10 +821,14 @@ html[data-patterns="on"]{}
 .hook__kind{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
 .hook__card b{font-size:.95rem;font-family:var(--font-display)}
 .hook__card span{font-size:.78rem;opacity:.92;line-height:1.4}
-@keyframes hookIn{0%{transform:translateY(18px) scale(.94);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes hookIn{0%{transform:translateY(-14px) scale(.94);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
 
 /* the three cards on the front page */
-.hook-strip{display:grid;gap:9px;margin-bottom:14px}
+.hook-strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:9px;margin-bottom:14px;
+  overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.hookcard{scroll-snap-align:start}
+/* the small mode cards carry their title and count; the group banner explains the rest */
+.mode-cards .mode-card__body span{display:none}
 .hookcard{
   background:var(--paper);border:1px solid rgba(43,29,18,.08);border-radius:var(--r-md);
   padding:11px 13px;box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:2px;position:relative
@@ -867,3 +884,45 @@ html[data-patterns="on"]{}
 /* the hint button shows what it costs */
 #btnHint{position:relative}
 #btnHint::after{content:"🪙";font-size:.72rem;margin-inline-start:5px;opacity:.75}
+
+/* ════════════════════════════════════════════════════════════
+   VERSUS — a hot-seat duel for two players
+   ════════════════════════════════════════════════════════════ */
+.pill--vs{display:inline-flex;align-items:center;gap:5px;background:#123E5C;color:#F3FBFF}
+.pill--vs img{width:18px;height:18px;border-radius:50%;background:#fff}
+.pill--vs i{font-style:normal;font-weight:800;color:#F5B331}
+.vs-setup__row{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.vs-setup__face{width:38px;height:38px;flex:0 0 auto;border-radius:12px;background:var(--sand-1)}
+.vs-setup__row input{flex:1;min-width:0;font:inherit;padding:9px 11px;border-radius:12px;
+  border:1px solid rgba(43,29,18,.2);background:var(--paper);color:var(--ink)}
+.vs-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;
+  background:var(--sand-1);margin-bottom:8px}
+.vs-row.is-winner{background:linear-gradient(120deg,#FFF3D6,#FDE7B0);box-shadow:inset 0 0 0 2px rgba(192,122,44,.45)}
+.vs-row img{width:36px;height:36px;flex:0 0 auto;border-radius:10px;background:var(--paper)}
+.vs-row__name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vs-row__name i{font-style:normal;font-size:.72rem;color:#a06a1c}
+.vs-row__score{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.vs-row__score b{font-size:1.05rem}
+.vs-row__score small{font-size:.66rem;color:var(--ink-3)}
+.vs-draw{margin:0 0 8px;font-weight:700}
+
+/* ════════════════════════════════════════════════════════════
+   COMPARE — two players side by side on the leaderboard
+   ════════════════════════════════════════════════════════════ */
+.cmp{margin-top:14px;border-top:1px dashed rgba(43,29,18,.22);padding-top:12px}
+.cmp h3{margin:0 0 8px;font-size:.95rem}
+.cmp__picks{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cmp__picks select{flex:1;min-width:0;font:inherit;font-size:.82rem;padding:8px 9px;border-radius:12px;
+  border:1px solid rgba(43,29,18,.2);background:var(--paper);color:var(--ink)}
+.cmp__vs{font-size:.75rem;font-weight:800;color:var(--ink-3)}
+.cmp__names{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;margin-bottom:8px}
+.cmp__names span{color:var(--ink-3);font-size:.72rem}
+.cmp__line{display:grid;grid-template-columns:58px 1fr 34px;gap:3px 6px;align-items:center;
+  margin-bottom:7px;font-size:.75rem}
+.cmp__lab{grid-row:span 2;color:var(--ink-2);font-weight:700}
+.cmp__line i{display:block;height:8px;border-radius:99px}
+.cmp__a{background:#1d5b7a}
+.cmp__b{background:#d98f34}
+.cmp__history{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cmp__history li{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;
+  background:var(--paper);border-radius:10px;padding:7px 10px}
