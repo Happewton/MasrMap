@@ -67,8 +67,44 @@
         </div>
       </div>
 
+      <!-- ══════════ INTRO · page one: the invitation ══════════ -->
+      <section class="screen screen--intro is-active" id="screen-intro">
+        <div class="intro">
+          <div class="intro__head">
+            <p class="eyebrow" data-i18n="homeEyebrow">Egypt · geography &amp; history</p>
+            <h1 data-i18n="homeTitle">Build Egypt, piece by piece.</h1>
+            <p data-i18n="homeLede">Fit Egypt together — 27 governorates, 140 landmarks, 115 cities.</p>
+          </div>
+          <div class="intro__mascot"><img id="introMascot" src="assets/face/nura-idle.svg" alt=""></div>
+          <div class="section-head section-head--sm">
+            <h3 data-i18n="avatarTitle">Choose your character</h3>
+          </div>
+          <div class="intro__chars" id="introChars"></div>
+        <div class="level-pick">
+          <div class="section-head section-head--sm">
+            <h3 data-i18n="homeLevel">Choose your level</h3>
+            <p data-i18n="homeLevelSub">Your level decides how much help the map gives you.</p>
+          </div>
+          <div class="level-slider" id="levelSlider">
+            <div class="level-slider__now">
+              <span class="level-slider__badge" id="levelBadge" aria-hidden="true">🧭</span>
+              <span class="level-slider__body">
+                <b id="levelName">Explorer</b>
+                <span id="levelDesc">Guided outlines.</span>
+              </span>
+            </div>
+            <input type="range" class="level-slider__range" id="levelRange" min="0" max="2" step="1" value="0"
+                   aria-label="Choose your level">
+            <div class="level-slider__stops" id="levelStops"></div>
+          </div>
+        </div>
+
+          <button class="btn btn--primary btn--wide intro__start" id="btnStart" data-i18n="startGame">Start</button>
+        </div>
+      </section>
+
       <!-- ══════════ HOME ══════════ -->
-      <section class="screen screen--home is-active" id="screen-home">
+      <section class="screen screen--home" id="screen-home">
         <div class="modes">
           <button class="modecard modecard--hero" id="btnPlay">
             <span class="modecard__art" aria-hidden="true"><img src="assets/icon/map-egypt.svg" alt=""></span>
@@ -212,25 +248,6 @@
         </div>
 
         <!-- ══ the level: three tiers, one slider ══ -->
-        <div class="level-pick">
-          <div class="section-head section-head--sm">
-            <h3 data-i18n="homeLevel">Choose your level</h3>
-            <p data-i18n="homeLevelSub">Your level decides how much help the map gives you.</p>
-          </div>
-          <div class="level-slider" id="levelSlider">
-            <div class="level-slider__now">
-              <span class="level-slider__badge" id="levelBadge" aria-hidden="true">🧭</span>
-              <span class="level-slider__body">
-                <b id="levelName">Explorer</b>
-                <span id="levelDesc">Guided outlines.</span>
-              </span>
-            </div>
-            <input type="range" class="level-slider__range" id="levelRange" min="0" max="2" step="1" value="0"
-                   aria-label="Choose your level">
-            <div class="level-slider__stops" id="levelStops"></div>
-          </div>
-        </div>
-
         <!-- ══ the national map comes first: it is the heart of the game ══ -->
         <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
         <div class="section-head section-head--sm">

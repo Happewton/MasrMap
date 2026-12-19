@@ -15,6 +15,7 @@
   /* ───────────────────────────── i18n ───────────────────────────── */
   const T = {
     en: {
+      startGame: 'Start',
       setArVoice: 'Arabic voice', setArVoiceSub: 'The narrator’s gender for spoken names',
       voiceauto: 'Auto', voicemale: 'Male', voicefemale: 'Female',
       versus: 'Versus', modeVersus: 'Versus duel',
@@ -139,6 +140,7 @@
       playOn: 'Play on', tryAgain: 'Not this time'
     },
     ar: {
+      startGame: 'ابدأ',
       setArVoice: 'الصوت العربي', setArVoiceSub: 'جنس الراوي لأسماء الأماكن المنطوقة',
       voiceauto: 'تلقائي', voicemale: 'ذكر', voicefemale: 'أنثى',
       versus: 'تواجها', modeVersus: 'تحدي لشخصين',
@@ -605,7 +607,8 @@
     const tt = $('#toast'); if (tt) { tt.hidden = true; clearTimeout(notify._t); }
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === 'screen-' + screen));
     playPageTransition(screen);
-    $('#btnBack').hidden = (screen === 'home');
+    $('#btnBack').hidden = (screen === 'intro');
+    if (screen === 'intro') renderIntro();
     if (screen === 'home') renderHome();
     if (screen === 'select') renderSelect();
     if (screen === 'spec') renderSpec();
@@ -621,6 +624,36 @@
     music(boardMusic());
     window.scrollTo(0, 0);
     $$('.screen').forEach(sc => { sc.scrollTop = 0; });
+  }
+
+  /* ───────────────────────────── intro · page one ───────────────────────────── */
+  function renderIntro() {
+    renderLevelSlider();       // the difficulty picker lives on this page
+    renderIntroChars();
+    updateScoreUI();
+  }
+  function renderIntroChars() {
+    const host = $('#introChars');
+    if (!host || !CHARS.length) return;
+    host.innerHTML = CHARS.map(c => {
+      const locked = PROG ? PROG.charLocked(c.id) : false;
+      return '<button class="intro__char' + (c.id === player.avatar ? ' is-on' : '') +
+        (locked ? ' is-locked' : '') + '" data-char="' + c.id + '"' +
+        (locked ? ' aria-disabled="true"' : '') + '>' +
+        '<img src="assets/face/' + c.id + '-idle.svg" alt="">' +
+        '<b>' + esc(state.lang === 'ar' ? c.ar : c.en) + '</b>' +
+        (locked ? '<span class="intro__lock">🔒</span>' : '') + '</button>';
+    }).join('');
+    $$('#introChars .intro__char').forEach(b => b.addEventListener('click', () => {
+      const c = CHARS.find(x => x.id === b.dataset.char);
+      if (!c) return;
+      if (PROG && PROG.charLocked(c.id)) { notify(t('lockedChar')); SFX.nudge(); return; }
+      player.avatar = c.id;
+      savePlayer();
+      SFX.select();
+      updateScoreUI();
+      renderIntroChars();
+    }));
   }
 
   /* ───────────────────────────── home ───────────────────────────── */
@@ -1388,6 +1421,7 @@
     const bs = $('#boardScore'); if (bs) bs.textContent = '⭐ ' + player.points;
     const pn = $('#playerName'); if (pn) pn.textContent = playerName();
     const ai = $('#avatarImg'); if (ai) ai.src = playerFace('idle');
+    const im = $('#introMascot'); if (im) im.src = playerFace('idle');
     mountAvatars();
     if (PROG) PROG.render();
   }
@@ -5001,6 +5035,7 @@
   }
   function wireChrome() {
     $('#btnBack').addEventListener('click', () => {
+      if (state.screen === 'home') { go('intro'); return; }
       if (state.screen === 'leaderboard') { go('home'); return; }
       if (state.screen === 'board') {
         if (state.board && state.board.kind === 'locality') go('board', { board: makeNationalBoard() });
@@ -5017,6 +5052,7 @@
     $('#btnMetro').addEventListener('click', () => { closeSheets(); startMetro(); });
     const br = $('#btnRoutes');
     if (br) br.addEventListener('click', () => { closeSheets(); startRoutes(); });
+    $('#btnStart').addEventListener('click', () => { SFX.select(); go('home'); });
     $('#btnLeaderboard').addEventListener('click', () => { closeSheets(); openLeaderboard(); });
     $('#btnVersus').addEventListener('click', () => { closeSheets(); openVersusSetup(); });
     // the level slider: one control, three tiers
@@ -5184,7 +5220,7 @@
     applySettings();
     applyLang();
     renderHome();
-    go('home');
+    go('intro');
     // the shared board is pulled in the background — the game never waits
     // for the network
     LB.pull();

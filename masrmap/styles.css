@@ -570,12 +570,14 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 .board-actions .btn{flex:1 1 calc(50% - 4px);min-width:118px}
 
 /* ── sheets ─────────────────────────────────────────────── */
-.sheet{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end}
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end}
 .sheet__scrim{position:absolute;inset:0;background:rgba(52,36,22,.5);backdrop-filter:blur(2px)}
 .sheet__card{position:relative;width:100%;max-height:88%;overflow-y:auto;background:var(--sand-0);border-radius:22px 22px 0 0;
   padding:14px 16px 22px;box-shadow:0 -10px 34px rgba(52,36,22,.3);animation:sheetUp .26s var(--ease)}
 @keyframes sheetUp{from{transform:translateY(18px);opacity:.4}to{transform:none;opacity:1}}
-.sheet__card--settings{padding-bottom:26px}
+.sheet__card--settings{padding:10px 14px 18px}
+.sheet__card--settings .set-row{padding:7px 2px}
+.sheet__card--settings .set-row__body span{font-size:.68rem}
 .sheet__grab{width:40px;height:4px;border-radius:99px;background:var(--sand-3);margin:0 auto 12px}
 .guide-hero{display:flex;gap:13px;align-items:center;margin-bottom:12px}
 .guide-hero__art{width:84px;height:84px;flex:0 0 auto;border-radius:16px;background:var(--sand-1);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(43,29,18,.16);overflow:hidden}
@@ -613,8 +615,8 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 .seg button.is-on{background:var(--paper);box-shadow:var(--shadow-1);color:var(--ink)}
 
 /* ── toast ──────────────────────────────────────────────── */
-.toast{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:rgba(52,36,22,.94);color:#fff6e4;
-  padding:9px 15px;border-radius:12px;font-size:.8rem;box-shadow:var(--shadow-2);z-index:60;max-width:86%;text-align:center}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%);background:rgba(52,36,22,.94);color:#fff6e4;
+  padding:9px 15px;border-radius:12px;font-size:.8rem;box-shadow:var(--shadow-2);z-index:95;max-width:86%;text-align:center}
 
 /* ── spec page ─────────────────────────────────────────── */
 .spec-body{display:grid;gap:12px;padding-bottom:20px}
@@ -941,3 +943,25 @@ html[data-patterns="on"]{}
 .cmp__history{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .cmp__history li{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;
   background:var(--paper);border-radius:10px;padding:7px 10px}
+
+/* ════════════════════════════════════════════════════════════
+   INTRO — page one: the invitation
+   ════════════════════════════════════════════════════════════ */
+.screen--intro{overflow-y:auto;padding:18px 16px 24px}
+.intro{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto;width:100%}
+.intro__head{text-align:center}
+.intro__head h1{margin:2px 0 6px;font-size:1.5rem;line-height:1.2}
+.intro__head p{margin:0;color:var(--ink-2);font-size:.85rem}
+.intro__mascot{display:flex;justify-content:center}
+.intro__mascot img{width:104px;filter:drop-shadow(0 8px 12px rgba(43,29,18,.25));animation:heroFloat 4.2s ease-in-out infinite}
+.intro__chars{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.intro__char{flex:0 0 auto;width:68px;scroll-snap-align:start;background:var(--paper);border:2px solid transparent;
+  border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
+.intro__char img{width:44px;height:44px}
+.intro__char b{font-size:.68rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.intro__char.is-on{border-color:#d98f34;box-shadow:0 0 0 2px rgba(217,143,52,.25)}
+.intro__char.is-locked{opacity:.55}
+.intro__char .intro__lock{position:absolute;top:2px;inset-inline-end:4px;font-size:.7rem}
+.intro__start{margin-top:4px;padding:15px 18px;font-size:1.05rem}
+.intro .level-pick{margin-top:0}
+.intro .section-head--sm{margin:4px 0 6px}
