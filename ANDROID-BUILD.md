@@ -1,5 +1,24 @@
 # MasrMap — Android Build Guide
 
+## Live web version (try it in any browser, including a phone)
+
+**https://happewton.github.io/MasrMap/** — GitHub Pages, deploys automatically on every push
+to `main` that touches `masrmap/` (workflow: **Deploy to GitHub Pages**). The repo is public
+so Pages can serve it; the game itself is fully offline-capable once loaded (service worker + PWA
+install). No APK build is needed to try changes — edit, commit, push, refresh the page.
+
+## Cloud build (APK)
+
+The game is on GitHub at https://github.com/Happewton/MasrMap (private, account **Happewton**).
+Every push to `main` (touching `masrmap/`, `android/` or the workflow) triggers a cloud build;
+the finished APK is uploaded as the **MasrMap-debug-apk** artifact.
+
+- View runs: https://github.com/Happewton/MasrMap/actions
+- Download from CLI: `gh run download --repo Happewton/MasrMap -n MasrMap-debug-apk`
+- Or trigger manually: Actions → Build Android APK → **Run workflow**
+
+A ready APK is also kept locally at `C:\Users\Administrator\Desktop\MasrQuest\MasrMap-debug.apk`.
+
 The project is now Android-ready: a full Capacitor 7 Android project lives in `android/`,
 with all web assets, offline fonts, launcher icons and splash screens already generated and synced.
 
