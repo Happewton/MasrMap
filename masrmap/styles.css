@@ -126,15 +126,27 @@ svg{display:block}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 .screen{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}
 .screen.is-active{display:flex}
-/* the themed page transition: the new page settles in, and a sand-to-river
-   sweep crosses the device. Both are skipped when motion is off. */
+/* the themed page transition: an Egypt scene draws itself for ~1.3 s —
+   the country outline, the Nile and the rising sun — then lifts away.
+   The screen switch underneath stays instant; motion settings skip it. */
 .screen.page-enter{animation:pageIn .34s var(--ease)}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
-.page-wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;
-  background:linear-gradient(115deg,#f3e3c0 0%,#dceef5 38%,#7fc4dd 50%,#1d5b7a 62%,#f3e3c0 100%);
-  background-size:320% 100%;background-position:100% 0}
-.page-wipe.is-on{animation:pageWipe .42s var(--ease)}
-@keyframes pageWipe{0%{opacity:0;background-position:100% 0}35%{opacity:.55}100%{opacity:0;background-position:0 0}}
+.page-wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;visibility:hidden}
+.page-wipe.is-on{visibility:visible;animation:pwFade 1.3s var(--ease) both}
+@keyframes pwFade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.page-wipe .pw-bg{position:absolute;inset:0;background:linear-gradient(160deg,#f9ebca,#f3e3c0 55%,#ecd6a8)}
+.page-wipe svg{position:absolute;inset:0;width:100%;height:100%}
+.pw-egypt{--pw-len:4000;fill:#e9c88a;fill-opacity:0;stroke:#8a5a2b;stroke-width:2.4;stroke-linejoin:round;
+  stroke-dasharray:var(--pw-len);stroke-dashoffset:var(--pw-len)}
+.page-wipe.is-on .pw-egypt{animation:pwDraw .75s .12s var(--ease) forwards,pwFill .45s .55s ease forwards}
+@keyframes pwDraw{to{stroke-dashoffset:0}}
+@keyframes pwFill{to{fill-opacity:.5}}
+.pw-nile{--pw-nlen:1500;fill:none;stroke:#1685b8;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:var(--pw-nlen);stroke-dashoffset:var(--pw-nlen)}
+.page-wipe.is-on .pw-nile{animation:pwDraw .6s .5s var(--ease) forwards}
+.pw-sun{fill:#f5b331;opacity:0}
+.page-wipe.is-on .pw-sun{animation:pwSun .7s .25s var(--ease) forwards}
+@keyframes pwSun{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 .screen--home,.screen--select,.screen--spec{overflow-y:auto;padding:16px 16px 28px;gap:0}
 /* scrolling screens keep their natural heights and scroll instead of squashing */
 .screen--home>*,.screen--select>*,.screen--spec>*{flex:0 0 auto}

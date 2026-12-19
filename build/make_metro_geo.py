@@ -147,15 +147,46 @@ def dp_simplify(pts, tol):
     return [p for p, k in zip(pts, keep) if k]
 
 def chain_ways(geoms):
-    """Concatenate ordered way geometries into one point list (lon,lat)."""
-    pts = []
-    for g in geoms:
-        seg = [(p['lon'], p['lat']) for p in g]
-        if pts and pts[-1] == seg[0]:
-            pts.extend(seg[1:])
-        else:
-            pts.extend(seg)
-    return pts
+    """Order and orient OSM way geometries into continuous chains.
+
+    Relation members are not guaranteed to be ordered or directed, so the old
+    plain concatenation produced zigzag tracks with jumps of several
+    kilometres. Here we grow one chain from the longest way and repeatedly
+    attach a way whose endpoint touches either end (reversing it when
+    needed). Ways that do not touch become their own subpaths, so depot
+    loops and short segments never draw a straight jump across the city.
+    Returns a list of chains; each chain is a list of (lon, lat).
+    """
+    segs = [[(p['lon'], p['lat']) for p in g] for g in geoms if g]
+    chains = []
+    while segs:
+        segs.sort(key=len, reverse=True)
+        chain = segs.pop(0)
+        while segs:
+            end, start = chain[-1], chain[0]
+            found = False
+            for i, s in enumerate(segs):
+                if s[0] == end:
+                    chain.extend(s[1:]); segs.pop(i); found = True; break
+                if s[-1] == end:
+                    chain.extend(list(reversed(s))[1:]); segs.pop(i); found = True; break
+                if s[-1] == start:
+                    chain = s[:-1] + chain; segs.pop(i); found = True; break
+                if s[0] == start:
+                    chain = list(reversed(s))[:-1] + chain; segs.pop(i); found = True; break
+            if not found:
+                break
+        chains.append(chain)
+    return chains
+
+def chains_to_pts(chains):
+    """Simplify and project each chain; subpaths are separated by ' | ' so
+    renderers can draw them as one path with several moveto commands."""
+    out = []
+    for chain in chains:
+        simp = dp_simplify(chain, 0.0004)
+        out.append(' '.join('%.2f,%.2f' % proj(lon, lat) for lon, lat in simp))
+    return ' | '.join(out)
 
 def main():
     geom = load_json(os.path.join(WORK, 'metro_geom.json'))
@@ -179,14 +210,13 @@ def main():
                     continue
                 stops.append(dict(id=sid, x=proj(mm['lon'], mm['lat'])[0],
                                   y=proj(mm['lon'], mm['lat'])[1]))
-        track = chain_ways([mm['geometry'] for mm in e['members']
-                            if mm['type'] == 'way' and 'geometry' in mm])
-        simp = dp_simplify(track, 0.0004)
-        pts = ' '.join('%.2f,%.2f' % proj(lon, lat) for lon, lat in simp)
+        chains = chain_ways([mm['geometry'] for mm in e['members']
+                             if mm['type'] == 'way' and 'geometry' in mm])
+        pts = chains_to_pts(chains)
         meta = LINE_META[ref]
         lines_out.append(dict(meta, pts=pts, stations=stops))
-        print('line %s: %d stops, %d -> %d track pts' %
-              (ref, len(stops), len(track), len(simp)))
+        print('line %s: %d stops, %d chains, %d track pts' %
+              (ref, len(stops), len(chains), sum(len(c) for c in chains)))
 
     # the Cairo-University branch: ways and stops of 17625746 that the main
     # relation does not carry
@@ -217,17 +247,19 @@ def main():
                 continue
             x, y = proj(mm['lon'], mm['lat'])
             branch_stops.append(dict(id=sid, x=x, y=y))
+    # All of the branch relation's ways are kept: the branch shares track
+    # with the main lines, and excluding those ways left only a fragment of
+    # the route (3.6 units for a branch that really runs ~15 km). The shared
+    # track is drawn twice on purpose — it is the same track.
     branch_ways = [mm['geometry'] for mm in e['members']
-                   if mm['type'] == 'way' and 'geometry' in mm
-                   and mm['ref'] not in main_way_ids]
-    track = chain_ways(branch_ways)
-    simp = dp_simplify(track, 0.0004)
-    pts = ' '.join('%.2f,%.2f' % proj(lon, lat) for lon, lat in simp)
+                   if mm['type'] == 'way' and 'geometry' in mm]
+    chains = chain_ways(branch_ways)
+    pts = chains_to_pts(chains)
     meta = dict(LINE_META['3'], id='L3B', en='Line 3 — Cairo University branch',
                 ar='الخط الثالث — فرع جامعة القاهرة')
     lines_out.append(dict(meta, pts=pts, stations=branch_stops))
-    print('branch: %d stops, %d -> %d track pts' %
-          (len(branch_stops), len(track), len(simp)))
+    print('branch: %d stops, %d chains, %d track pts' %
+          (len(branch_stops), len(chains), sum(len(c) for c in chains)))
 
     # sanity: every game station appears at least once, and every projected
     # coordinate is inside the artwork frame

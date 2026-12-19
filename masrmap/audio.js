@@ -128,7 +128,8 @@
   let requestedTrack = null;
 
   let voiceList = [];
-  let voiceCache = {};   // {langCode: voice} — one stable voice per language
+  let voiceCache = {};   // {langCode|pref: voice} — one stable voice per language
+  let arabicVoicePref = 'auto';   // 'auto' | 'male' | 'female' — the narrator's choice
 
   /* ───────────────────────────── helpers ───────────────────────────── */
 
@@ -966,6 +967,7 @@
     // the modern neural voices first
     if (name.indexOf('natural') >= 0) s += 36;   // Edge online voices
     if (name.indexOf('neural') >= 0) s += 36;
+    if (base === 'ar' && (name.indexOf('natural') >= 0 || name.indexOf('neural') >= 0)) s += 10; // the most natural Arabic first
     if (name.indexOf('premium') >= 0) s += 30;   // Safari downloads
     if (name.indexOf('enhanced') >= 0) s += 30;
     if (name.indexOf('siri') >= 0) s += 26;
@@ -980,17 +982,46 @@
     if (v.localService) s += 3;                  // offline voices are dependable
     return s;
   }
+  /* the gender of a voice, from the names Arabic TTS engines give their
+     voices (Edge neural tokens like ar-EG-ShakirNeural, Windows names…) */
+  const VOICE_MALE = ['shakir', 'hamed', 'naayf', 'hamdan', 'taisir', 'fahed', 'rami', 'jamal', 'moaz', 'laith', 'islem', 'salem', 'omar', 'majed', 'yasser', 'tarek', 'khaled', 'ahmed', 'mohamed', 'mohammed', 'said', 'hani', 'waleed', 'bilal', 'saad', 'nabil', 'fadi', 'ghassan', 'maher', 'mazen', 'ziad', 'adib', 'basil', 'tareq'];
+  const VOICE_FEMALE = ['salma', 'hoda', 'zariyah', 'fatima', 'amina', 'layla', 'lana', 'mouna', 'amal', 'yamama', 'noor', 'noura', 'leila', 'aisha', 'maryam', 'hind', 'rania', 'yasmin', 'dalia', 'sahar', 'reem', 'sama', 'tala', 'lina', 'mariam', 'nour', 'heba', 'dina', 'mara', 'sara', 'salwa', 'basma'];
+  function voiceGender(v) {
+    const n = String(v.name || '').toLowerCase();
+    // the neural token after the locale: ar-EG-ShakirNeural
+    const m = n.match(/ar-[a-z]{2}-([a-z]+?)neural/);
+    const token = m ? m[1] : n;
+    for (let i = 0; i < VOICE_MALE.length; i++) {
+      const w = VOICE_MALE[i];
+      if (token.indexOf(w) >= 0 || n.indexOf(w) >= 0) return 'male';
+    }
+    for (let i = 0; i < VOICE_FEMALE.length; i++) {
+      const w = VOICE_FEMALE[i];
+      if (token.indexOf(w) >= 0 || n.indexOf(w) >= 0) return 'female';
+    }
+    return 'unknown';
+  }
+  function setArabicVoice(pref) {
+    arabicVoicePref = (pref === 'male' || pref === 'female') ? pref : 'auto';
+    voiceCache = {};   // re-pick under the new preference
+  }
   function pickVoice(code) {
     if (!voiceList.length) refreshVoices();
     if (!voiceList.length) return null;
-    if (voiceCache[code] && voiceList.indexOf(voiceCache[code]) >= 0) return voiceCache[code];
     const base = code.indexOf('ar') === 0 ? 'ar' : (code.indexOf('en') === 0 ? 'en' : code.split('-')[0]);
-    let best = null, bestScore = -1;
-    for (let i = 0; i < voiceList.length; i++) {
-      const s = voiceScore(voiceList[i], base, code);
-      if (s > bestScore) { bestScore = s; best = voiceList[i]; }
+    const cacheKey = code + '|' + (base === 'ar' ? arabicVoicePref : '');
+    if (voiceCache[cacheKey] && voiceList.indexOf(voiceCache[cacheKey]) >= 0) return voiceCache[cacheKey];
+    let pool = voiceList;
+    if (base === 'ar' && arabicVoicePref !== 'auto') {
+      const matched = voiceList.filter(v => voiceGender(v) === arabicVoicePref);
+      if (matched.length) pool = matched;   // respect the choice when such a voice exists
     }
-    if (best && bestScore > 0) voiceCache[code] = best;
+    let best = null, bestScore = -1;
+    for (let i = 0; i < pool.length; i++) {
+      const s = voiceScore(pool[i], base, code);
+      if (s > bestScore) { bestScore = s; best = pool[i]; }
+    }
+    if (best && bestScore > 0) voiceCache[cacheKey] = best;
     return best;
   }
 
@@ -1058,6 +1089,9 @@
     playMusic: function (name) { return playMusic(name); },
     stopMusic: function (fadeMs) { stopMusic(fadeMs); },
     duckMusic: function (amount, ms) { duckMusic(amount, ms); },
+    setArabicVoice: function (pref) { setArabicVoice(pref); },
+    pickVoice: function (code) { return pickVoice(code); },
+    voiceGender: function (v) { return voiceGender(v); },
 
     sfx: function (name, arg) { sfx(name, arg); },
     stopAll: function () { stopAll(); },

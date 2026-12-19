@@ -15,6 +15,8 @@
   /* ───────────────────────────── i18n ───────────────────────────── */
   const T = {
     en: {
+      setArVoice: 'Arabic voice', setArVoiceSub: 'The narrator’s gender for spoken names',
+      voiceauto: 'Auto', voicemale: 'Male', voicefemale: 'Female',
       versus: 'Versus', modeVersus: 'Versus duel',
       modeVersusSub: 'Two players take turns on one device',
       vsTitle: 'Versus — two players', vsPlayer: 'Player', vsName: 'Name',
@@ -137,6 +139,8 @@
       playOn: 'Play on', tryAgain: 'Not this time'
     },
     ar: {
+      setArVoice: 'الصوت العربي', setArVoiceSub: 'جنس الراوي لأسماء الأماكن المنطوقة',
+      voiceauto: 'تلقائي', voicemale: 'ذكر', voicefemale: 'أنثى',
       versus: 'تواجها', modeVersus: 'تحدي لشخصين',
       modeVersusSub: 'لاعبان يتبادلان الأدوار على جهاز واحد',
       vsTitle: 'تواجها — لاعبان', vsPlayer: 'اللاعب', vsName: 'الاسم',
@@ -286,6 +290,7 @@
     patterns: false,
     scale: 1,
     sound: true,
+    arVoice: 'auto',        // the Arabic narrator: auto | male | female
     motion: true,
     contrast: false,
     timerOn: false,
@@ -390,6 +395,10 @@
       let best = null, bs = -1e9;
       vs.forEach(v => { const s = score(v); if (s > bs) { bs = s; best = v; } });
       if (best && bs > 0) u.voice = best;
+      if (AUD && AUD.pickVoice) {
+        const v2 = AUD.pickVoice(u.lang);
+        if (v2) u.voice = v2;   // the engine picker honours the male/female choice
+      }
       speechSynthesis.speak(u);
     } catch (e) { /* speech unavailable — stay silent, never break the game */ }
   }
@@ -501,7 +510,8 @@
         levels: state.levels || {},
         namesUnlocked: !!state.namesUnlocked,
         tier: state.tier,
-        lang: state.lang
+        lang: state.lang,
+        arVoice: state.arVoice
       }));
     } catch (e) { /* no storage — the game still works, it just forgets */ }
   }
@@ -522,6 +532,7 @@
       if (d.namesUnlocked) state.namesUnlocked = true;
       if (d.tier && D.tiers[d.tier]) state.tier = d.tier;
       if (d.lang === 'ar' || d.lang === 'en') state.lang = d.lang;
+      if (d.arVoice === 'male' || d.arVoice === 'female' || d.arVoice === 'auto') state.arVoice = d.arVoice;
     } catch (e) { }
   }
   function resetProgress() {
@@ -546,8 +557,32 @@
     if (state.screen === 'board' && state.board && state.board.rush) return 'rush';
     return state.screen === 'board' ? 'map' : 'menu';
   }
-  /* a themed sweep between pages: sand, river blue and gold — quick,
-     and skipped entirely when the player prefers reduced motion */
+  /* a themed sweep between pages: for about a second and a third an Egypt
+     scene draws itself — the country outline, the Nile, the rising sun —
+     then lifts away to reveal the page. Skipped when motion is off. */
+  function buildPageWipe() {
+    const wipe = document.getElementById('pageWipe');
+    if (!wipe) return null;
+    if (!wipe.dataset.built) {
+      const outline = (D && D.outline && D.outline.d) || '';
+      const nile = (D && D.nile && D.nile['nile-route']) || '';
+      wipe.innerHTML = '<div class="pw-bg"></div>' +
+        '<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+        (outline ? '<path class="pw-egypt" d="' + outline + '"/>' : '') +
+        (nile ? '<path class="pw-nile" d="' + nile + '"/>' : '') +
+        '<circle class="pw-sun" cx="652" cy="152" r="44"/>' +
+        '</svg>';
+      // measure the paths so the drawing animation is exact
+      try {
+        const ep = wipe.querySelector('.pw-egypt');
+        if (ep && ep.getTotalLength) ep.style.setProperty('--pw-len', ep.getTotalLength());
+        const np = wipe.querySelector('.pw-nile');
+        if (np && np.getTotalLength) np.style.setProperty('--pw-nlen', np.getTotalLength());
+      } catch (e) { /* the CSS fallbacks cover browsers without measurement */ }
+      wipe.dataset.built = '1';
+    }
+    return wipe;
+  }
   function playPageTransition(screen) {
     if (!state.motion) return;
     const sc = document.getElementById('screen-' + screen);
@@ -556,7 +591,7 @@
       void sc.offsetWidth;
       sc.classList.add('page-enter');
     }
-    const wipe = document.getElementById('pageWipe');
+    const wipe = buildPageWipe();
     if (wipe) {
       wipe.classList.remove('is-on');
       void wipe.offsetWidth;
@@ -886,6 +921,15 @@
   /* the geographically accurate metro layer: the same network drawn where it
      really runs, over the national map or a Greater Cairo board. The line
      thickness follows the frame so the layer reads at both zooms. */
+  /* "x,y x,y | x,y …" track points (subpaths separated by |) -> an SVG path
+     with one moveto per subpath, so disjoint track pieces (depot loops, a
+     short segment) never draw a straight jump line across the city. */
+  function geoPtsToPathD(pts) {
+    return String(pts || '').split('|').map(part =>
+      'M' + part.trim().split(/\s+/).filter(Boolean).map(p => p.replace(',', ' ')).join(' L')
+    ).filter(d => d.length > 1).join(' ');
+  }
+
   function metroGeoMarkup(bbox) {
     if (!MGEO || !MGEO.lines || !MGEO.lines.length) return '';
     const bw = bbox ? (bbox[2] - bbox[0]) : 800;
@@ -895,7 +939,7 @@
     const byId = {};
     MGEO.lines.forEach(l => {
       if (!l.pts) return;
-      html += '<polyline points="' + l.pts + '" fill="none" stroke="' + l.color +
+      html += '<path class="geo-metro-line" d="' + geoPtsToPathD(l.pts) + '" fill="none" stroke="' + l.color +
         '" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
       (l.stations || []).forEach(s => {
         if (!byId[s.id]) byId[s.id] = [];
@@ -2791,7 +2835,8 @@
   class MarkerBoard {
     constructor(opts) {
       this.opts = opts;
-      this.kind = opts.kind;            // 'places' | 'names'
+      this.kind = opts.kind;            // 'places' | 'names' | 'metro' …
+      this.geo = !!opts.geo;            // a board drawn in true geographic units
       this.govId = opts.govId || null;
       this.region = opts.region || null;
       this.items = opts.items;          // [{key,label,x,y,art,icon,year,kind,fact}]
@@ -2932,6 +2977,15 @@
        on a board that is zoomed in twenty-four times, two decimals would
        round the name of a place down to nothing. */
     rescalePins() {
+      // the geographic metro stops keep their screen size at every zoom —
+      // this runs even before any pin has been placed
+      if (this.geoDots) {
+        const upxg = this.unitsPerPx();
+        this.geoDots.forEach(c => {
+          const f = parseFloat(c.getAttribute('data-f')) || 3;
+          c.setAttribute('r', fmtU(f * upxg));
+        });
+      }
       if (!this.pinEls || !this.labelEls) return;
       const upx = this.unitsPerPx();
       const r = fmtU(4.2 * upx);
@@ -3045,48 +3099,69 @@
     drawMapLayer(layer) {
       const el = layer || $('#layerMap');
       if (!el) return;
-      let html = '';
+      let under = '', over = '';
       const op = (id) => (this.map.lineOpacity ? this.map.lineOpacity(id) : 1);
+      // the geography goes underneath; the network and its stops on top
+      if (this.map.outlineD) under += '<path d="' + this.map.outlineD + '" fill="#f6ead0"/>';
+      // the provinces are painted with a fine border that never thickens
+      // when the camera zooms in
+      (this.map.pieces || []).forEach(pc => {
+        if (pc.color) under += '<path d="' + pc.d + '" style="fill:' + pc.color +
+          ';stroke:#553d27;stroke-width:.9;stroke-opacity:.38;stroke-linejoin:round;vector-effect:non-scaling-stroke"/>';
+        else under += '<path d="' + pc.d + '"/>';
+      });
       if (this.map.lines) {
         this.map.lines.forEach(l => {
           // the colours are inline styles on purpose: the map's own CSS rule
           // for .layer-map path would otherwise repaint the lines brown
-          html += '<path d="' + l.d + '" style="fill:none;stroke:' + l.color +
-            ';stroke-width:' + (l.width || 7) + ';stroke-linecap:round;stroke-linejoin:round;opacity:' + op(l.id) + '"/>';
+          const ns = l.nonScaling ? ';vector-effect:non-scaling-stroke' : '';
+          over += '<path d="' + l.d + '" style="fill:none;stroke:' + l.color +
+            ';stroke-width:' + (l.width || 7) + ';stroke-linecap:round;stroke-linejoin:round;opacity:' + op(l.id) + ns + '"/>';
         });
       }
       if (this.map.dots) {
+        const upx = this.unitsPerPx();
         this.map.dots.forEach(d => {
           const o = op(d.lines && d.lines[0]);
-          const cx = d.x.toFixed(1), cy = d.y.toFixed(1);
+          const cx = d.x.toFixed(2), cy = d.y.toFixed(2);
+          if (d.geo) {
+            // a geographic board: every stop keeps its screen size at any zoom
+            const dot = (f, fill, stroke, sw) =>
+              '<circle class="mg-dot" data-f="' + f + '" cx="' + cx + '" cy="' + cy + '" r="' + (f * upx).toFixed(3) +
+              '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw +
+              ';vector-effect:non-scaling-stroke;opacity:' + o + '"/>';
+            if (d.interchange) {
+              over += dot(6.2, 'none', d.color2 || d.color, 1.5);
+              over += dot(3.2, '#fffaf0', d.color, 1.8);
+            } else if (d.terminal) {
+              over += dot(5.0, 'none', d.color, 1.6);
+              over += dot(3.0, '#fffaf0', d.color, 1.8);
+            } else {
+              over += dot(2.6, '#fffaf0', d.color, 1.3);
+            }
+            return;
+          }
           const r = d.r || 6;
           if (d.interchange) {
             // an interchange wears the two rings of the two lines
-            html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 5) +
+            over += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 5) +
               '" style="fill:none;stroke:' + (d.color2 || d.color) + ';stroke-width:2.4;opacity:' + o + '"/>';
-            html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
+            over += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
               '" style="fill:#fffaf0;stroke:' + d.color + ';stroke-width:3;opacity:' + o + '"/>';
           } else if (d.terminal) {
-            html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 3.5) +
+            over += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 3.5) +
               '" style="fill:none;stroke:' + d.color + ';stroke-width:3.2;opacity:' + o + '"/>';
-            html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
+            over += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
               '" style="fill:#fffaf0;stroke:' + d.color + ';stroke-width:3;opacity:' + o + '"/>';
           } else {
-            html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
+            over += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
               '" style="fill:#fffaf0;stroke:' + d.color + ';stroke-width:2.8;opacity:' + o + '"/>';
           }
         });
       }
-      if (this.map.outlineD) html += '<path d="' + this.map.outlineD + '" fill="#f6ead0"/>';
-      // the provinces are painted the way the completed national map paints
-      // them — each its own colour — with a fine border that never thickens
-      // when the camera zooms in
-      (this.map.pieces || []).forEach(pc => {
-        if (pc.color) html += '<path d="' + pc.d + '" style="fill:' + pc.color +
-          ';stroke:#553d27;stroke-width:.9;stroke-opacity:.38;stroke-linejoin:round;vector-effect:non-scaling-stroke"/>';
-        else html += '<path d="' + pc.d + '"/>';
-      });
-      el.innerHTML = html;
+      el.innerHTML = under + over;
+      // the geographic stops are re-measured whenever the view changes
+      this.geoDots = el.querySelectorAll ? Array.from(el.querySelectorAll('.mg-dot')) : [];
     }
     drawAnchors() {
       if (this.kind !== 'places' || !this.region) return;
@@ -3096,7 +3171,8 @@
       const names = (this.region.govs || []).map(id => {
         const g = GOV[id];
         if (!g) return '';
-        return '<text x="' + fmtU(g.c[0]) + '" y="' + fmtU(g.c[1]) + '" text-anchor="middle" class="is-anchor' +
+        const nc = g.nameC || g.c;
+        return '<text x="' + fmtU(nc[0]) + '" y="' + fmtU(nc[1]) + '" text-anchor="middle" class="is-anchor' +
           (state.lang === 'ar' ? ' is-ar' : '') + '" style="font-size:' + fmtU(10 * upx) + 'px">' + esc(L(g)) + '</text>';
       }).join('');
       $('#layerLabels').insertAdjacentHTML('beforeend', names);
@@ -3370,7 +3446,9 @@
     }
     renderFeatures(feats) {
       if (!feats) return;
-      const nileDefault = this.kind !== 'metro';
+      // the thin Nile is default on every placement map; the schematic metro
+      // board has its own coordinates, but the geographic one shares them
+      const nileDefault = this.kind !== 'metro' || this.geo;
       feats.innerHTML = featureMarkup(nileDefault ? ['nile'] : null, { thin: nileDefault });
     }
     renderTray() {
@@ -3832,7 +3910,12 @@
   // the shipped artwork registers exactly with the country outline, so it
   // is the map every atlas of Egypt shows — the names mode
   // uses it as its background
-  const GOV_SHIPPED = D.governorates.map(g => ({ d: g.shippedD || g.d, color: g._color }));
+  // the shippedD/shippedC fields are a broken second border set (valley
+  // governorates merge into blobs and the borders miss the outline);
+  // the simplified d shapes register exactly with the country outline.
+  // nameC holds the geocoded capital of each governorate, used as the
+  // accurate anchor for its name on every map.
+  const GOV_COLORED = D.governorates.map(g => ({ d: g.d, color: g._color }));
 
   function makePlacesBoard(regionId) {
     const reg = (PLACES.regions || []).find(r => r.id === regionId);
@@ -3846,7 +3929,7 @@
     return new MarkerBoard({
       kind: 'places', region: reg, items: items,
       placedSet: state.placePlaced[reg.id],
-      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
+      map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
       labelOf: (it) => (state.lang === 'ar' ? it.ar : it.en),
@@ -3878,7 +3961,7 @@
     return new MarkerBoard({
       kind: 'cities', region: reg, items: items,
       placedSet: state.cityPlaced[reg.id],
-      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
+      map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
       zoomCapOverride: 16,      // the dense cities of Greater Cairo need a deep camera
@@ -3906,27 +3989,92 @@
   (METRO.lineMeta || []).forEach(m => { METRO_LINE[m.id] = m; });
   const metroLineName = (m) => (state.lang === 'ar' ? (m.short_ar || m.ar) : (m.short_en || m.en));
 
+  /* track points (with optional | subpaths) -> an SVG path */
+  function ptsToPathD(pts) {
+    return geoPtsToPathD(pts);
+  }
+
   function makeMetroBoard() {
-    const items = (METRO.stations || []).map(s => ({
-      key: s.id, src: s, label: state.lang === 'ar' ? s.ar : s.en,
-      x: s.x, y: s.y, kind: 'station', cat: 'metro',
-      fact: state.lang === 'ar' ? s.ar_f : s.en_f,
-      fx: s.fx, fy: s.fy,
-      tol: s.tol,            // every stop carries its own drop radius
-      lines: s.lines || [],
-      interchange: !!s.interchange,
-      terminal: !!s.terminal,
-      lineColors: (s.lines || []).map(id => (METRO_LINE[id] || {}).color || '#553d27')
-    }));
+    // the true geographic positions of the stops, when the geo layer exists:
+    // the board then shares the map's coordinate frame, so accurate province
+    // borders and the thin Nile sit exactly under the real network
+    const geoById = {};
+    ((MGEO && MGEO.lines) || []).forEach(l => {
+      (l.stations || []).forEach(s => { if (!geoById[s.id]) geoById[s.id] = s; });
+    });
+    const useGeo = Object.keys(geoById).length > 0;
+    const items = (METRO.stations || []).map(s => {
+      const gp = geoById[s.id];
+      return {
+        key: s.id, src: s, label: state.lang === 'ar' ? s.ar : s.en,
+        x: gp ? gp.x : s.x, y: gp ? gp.y : s.y, kind: 'station', cat: 'metro',
+        fact: state.lang === 'ar' ? s.ar_f : s.en_f,
+        fx: gp ? gp.x : s.fx, fy: gp ? gp.y : s.fy,
+        tol: s.tol,            // every stop carries its own drop radius
+        lines: s.lines || [],
+        interchange: !!s.interchange,
+        terminal: !!s.terminal,
+        lineColors: (s.lines || []).map(id => (METRO_LINE[id] || {}).color || '#553d27')
+      };
+    });
+    if (useGeo) {
+      // in geographic units the dense stops sit close together: every stop
+      // gets a radius a little less than half the way to its nearest neighbour
+      items.forEach((it, i) => {
+        let nn = Infinity;
+        items.forEach((o, j) => {
+          if (i === j) return;
+          const dd = Math.hypot(o.x - it.x, o.y - it.y);
+          if (dd < nn) nn = dd;
+        });
+        it.tol = isFinite(nn) ? Math.max(0.16, nn * 0.42) : 0.4;
+      });
+    }
     if (!state.metroPlaced) state.metroPlaced = new Set();
     // a station of an older network that the real one does not have any more
     // is dropped, so the counter of the round stays honest
     const known = new Set((METRO.stations || []).map(s => s.id));
     Array.from(state.metroPlaced).forEach(id => { if (!known.has(id)) state.metroPlaced.delete(id); });
+    // the geographic frame is the network itself, generously padded; the
+    // schematic keeps its published diagram frame
+    let bbox = METRO.bbox || [0, 0, 1000, 1000], outerBBox = null;
+    if (useGeo) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      items.forEach(it => {
+        x0 = Math.min(x0, it.x); y0 = Math.min(y0, it.y);
+        x1 = Math.max(x1, it.x); y1 = Math.max(y1, it.y);
+      });
+      bbox = [x0 - (x1 - x0) * 0.55 - 2, y0 - (y1 - y0) * 0.55 - 2,
+        x1 + (x1 - x0) * 0.55 + 2, y1 + (y1 - y0) * 0.55 + 2];
+      const reg = (PLACES.regions || []).find(r => r.id === 'greater-cairo');
+      if (reg && reg.bbox) outerBBox = reg.bbox;   // one zoom out shows Greater Cairo
+    }
+    const lineOpacity = (id) => {
+      const f = b.metroFilter;
+      if (!f || f === 'all') return 0.95;
+      if (id === f) return 1;
+      if (f === 'L3' && id === 'L3B') return 1;    // the branch belongs to line 3
+      return 0.14;
+    };
     const b = new MarkerBoard({
       kind: 'metro', items: items,
       placedSet: state.metroPlaced,
-      map: {
+      geo: useGeo,
+      map: useGeo ? {
+        // accurate, to-scale province borders in the network's own frame
+        outlineD: D.outline.d,
+        pieces: D.governorates.map(g => ({ d: g.d, color: null })),
+        lines: (MGEO.lines || []).map(l => ({
+          id: l.id, color: l.color, d: ptsToPathD(l.pts), width: 2.4, nonScaling: true
+        })),
+        dots: items.map(it => ({
+          x: it.x, y: it.y, geo: true,
+          color: (METRO_LINE[(it.lines || [])[0]] || {}).color || '#553d27',
+          color2: (METRO_LINE[(it.lines || [])[1]] || {}).color || null,
+          lines: it.lines, interchange: it.interchange, terminal: it.terminal
+        })),
+        lineOpacity: lineOpacity
+      } : {
         // the metro board is a schematic, not geography: no country outline and
         // no governorate fill may cover the network
         lines: METRO.lines,
@@ -3940,16 +4088,13 @@
           terminal: !!s.terminal
         })),
         // a filtered line stays in the front, the other lines fade back
-        lineOpacity: (id) => {
-          const f = b.metroFilter;
-          if (!f || f === 'all') return 0.95;
-          return id === f ? 1 : 0.14;
-        }
+        lineOpacity: lineOpacity
       },
-      bbox: METRO.bbox || [0, 0, 1000, 1000],
-      zoomCapOverride: 16,      // the network is dense: the camera goes deep
+      bbox: bbox,
+      outerBBox: outerBBox,
+      zoomCapOverride: useGeo ? 24 : 16,   // the dense geographic stops need a deep camera
       focusOnPickup: true,
-      focusZoom: 6.5,           // and it goes deep as soon as a card is lifted
+      focusZoom: useGeo ? 10 : 6.5,        // and it goes deep as soon as a card is lifted
       labelsNeedZoom: true,     // 84 names only fit on the sheet when close
       filterFn: (it) => {
         const f = b.metroFilter;
@@ -4043,7 +4188,7 @@
     return new MarkerBoard({
       kind: 'routes', items: items,
       placedSet: state.routePlaced,
-      map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
+      map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: ROADS.bbox || [18, 62, 782, 737],
       focusOnPickup: true,
       labelOf: (s) => (state.lang === 'ar' ? s.ar : s.en),
@@ -4103,13 +4248,13 @@
       if (!state.namePlaced.provinces) state.namePlaced.provinces = new Set();
       const items = D.governorates.map(g => ({
         key: g.id, src: g, label: L(g),
-        x: (g.shippedC || g.c)[0], y: (g.shippedC || g.c)[1], kind: 'province'
+        x: (g.nameC || g.c)[0], y: (g.nameC || g.c)[1], kind: 'province'
       }));
       return new MarkerBoard({
         kind: 'names', items: items,
         placedSet: rush ? new Set() : state.namePlaced.provinces,
         rush: rush ? { seconds: 180 } : null,
-        map: { outlineD: D.outline.d, pieces: GOV_SHIPPED },
+        map: { outlineD: D.outline.d, pieces: GOV_COLORED },
         bbox: [18, 62, 782, 737],
         zoomCapOverride: 14,        // the Delta is crowded: the camera goes deep
         labelOf: (g) => L(g)
@@ -4438,6 +4583,9 @@
       '<button data-scale="1.15">A</button><button data-scale="1.3">A</button></div></div>' +
       sw('patterns', t('setPatterns'), t('setPatternSub'), state.patterns) +
       sw('sound', t('setSound'), t('setSoundSub'), state.sound) +
+      '<div class="set-row"><div class="set-row__body"><b>' + t('setArVoice') + '</b><span>' + t('setArVoiceSub') + '</span></div>' +
+      '<div class="seg">' + ['auto', 'male', 'female'].map(v =>
+        '<button data-voice="' + v + '" class="' + (state.arVoice === v ? 'is-on' : '') + '">' + t('voice' + v) + '</button>').join('') + '</div></div>' +
       sw('motion', t('setMotion'), t('setMotionSub'), state.motion) +
       sw('contrast', t('setContrast'), t('setContrastSub'), state.contrast) +
       '<div class="sheet-actions"><button class="btn btn--soft" id="setReset">' + t('startOver') + '</button>' +
@@ -4461,6 +4609,12 @@
       state.scale = parseFloat(b.dataset.scale);
       applySettings();
       $$('#settingsCard [data-scale]').forEach(x => x.classList.toggle('is-on', x === b));
+    }));
+    $$('#settingsCard [data-voice]').forEach(b => b.addEventListener('click', () => {
+      state.arVoice = b.dataset.voice;
+      $$('#settingsCard [data-voice]').forEach(x => x.classList.toggle('is-on', x === b));
+      applySettings();
+      saveProgress();
     }));
     $('#setClose').addEventListener('click', closeSheets);
     $$('#settingsSheet [data-close]').forEach(x => x.addEventListener('click', closeSheets));
@@ -4772,6 +4926,7 @@
     if (state.screen === 'home') renderHome();
   }
   function applySettings() {
+    if (AUD && AUD.setArabicVoice) { try { AUD.setArabicVoice(state.arVoice); } catch (e) { } }
     document.documentElement.style.setProperty('--ts', state.scale);
     document.body.classList.toggle('no-motion', !state.motion);
     document.documentElement.setAttribute('data-contrast', state.contrast ? 'high' : 'normal');
@@ -5011,7 +5166,10 @@
   document.addEventListener('pointerdown', unlockAudio, { once: true });
   document.addEventListener('keydown', unlockAudio, { once: true });
 
+  let bootedOnce = false;
   function boot() {
+    if (bootedOnce) return;      // DOMContentLoaded can fire more than once
+    bootedOnce = true;
     loadProgress();
     loadPlayer();
     LB.load();
