@@ -1052,8 +1052,12 @@
       if (on.indexOf(gk) < 0) return;
       if (gk === 'nile') {
         const dr = D.nile['nile-route'], dd = D.nile['nile-delta'];
-        if (dd) html += '<path d="' + dd + '" fill="#41a9d6" fill-opacity="' + (thin ? '.18' : '.34') + '" stroke="#2382b0" stroke-width="' + (thin ? '.8' : '2.2') + '" stroke-linejoin="round"/>';
-        if (dr) html += '<path d="' + dr + '" fill="none" stroke="#1685b8" stroke-width="' + (thin ? '1.5' : '4.6') + '" stroke-linecap="round" stroke-linejoin="round"/>';
+        // the thin context river keeps a constant HAIRLINE width on screen
+        // (non-scaling stroke), so it stays fine even when the camera dives
+        // deep into Greater Cairo on the metro board
+        const ns = thin ? ' vector-effect="non-scaling-stroke"' : '';
+        if (dd) html += '<path d="' + dd + '" fill="#41a9d6" fill-opacity="' + (thin ? '.16' : '.34') + '" stroke="#2382b0" stroke-width="' + (thin ? '0.8' : '2.2') + '"' + ns + ' stroke-linejoin="round"/>';
+        if (dr) html += '<path d="' + dr + '" fill="none" stroke="#1685b8" stroke-width="' + (thin ? '1.6' : '4.6') + '"' + ns + ' stroke-linecap="round" stroke-linejoin="round"/>';
         return;
       }
       LAYER_GROUPS[gk].forEach(id => {

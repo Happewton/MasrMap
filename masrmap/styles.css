@@ -131,7 +131,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
    The screen switch underneath stays instant; motion settings skip it. */
 .screen.page-enter{animation:pageIn .34s var(--ease)}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.994)}to{opacity:1;transform:none}}
-.page-wipe{position:absolute;inset:0;z-index:45;pointer-events:none;opacity:0;visibility:hidden}
+/* fixed to the viewport, not the (possibly taller) device frame: the
+   scene always covers exactly the visible screen, wherever the page is scrolled */
+.page-wipe{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;visibility:hidden}
 .page-wipe.is-on{visibility:visible;animation:pwFade 1.3s var(--ease) both}
 @keyframes pwFade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
 .page-wipe .pw-bg{position:absolute;inset:0;background:linear-gradient(160deg,#f9ebca,#f3e3c0 55%,#ecd6a8)}
@@ -307,6 +309,7 @@ h1,h2,h3,.mode-card__body b,.tier__body b,.section-head h2,.section-head h3{font
 
 /* ── the two extra modes on the start page ── */
 .modes{display:grid;gap:9px;margin-top:12px}
+.screen--home>.modes{margin-top:0}
 .mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mode-card{display:flex;align-items:center;gap:9px;width:100%;text-align:start;background:var(--paper);border-radius:var(--r-md);padding:10px;box-shadow:var(--shadow-1);border:2px solid transparent;transition:transform .12s var(--ease),border-color .15s}
 .mode-card:active{transform:translateY(1px)}

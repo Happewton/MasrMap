@@ -69,82 +69,6 @@
 
       <!-- ══════════ HOME ══════════ -->
       <section class="screen screen--home is-active" id="screen-home">
-        <div class="hero">
-          <div class="hero__map" id="heroMap" aria-hidden="true"></div>
-          <div class="hero__mascot" id="heroMascot" aria-hidden="true">
-            <div class="avatar-live hero__avatar" id="heroAvatar"></div>
-          </div>
-          <div class="hero__copy">
-            <p class="eyebrow" data-i18n="homeEyebrow">Egypt · geography &amp; history</p>
-            <h1 data-i18n="homeTitle">Build Egypt, piece by piece.</h1>
-            <p class="lede" data-i18n="homeLede">Fit Egypt together — 27 governorates, 140 landmarks, 115 cities.</p>
-            <div class="hero__stats">
-              <span class="hstat"><i>⭐</i><b id="statPoints">0</b><small data-i18n="statPoints">points</small></span>
-              <span class="hstat"><i>🏆</i><b id="statStars">0</b><small data-i18n="statStars">stars</small></span>
-              <span class="hstat"><i>🎖️</i><b id="statLevels">0</b><small data-i18n="statLevels">levels</small></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══ the mission of the day ══ -->
-        <div class="mission" id="missionCard">
-          <span class="mission__icon" aria-hidden="true">📜</span>
-          <div class="mission__body">
-            <b data-i18n="rpDaily">Today</b>
-            <span id="missionLabel">Place 10 pieces</span>
-            <div class="mission__bar" aria-hidden="true"><span id="missionBar"></span></div>
-          </div>
-          <span class="mission__count" id="missionCount">0/10</span>
-        </div>
-
-        <div class="player-card" id="playerCard">
-          <button class="player-card__face" id="btnAvatar" aria-label="Choose your character">
-            <div class="avatar-live" id="avatarLive"></div>
-            <img id="avatarImg" src="assets/face/nura-idle.svg" alt="">
-          </button>
-          <div class="player-card__body">
-            <b id="playerName">Player</b>
-            <span data-i18n="playerHint">Tap your character to change it</span>
-          </div>
-          <button class="btn btn--soft player-card__btn" id="btnRename" data-i18n="rename">Rename</button>
-        </div>
-
-        <div class="progress-card">
-          <div class="progress-card__ring">
-            <svg viewBox="0 0 88 88" aria-hidden="true">
-              <circle class="ring-bg" cx="44" cy="44" r="38"/>
-              <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38"/>
-            </svg>
-            <div class="progress-card__num"><b id="statDone">0</b><span id="statTotal">/27</span></div>
-          </div>
-          <div class="progress-card__meta">
-            <b data-i18n="statGovs">Governorates placed</b>
-            <span id="statLocs">0 localities</span>
-          </div>
-          <div class="progress-card__badges" id="badgeRow"></div>
-        </div>
-
-        <!-- ══ the level: three tiers, one slider ══ -->
-        <div class="level-pick">
-          <div class="section-head section-head--sm">
-            <h3 data-i18n="homeLevel">Choose your level</h3>
-            <p data-i18n="homeLevelSub">Your level decides how much help the map gives you.</p>
-          </div>
-          <div class="level-slider" id="levelSlider">
-            <div class="level-slider__now">
-              <span class="level-slider__badge" id="levelBadge" aria-hidden="true">🧭</span>
-              <span class="level-slider__body">
-                <b id="levelName">Explorer</b>
-                <span id="levelDesc">Guided outlines.</span>
-              </span>
-            </div>
-            <input type="range" class="level-slider__range" id="levelRange" min="0" max="2" step="1" value="0"
-                   aria-label="Choose your level">
-            <div class="level-slider__stops" id="levelStops"></div>
-          </div>
-        </div>
-
-        <!-- ══ the national map comes first: it is the heart of the game ══ -->
         <div class="modes">
           <button class="modecard modecard--hero" id="btnPlay">
             <span class="modecard__art" aria-hidden="true"><img src="assets/icon/map-egypt.svg" alt=""></span>
@@ -232,6 +156,82 @@
           </div>
         </div>
 
+        <div class="hero">
+          <div class="hero__map" id="heroMap" aria-hidden="true"></div>
+          <div class="hero__mascot" id="heroMascot" aria-hidden="true">
+            <div class="avatar-live hero__avatar" id="heroAvatar"></div>
+          </div>
+          <div class="hero__copy">
+            <p class="eyebrow" data-i18n="homeEyebrow">Egypt · geography &amp; history</p>
+            <h1 data-i18n="homeTitle">Build Egypt, piece by piece.</h1>
+            <p class="lede" data-i18n="homeLede">Fit Egypt together — 27 governorates, 140 landmarks, 115 cities.</p>
+            <div class="hero__stats">
+              <span class="hstat"><i>⭐</i><b id="statPoints">0</b><small data-i18n="statPoints">points</small></span>
+              <span class="hstat"><i>🏆</i><b id="statStars">0</b><small data-i18n="statStars">stars</small></span>
+              <span class="hstat"><i>🎖️</i><b id="statLevels">0</b><small data-i18n="statLevels">levels</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ the mission of the day ══ -->
+        <div class="mission" id="missionCard">
+          <span class="mission__icon" aria-hidden="true">📜</span>
+          <div class="mission__body">
+            <b data-i18n="rpDaily">Today</b>
+            <span id="missionLabel">Place 10 pieces</span>
+            <div class="mission__bar" aria-hidden="true"><span id="missionBar"></span></div>
+          </div>
+          <span class="mission__count" id="missionCount">0/10</span>
+        </div>
+
+        <div class="player-card" id="playerCard">
+          <button class="player-card__face" id="btnAvatar" aria-label="Choose your character">
+            <div class="avatar-live" id="avatarLive"></div>
+            <img id="avatarImg" src="assets/face/nura-idle.svg" alt="">
+          </button>
+          <div class="player-card__body">
+            <b id="playerName">Player</b>
+            <span data-i18n="playerHint">Tap your character to change it</span>
+          </div>
+          <button class="btn btn--soft player-card__btn" id="btnRename" data-i18n="rename">Rename</button>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card__ring">
+            <svg viewBox="0 0 88 88" aria-hidden="true">
+              <circle class="ring-bg" cx="44" cy="44" r="38"/>
+              <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38"/>
+            </svg>
+            <div class="progress-card__num"><b id="statDone">0</b><span id="statTotal">/27</span></div>
+          </div>
+          <div class="progress-card__meta">
+            <b data-i18n="statGovs">Governorates placed</b>
+            <span id="statLocs">0 localities</span>
+          </div>
+          <div class="progress-card__badges" id="badgeRow"></div>
+        </div>
+
+        <!-- ══ the level: three tiers, one slider ══ -->
+        <div class="level-pick">
+          <div class="section-head section-head--sm">
+            <h3 data-i18n="homeLevel">Choose your level</h3>
+            <p data-i18n="homeLevelSub">Your level decides how much help the map gives you.</p>
+          </div>
+          <div class="level-slider" id="levelSlider">
+            <div class="level-slider__now">
+              <span class="level-slider__badge" id="levelBadge" aria-hidden="true">🧭</span>
+              <span class="level-slider__body">
+                <b id="levelName">Explorer</b>
+                <span id="levelDesc">Guided outlines.</span>
+              </span>
+            </div>
+            <input type="range" class="level-slider__range" id="levelRange" min="0" max="2" step="1" value="0"
+                   aria-label="Choose your level">
+            <div class="level-slider__stops" id="levelStops"></div>
+          </div>
+        </div>
+
+        <!-- ══ the national map comes first: it is the heart of the game ══ -->
         <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
         <div class="section-head section-head--sm">
           <h3 data-i18n="figuresTitle">Faces of Egypt</h3>
