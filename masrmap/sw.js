@@ -1,5 +1,7 @@
-/* MasrMap service worker — cache-first, versioned. */
-const CACHE = 'masrmap-v2';
+/* MasrMap service worker — HTML is network-first so deploys are visible
+   immediately; static assets are cache-first with a per-deploy cache name
+   (the CI workflows rewrite CACHE below with a build timestamp). */
+const CACHE = 'masrmap-v3';
 const CORE = [
   './',
   './index.html',
@@ -45,8 +47,25 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // never touch cross-origin
 
+  const isPage = req.mode === 'navigate' || /\.html?$/.test(url.pathname) || url.pathname === '/';
+
+  if (isPage) {
+    // network-first for pages: a new deploy is visible on the next load,
+    // and the cache is only a fallback when offline
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(req, { ignoreSearch: url.pathname.endsWith('.html') }).then((hit) => {
+    caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
         if (res && res.ok && res.type === 'basic') {

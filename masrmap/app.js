@@ -15,7 +15,7 @@
   /* ───────────────────────────── i18n ───────────────────────────── */
   const T = {
     en: {
-      startGame: 'Start',
+      startGame: 'Start', progressTitle: 'Progress',
       setArVoice: 'Arabic voice', setArVoiceSub: 'The narrator’s gender for spoken names',
       voiceauto: 'Auto', voicemale: 'Male', voicefemale: 'Female',
       versus: 'Versus', modeVersus: 'Versus duel',
@@ -140,7 +140,7 @@
       playOn: 'Play on', tryAgain: 'Not this time'
     },
     ar: {
-      startGame: 'ابدأ',
+      startGame: 'ابدأ', progressTitle: 'التقدم',
       setArVoice: 'الصوت العربي', setArVoiceSub: 'جنس الراوي لأسماء الأماكن المنطوقة',
       voiceauto: 'تلقائي', voicemale: 'ذكر', voicefemale: 'أنثى',
       versus: 'تواجها', modeVersus: 'تحدي لشخصين',
@@ -1792,7 +1792,7 @@
         : (state.lang === 'ar' ? 'لوحة محلية' : 'Local board');
       st.className = 'pill' + (LB.online ? ' pill--online' : '');
     }
-    const rows = LB.rows.slice(0, 20);
+    const rows = LB.rows.slice(0, 10);
     list.innerHTML = rows.length ? rows.map((r, i) => {
       const me = r.id === player.id;
       const av = (r.avatar && CHARS.some(c => c.id === r.avatar)) ? r.avatar : 'nura';
@@ -4602,7 +4602,7 @@
     $$('#guideSheet [data-close]').forEach(x => x.addEventListener('click', closeSheets));
   }
   function closeSheets() {
-    ['#guideSheet', '#settingsSheet', '#layersSheet', '#zoomSheet', '#placesSheet', '#govPickSheet', '#summarySheet', '#citiesSheet', '#profileSheet']
+    ['#guideSheet', '#settingsSheet', '#layersSheet', '#zoomSheet', '#placesSheet', '#govPickSheet', '#summarySheet', '#citiesSheet', '#profileSheet', '#progressSheet', '#figuresSheet', '#govSheet', '#compareSheet']
       .forEach(id => { const n = $(id); if (n) n.hidden = true; });
   }
 
@@ -5053,6 +5053,13 @@
     const br = $('#btnRoutes');
     if (br) br.addEventListener('click', () => { closeSheets(); startRoutes(); });
     $('#btnStart').addEventListener('click', () => { SFX.select(); go('home'); });
+    $('#btnProgress').addEventListener('click', () => { closeSheets(); $('#progressSheet').hidden = false; });
+    $('#btnFaces').addEventListener('click', () => { closeSheets(); $('#figuresSheet').hidden = false; });
+    $('#btnPickGov').addEventListener('click', () => { closeSheets(); renderSelect(); $('#govSheet').hidden = false; });
+    $('#btnCompare').addEventListener('click', () => { closeSheets(); renderCompare(); $('#compareSheet').hidden = false; });
+    ['#progressSheet', '#figuresSheet', '#govSheet', '#compareSheet'].forEach(id => {
+      $$(id + ' [data-close]').forEach(x => x.addEventListener('click', closeSheets));
+    });
     $('#btnLeaderboard').addEventListener('click', () => { closeSheets(); openLeaderboard(); });
     $('#btnVersus').addEventListener('click', () => { closeSheets(); openVersusSetup(); });
     // the level slider: one control, three tiers

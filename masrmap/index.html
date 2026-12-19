@@ -121,11 +121,7 @@
           </button>
 
           <!-- ══ find it on the map ══ -->
-          <div class="mode-banner">
-            <h3 data-i18n="modeFindTitle">Find it on the map</h3>
-            <p data-i18n="modeFindSub">You know the place — put your finger on it.</p>
-          </div>
-          <div class="mode-cards" id="modeCards">
+            <div class="mode-cards" id="modeCards">
             <button class="mode-card" id="btnPlaces">
               <span class="mode-card__ico" aria-hidden="true">📍</span>
               <span class="mode-card__body">
@@ -153,11 +149,7 @@
           </div>
 
           <!-- ══ the other rounds ══ -->
-          <div class="mode-banner">
-            <h3 data-i18n="modeMoreTitle">More rounds</h3>
-            <p data-i18n="modeMoreSub">Put the names of the map, and the metro, in their places.</p>
-          </div>
-          <div class="mode-cards" id="modeCards2">
+            <div class="mode-cards" id="modeCards2">
             <button class="mode-card" id="btnNames">
               <span class="mode-card__ico" aria-hidden="true">🏷</span>
               <span class="mode-card__body">
@@ -192,6 +184,11 @@
           </div>
         </div>
 
+        <div class="home-tools">
+          <button class="btn btn--ghost" id="btnProgress" data-i18n="progressTitle">Progress</button>
+          <button class="btn btn--ghost" id="btnFaces" data-i18n="figuresTitle">Faces of Egypt</button>
+        </div>
+
         <div class="hero">
           <div class="hero__map" id="heroMap" aria-hidden="true"></div>
           <div class="hero__mascot" id="heroMascot" aria-hidden="true">
@@ -210,16 +207,6 @@
         </div>
 
         <!-- ══ the mission of the day ══ -->
-        <div class="mission" id="missionCard">
-          <span class="mission__icon" aria-hidden="true">📜</span>
-          <div class="mission__body">
-            <b data-i18n="rpDaily">Today</b>
-            <span id="missionLabel">Place 10 pieces</span>
-            <div class="mission__bar" aria-hidden="true"><span id="missionBar"></span></div>
-          </div>
-          <span class="mission__count" id="missionCount">0/10</span>
-        </div>
-
         <div class="player-card" id="playerCard">
           <button class="player-card__face" id="btnAvatar" aria-label="Choose your character">
             <div class="avatar-live" id="avatarLive"></div>
@@ -232,29 +219,6 @@
           <button class="btn btn--soft player-card__btn" id="btnRename" data-i18n="rename">Rename</button>
         </div>
 
-        <div class="progress-card">
-          <div class="progress-card__ring">
-            <svg viewBox="0 0 88 88" aria-hidden="true">
-              <circle class="ring-bg" cx="44" cy="44" r="38"/>
-              <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38"/>
-            </svg>
-            <div class="progress-card__num"><b id="statDone">0</b><span id="statTotal">/27</span></div>
-          </div>
-          <div class="progress-card__meta">
-            <b data-i18n="statGovs">Governorates placed</b>
-            <span id="statLocs">0 localities</span>
-          </div>
-          <div class="progress-card__badges" id="badgeRow"></div>
-        </div>
-
-        <!-- ══ the level: three tiers, one slider ══ -->
-        <!-- ══ the national map comes first: it is the heart of the game ══ -->
-        <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
-        <div class="section-head section-head--sm">
-          <h3 data-i18n="figuresTitle">Faces of Egypt</h3>
-          <button class="pill" id="hookShuffle" title="Shuffle" aria-label="Shuffle the figures">🔄</button>
-        </div>
-        <div class="hook-strip" id="hookStrip"></div>
       </section>
 
       <!-- ══════════ LEADERBOARD ══════════ -->
@@ -270,17 +234,7 @@
           <div class="lb-me" id="lbMe"></div>
           <ol class="lb-list" id="lbList"></ol>
           <p class="lb-note" id="lbNote"></p>
-          <div class="cmp" id="lbCompare">
-            <h3 data-i18n="cmpTitle">Compare players</h3>
-            <div class="cmp__picks">
-              <select id="cmpA" aria-label="First player"></select>
-              <span class="cmp__vs" data-i18n="cmpVs">vs</span>
-              <select id="cmpB" aria-label="Second player"></select>
-            </div>
-            <div class="cmp__bars" id="cmpBars"></div>
-            <h3 data-i18n="cmpHistory">Duel history</h3>
-            <ul class="cmp__history" id="cmpHistory"></ul>
-          </div>
+          <button class="btn btn--ghost btn--wide" id="btnCompare" data-i18n="cmpTitle">Compare players</button>
         </div>
       </section>
 
@@ -302,11 +256,7 @@
         </div>
         <div class="chip-row" id="regionChips"></div>
 
-        <div class="section-head section-head--sm">
-          <h3 data-i18n="selGoves">Governorates</h3>
-          <button class="linkbtn" id="btnAllGovs" data-i18n="selAll">all 27</button>
-        </div>
-        <div class="gov-list" id="govList"></div>
+        <button class="btn btn--soft btn--wide" id="btnPickGov" data-i18n="selGoves">Governorates</button>
       </section>
 
       <!-- ══════════ BOARD ══════════ -->
@@ -412,6 +362,85 @@
     <div class="sheet" id="profileSheet" hidden role="dialog" aria-modal="true" aria-label="Your player">
       <div class="sheet__scrim" data-close></div>
       <div class="sheet__card" id="profileCard"></div>
+    </div>
+
+    <!-- ══ pop-up menus: progress, figures, governorates, comparison ══ -->
+    <div class="sheet" id="progressSheet" hidden role="dialog" aria-modal="true" aria-label="Progress">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="progressSheetCard">
+        <div class="sheet__grab"></div>
+        <div class="mission" id="missionCard">
+          <span class="mission__icon" aria-hidden="true">📜</span>
+          <div class="mission__body">
+            <b data-i18n="rpDaily">Today</b>
+            <span id="missionLabel">Place 10 pieces</span>
+            <div class="mission__bar" aria-hidden="true"><span id="missionBar"></span></div>
+          </div>
+          <span class="mission__count" id="missionCount">0/10</span>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card__ring">
+            <svg viewBox="0 0 88 88" aria-hidden="true">
+              <circle class="ring-bg" cx="44" cy="44" r="38"/>
+              <circle class="ring-fg" id="ringFg" cx="44" cy="44" r="38"/>
+            </svg>
+            <div class="progress-card__num"><b id="statDone">0</b><span id="statTotal">/27</span></div>
+          </div>
+          <div class="progress-card__meta">
+            <b data-i18n="statGovs">Governorates placed</b>
+            <span id="statLocs">0 localities</span>
+          </div>
+          <div class="progress-card__badges" id="badgeRow"></div>
+        </div>
+
+        <!-- ══ the level: three tiers, one slider ══ -->
+        <!-- ══ the national map comes first: it is the heart of the game ══ -->
+        <!-- ══ five faces of Egypt: the rotating figures gallery ══ -->
+        <div class="sheet-actions"><button class="btn btn--ghost" data-close data-i18n="close">Close</button></div>
+      </div>
+    </div>
+    <div class="sheet" id="figuresSheet" hidden role="dialog" aria-modal="true" aria-label="Faces of Egypt">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="figuresSheetCard">
+        <div class="sheet__grab"></div>
+        <div class="section-head section-head--sm">
+          <h3 data-i18n="figuresTitle">Faces of Egypt</h3>
+          <button class="pill" id="hookShuffle" title="Shuffle" aria-label="Shuffle the figures">🔄</button>
+        </div>
+        <div class="hook-strip" id="hookStrip"></div>
+        <div class="sheet-actions"><button class="btn btn--ghost" data-close data-i18n="close">Close</button></div>
+      </div>
+    </div>
+    <div class="sheet" id="govSheet" hidden role="dialog" aria-modal="true" aria-label="Governorates">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="govSheetCard">
+        <div class="sheet__grab"></div>
+        <div class="section-head section-head--sm">
+          <h3 data-i18n="selGoves">Governorates</h3>
+          <button class="linkbtn" id="btnAllGovs" data-i18n="selAll">all 27</button>
+        </div>
+        <div class="gov-list" id="govList"></div>
+        <div class="sheet-actions"><button class="btn btn--ghost" data-close data-i18n="close">Close</button></div>
+      </div>
+    </div>
+    <div class="sheet" id="compareSheet" hidden role="dialog" aria-modal="true" aria-label="Compare players">
+      <div class="sheet__scrim" data-close></div>
+      <div class="sheet__card" id="compareSheetCard">
+        <div class="sheet__grab"></div>
+          <div class="cmp" id="lbCompare">
+            <h3 data-i18n="cmpTitle">Compare players</h3>
+            <div class="cmp__picks">
+              <select id="cmpA" aria-label="First player"></select>
+              <span class="cmp__vs" data-i18n="cmpVs">vs</span>
+              <select id="cmpB" aria-label="Second player"></select>
+            </div>
+            <div class="cmp__bars" id="cmpBars"></div>
+            <h3 data-i18n="cmpHistory">Duel history</h3>
+            <ul class="cmp__history" id="cmpHistory"></ul>
+          </div>
+        <div class="sheet-actions"><button class="btn btn--ghost" data-close data-i18n="close">Close</button></div>
+      </div>
     </div>
 
     <!-- ══ toast ══ -->
