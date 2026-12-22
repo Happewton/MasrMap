@@ -10,6 +10,18 @@ board, and the game works the same without it.
 
 ---
 
+## Campaign overhaul
+
+The revamped game opens with a four-panel prologue and then a ten-chapter
+campaign. Each chapter uses the existing board engine, pays through the normal
+points/XP/coin system, advances persistent quests, and closes with an illustrated
+and narrated interlude. Free play remains available. The regional atlas contains
+27 province identities with animal, tree, flower, activity, football and procedural
+audio themes. The content database includes 82 people, 66 bilingual trivia
+records, 25 persistent quests and six integrated football clubs. See
+[OVERHAUL.md](OVERHAUL.md) for the architecture, verification and the remaining
+source/asset limitations.
+
 ## What's in the prototype
 
 | Screen | What it does |
@@ -182,7 +194,10 @@ masrmap/
   app.js                  game engine, screens, i18n, marker board, rewards
   audio.js                generated: the Web Audio engine (5 tracks, 15 effects)
   progress.js             generated: XP, coins, streak, ranks, badges, missions
-  hooks.js                generated: 32 famous-people / teams / places hooks
+  hooks.js                generated: 80 legacy people / teams / places hooks
+  campaign-data.js        generated: 10 chapters, 27 provinces, 82 people, 66 trivia entries
+  campaign.js             campaign, quests, narrator scenes and regional atlas
+  basemap.js              canonical geometry registry and validation
   data.js                 generated: 27 governorates + 333 board pieces + 395 official units
   places.js               generated: 140 landmarks & events in 9 regions
   cities.js               generated: 115 cities & towns in 9 regions

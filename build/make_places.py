@@ -22,6 +22,7 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'masrmap', 'data.js')
 OUT = os.path.join(ROOT, 'masrmap', 'places.js')
 sys.path.insert(0, HERE)
+from canonical import AFFINE
 
 # the older entries carry an emoji; the newer ones carry a category name that
 # maps to one of the game's own vector icons
@@ -71,9 +72,9 @@ REGIONS = [
                   ar_f='كانت ممفيس عاصمة الدولة القديمة، وهرم زوسر المدرج بسقارة (نحو 2670 ق.م) أقدم بناء حجري في مصر.'),
              dict(id='new-capital', kind='event', icon='🏙', year='2015',
                   en='The New Administrative Capital is announced', ar='الإعلان عن العاصمة الإدارية الجديدة',
-                  lon=31.6167, lat=30.8833,
-                  en_f='Announced in 2015, the brand-new capital east of Cairo began receiving the government in 2024.',
-                  ar_f='أُعلن عن العاصمة الجديدة شرق القاهرة عام 2015، وبدأ انتقال الحكومة إليها في 2024.'),
+                  lon=31.75500, lat=30.02194,
+                  en_f='Announced in 2015, the brand-new capital in Cairo Governorate, east of Cairo, began receiving the government in 2024.',
+                  ar_f='أُعلن عن العاصمة الجديدة شرق القاهرة في محافظة القاهرة عام 2015، وبدأ انتقال الحكومة إليها في 2024.'),
          ]),
     dict(id='alexandria-delta', en='Alexandria & the Delta', ar='الإسكندرية والدلتا',
          en_sub='The Mediterranean city, the Rosetta Stone and El Alamein',
@@ -86,7 +87,7 @@ REGIONS = [
                   ar_f='افتُتحت عام 2002 على موقع مكتبة الإسكندرية القديمة، ورمز لبعثة المدينة مركزاً للعلم.'),
              dict(id='rosetta', kind='event', icon='🔤', year='1822',
                   en='The Rosetta Stone is deciphered', ar='تفسير حجر رشيد',
-                  lon=30.4167, lat=31.4667,
+                  lon=30.41718, lat=31.39951,
                   en_f='Found at Rosetta in 1799, its Greek, Demotic and hieroglyphic texts let Champollion read the hieroglyphs in 1822.',
                   ar_f='عُثر على حجر رشيد عام 1799، ونصوصه اليونانية والديموطيقية والهيروغليفية أتاحت شامبليون قراءة الهيروغليفية عام 1822.'),
              dict(id='damietta', kind='landmark', icon='⚓',
@@ -96,7 +97,7 @@ REGIONS = [
                   ar_f='نشأت دمياط على الفرع الشرقي للنيل، وكانت من أعظم مدن التجارة في البحر المتوسط في العصور الوسطى.'),
              dict(id='alamein', kind='event', icon='⚔', year='1942',
                   en='The Battle of El Alamein', ar='معركة العلمين',
-                  lon=30.8300, lat=29.1300,
+                  lon=28.95, lat=30.83333,
                   en_f='In October 1942 the British Eighth Army broke the Axis siege of Egypt — a turning point of the Second World War.',
                   ar_f='في أكتوبر 1942 كسر الجيش البريطاني الثامن حصار مصر — منعطف حاسم في الحرب العالمية الثانية.'),
          ]),
@@ -135,8 +136,8 @@ REGIONS = [
                   en_f='Karnak was the largest religious complex of the ancient world; its hypostyle hall has 134 columns.',
                   ar_f='كان الكرنك أكبر مجمع ديني في العالم القديم، وقاعته الكبرى تضم 134 عموداً.'),
              dict(id='necropolis', kind='landmark', icon='⛰',
-                  en='The Valley of the Kings & Medinet Habu', ar='وادي الملوك وطفل Medinet حابو',
-                  lon=32.6200, lat=25.5500,
+                  en='The Valley of the Kings & Medinet Habu', ar='وادي الملوك ومدينة هبو',
+                  lon=32.602358, lat=25.74025,
                   en_f='Hidden in a dry valley, the royal tombs of the New Kingdom were robbed in antiquity and rediscovered in the 19th century.',
                   ar_f='مدفونة في وادٍ جاف، نهبت مقابر الملوك في العصر القديم، وأعيد اكتشافها في القرن التاسع عشر.'),
              dict(id='esna', kind='landmark', icon='⛩',
@@ -151,12 +152,12 @@ REGIONS = [
          items=[
              dict(id='abu-simbel', kind='landmark', icon='🗿',
                   en='Abu Simbel Temples', ar='معابد أبو سمبل',
-                  lon=33.0330, lat=22.3370,
+                  lon=31.61624, lat=22.3457,
                   en_f='Ramses II cut two rock temples for himself and his queen Nefertari; they were raised to save them from the rising waters of Lake Nasser.',
                   ar_f='نحت رمسيس الثاني معبدين صخريين لنفسه ولزوجته نفرتاري، ورفعا لحمايتهما من مياه بحيرة ناصر.'),
              dict(id='philae', kind='landmark', icon='⛩', art='aswan',
                   en='Philae Temple', ar='معبد فيلة',
-                  lon=32.9740, lat=24.0100,
+                  lon=32.87749, lat=24.01377,
                   en_f='The temple of Isis stood on Philae island in the Nile; it was dismantled and rebuilt on Agilkia island after the dam.',
                   ar_f='كان معبد إيزيس على جزيرة فيلة في النيل، وقد فُكك وأعيد بناؤه على جزيرة ع"Lesa بعد بناء السد.'),
              dict(id='high-dam', kind='landmark', icon='🌊',
@@ -207,7 +208,10 @@ REGIONS = [
                   en='Bahariya Oasis & the Black Desert', ar='واحة البحرية والصحراء السوداء',
                   en_f='The Bahariya depression holds one of Egypt\'s oldest oases, surrounded by the blackened, iron-rich desert.',
                   ar_f='يحتضن منخفض البحرية إحدى أقدم واحات مصر، ويحيط بها صحراء سوداء غنية بالحديد.'),
-             dict(id='farafra', kind='landmark', icon='🤍', feature='farafra-oasis',
+             # The audited Farafra town/white-desert marker is intentionally
+             # independent of the older feature-overlay centroid.
+             dict(id='farafra', kind='landmark', icon='🤍',
+                  lon=27.96979, lat=27.0568,
                   en='Farafra Oasis & the White Desert', ar='واحة الفرافرة والصحراء البيضاء',
                   en_f='The White Desert north of Farafra is a field of white chalk boulders and quartz crystals shaped by the wind.',
                   ar_f='الصحراء البيضاء شمال الفرافرة حقل من صخور طباشير بيضاء وبلورات كوارتز شكّلتها الرياح.'),
@@ -230,7 +234,7 @@ REGIONS = [
                   ar_f='بحيرات وادي الريان الصناعية، مُلئت في السبعينيات بمياه الصرف الزراعي، صارت ملاذًا للطيور الصحراوية في الشتاء.'),
              dict(id='safaga', kind='landmark', icon='⛵',
                   en='Safaga & its ancient anchorage', ar='سفاجة ومينائها القديم',
-                  lon=33.4700, lat=26.7300,
+                  lon=33.93891, lat=26.74906,
                   en_f='Safaga keeps one of the few ancient anchorages on the Red Sea, used by Egyptian traders long before the canal.',
                   ar_f='تحتفظ سفاجة بواحد من أندر المرافئ القديمة على البحر الأحمر، استخدمه التجار المصريون قبل القناة بزمن طويل.'),
              dict(id='hurghada', kind='landmark', icon='🐠',
@@ -239,7 +243,7 @@ REGIONS = [
                   en_f='Hurghada is the largest resort city on the Red Sea, with coral reefs and the famous Giftah Islands.',
                   ar_f='الغردقة أكبر مدينة سياحية على البحر الأحمر، وبها الشعاب المرجانية وجزر غيتة الشهيرة.'),
              dict(id='quseir', kind='landmark', icon='⛵',
-                  en='Quseir, the Red Sea\'s southern port', ar='قويس، الميناء القديم على البحر الأحمر',
+                  en='Quseir, the old Red Sea port', ar='قويس، الميناء القديم على البحر الأحمر',
                   lon=34.2800, lat=26.1100,
                   en_f='Quseir is a historic Red Sea port on the old road to the eastern oases.',
                   ar_f='قويس ميناء تاريخي على البحر الأحمر، على الطريق القديم إلى واحات الشرق.'),
@@ -277,13 +281,36 @@ def merged_regions():
                     found = True
             if not found:
                 regions_src.append(extra)
+    # Keep the audited region assignments in the source pipeline as well as
+    # in the shipped coordinate-correction script. These are content moves,
+    # not coordinate reprojections.
+    place_region_moves = {
+        'port-tawfik': 'suez-canal',
+        'monastery-of-saint-anthony': 'red-sea',
+        'monastery-of-saint-paul': 'red-sea',
+    }
+    for item_id, target_id in place_region_moves.items():
+        moved = None
+        for region in regions_src:
+            kept = []
+            for item in region['items']:
+                if item['id'] == item_id:
+                    moved = item
+                else:
+                    kept.append(item)
+            region['items'] = kept
+        if moved is not None:
+            for region in regions_src:
+                if region['id'] == target_id:
+                    region['items'].append(moved)
+                    break
     return regions_src
 
 
 def main():
     data = load_data()
     meta = data['meta']
-    a, b, c, d, e, f = meta['affine']
+    a, b, c, d, e, f = AFFINE
 
     # the extended catalogue — the extra regions and the extra places of the
     # regions that already existed are merged in here

@@ -142,7 +142,7 @@ GOVERNORATES = {
            "منطقة حرة تجعله من أهم موانئ مصر التجارية.")],
    voice=("Port Said", "بورسعيد", "ar-EG")),
  "ismailia": dict(
-   en="Ismailia", ar="الإسماعيلية", capital=("Ismailia", "الإسكندرية"), region="canal",
+   en="Ismailia", ar="الإسماعيلية", capital=("Ismailia", "الإسماعيلية"), region="canal",
    area="4,079 km²", tier="primary",
    industries=[("Suez Canal economy & transit", "اقتصاد قناة السويس والعبور"), ("Oil & petrochemicals", "البترول والبتروكيماويات"), ("Agriculture in the Delta edge", "الزراعة على حد الدلتا")],
    landmarks=[("The Suez Canal & its banks", "قناة السويس وضفافها"), ("Ismailia's neo-Mamluk houses", "بيوت الإسماعيلية الجديدة المملوكية"), ("Lake Timsah", "بحيرة التمساح"), ("Sabattia & Fayed", "السباتية والفياد")],

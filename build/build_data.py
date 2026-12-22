@@ -30,6 +30,7 @@ WORK = os.path.join(ROOT, 'work')
 OUT = os.path.join(ROOT, 'masrmap')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import GOVERNORATES, REGIONS, TIERS
+from canonical import AFFINE
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 
@@ -662,6 +663,12 @@ def main():
 
     # ---- features + nile ----
     feats = load_features()
+    # Audited point correction: keep the feature overlay aligned with the
+    # corrected Farafra place/city catalogue instead of restoring the old
+    # longitude error on every rebuild.
+    for feature in feats:
+        if feature.get('id') == 'farafra-oasis' and feature.get('kind') == 'point':
+            feature['cx'], feature['cy'] = 230.65, 383.58
     nile = load_nile()
     print('   %d physical-feature overlays + %d nile layers' % (len(feats), len(nile)))
 
@@ -669,7 +676,7 @@ def main():
         'meta': {
             'name': 'MasrMap', 'nameAr': 'مصر ماب',
             'projection': 'plate carrée fitted to the shipped 800×800 artwork',
-            'affine': [round(v, 8) for v in m],
+            'affine': list(AFFINE),
             'affineResidual': round(err, 4),
             'built': 'Natural Earth 1:50m/1:10m (outline & artwork) + geoBoundaries ADM1/ADM2 (boundaries)',
             'viewport': 800,
@@ -688,6 +695,8 @@ def main():
         'tiers': TIERS,
     }
 
+    js = 'window.MASRMAP=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';'
+    data['meta']['dataKB'] = round(len(js.encode('utf-8')) / 1024, 1)
     js = 'window.MASRMAP=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';'
     with open(os.path.join(OUT, 'data.js'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(js)
@@ -739,7 +748,7 @@ def main():
                'Luxor degenerates to a %d-unit sliver and the inland desert attribution of Aswan/Luxor/Qena/Sohag differs strongly from the real governorate boundaries.'
                % min(g['shippedAreaU'] for g in gov_out))
     rep.append('- The prototype therefore uses geoBoundaries ADM1/ADM2 for the playable geometry '
-               'while keeping the **shipped country outline** and **all 29 shipped physical-feature overlays** as the artwork backbone.')
+               'while keeping the **shipped country outline** and **all 28 shipped physical-feature overlays** as the artwork backbone.')
     rep.append('- Production recommendation: rebuild against CAPMAS/ESRI official boundaries, '
                'which are the ones printed in Egyptian school atlases.')
     with open(os.path.join(OUT, 'BUILD-REPORT.md'), 'w', encoding='utf-8', newline='\n') as f:

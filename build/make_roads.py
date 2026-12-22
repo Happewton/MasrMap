@@ -21,6 +21,7 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'masrmap', 'data.js')
 OUT = os.path.join(ROOT, 'masrmap', 'roads.js')
 sys.path.insert(0, HERE)
+from canonical import AFFINE
 
 # how close a drop has to be to the line of its own route, in artwork units
 ROUTE_TOL = 13.0
@@ -58,7 +59,7 @@ def main():
 
     city = {c['id']: c for c in CITIES}
     data = load_data()
-    a, b, c, d, e, f = data['meta']['affine']
+    a, b, c, d, e, f = AFFINE
 
     def to_xy(lon, lat):
         return [round(a * lon + b * lat + c, 2), round(d * lon + e * lat + f, 2)]

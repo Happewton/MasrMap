@@ -1,0 +1,852 @@
+{
+  "geometry": {
+    "id": "egy-artwork-800-v1",
+    "affine": [
+      62.78651208657666,
+      -7.971257482708438e-05,
+      -1533.024612755032,
+      1.538698676029071e-05,
+      -69.85668309031502,
+      2273.8998077109068
+    ],
+    "legacyFieldsQuarantined": [
+      "shippedD",
+      "shippedC",
+      "shippedBbox"
+    ]
+  },
+  "counts": {
+    "governorates": 27,
+    "localities": 333,
+    "places": 140,
+    "cities": 115,
+    "roads": 22,
+    "people": 82,
+    "trivia": 66,
+    "provinces": 27
+  },
+  "coordinateCorrections": {
+    "places": {
+      "checked": 26,
+      "mismatches": [],
+      "ok": true
+    },
+    "cities": {
+      "checked": 35,
+      "mismatches": [],
+      "ok": true
+    },
+    "placesRegionMoves": {
+      "checked": 3,
+      "mismatches": [],
+      "ok": true
+    },
+    "citiesRegionMoves": {
+      "checked": 1,
+      "mismatches": [],
+      "ok": true
+    }
+  },
+  "roadWaypoints": {
+    "checked": 73,
+    "mismatches": [],
+    "ok": true
+  },
+  "legacyGeometry": {
+    "anchorOutside": {
+      "count": 54,
+      "items": [
+        {
+          "governorate": "al-sharqia",
+          "name": "Az-Zaqaziq",
+          "c": [
+            444.94,
+            136.87
+          ]
+        },
+        {
+          "governorate": "alexandria",
+          "name": "El Dekhela",
+          "c": [
+            338.38,
+            98.8
+          ]
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Mina El Basal",
+          "c": [
+            342.35,
+            95.72
+          ]
+        },
+        {
+          "governorate": "alexandria",
+          "name": "2nd El Raml",
+          "c": [
+            349,
+            91.75
+          ]
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Al-Laban",
+          "c": [
+            342.23,
+            95.26
+          ]
+        },
+        {
+          "governorate": "aswan",
+          "name": "Nasr",
+          "c": [
+            539.13,
+            561.78
+          ]
+        },
+        {
+          "governorate": "aswan",
+          "name": "Abu Simbel",
+          "c": [
+            508.17,
+            683.75
+          ]
+        },
+        {
+          "governorate": "aswan",
+          "name": "Daraw",
+          "c": [
+            534.05,
+            569.04
+          ]
+        },
+        {
+          "governorate": "aswan",
+          "name": "Aswan",
+          "c": [
+            531.59,
+            595.34
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Abu al-Matamir",
+          "c": [
+            374.44,
+            118.2
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Kafr ad-Dawwar",
+          "c": [
+            359.36,
+            97.99
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Damanhur",
+          "c": [
+            379.87,
+            106.39
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Idku",
+          "c": [
+            368.6,
+            88.76
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Ar-Rahmaniyah",
+          "c": [
+            387.25,
+            101.68
+          ]
+        },
+        {
+          "governorate": "beheira",
+          "name": "Natron Valley",
+          "c": [
+            373.13,
+            151.12
+          ]
+        },
+        {
+          "governorate": "cairo",
+          "name": "Az-Zahir",
+          "c": [
+            429.95,
+            173.91
+          ]
+        },
+        {
+          "governorate": "dakahlia",
+          "name": "Aja",
+          "c": [
+            445.74,
+            103.31
+          ]
+        },
+        {
+          "governorate": "dakahlia",
+          "name": "Dikirnis",
+          "c": [
+            456.21,
+            101.97
+          ]
+        },
+        {
+          "governorate": "dakahlia",
+          "name": "Mahalat Dimnah",
+          "c": [
+            446.05,
+            102.77
+          ]
+        },
+        {
+          "governorate": "faiyum",
+          "name": "Al-Fayyum",
+          "c": [
+            404.63,
+            226.54
+          ]
+        },
+        {
+          "governorate": "gharbia",
+          "name": "Tanta",
+          "c": [
+            412.65,
+            121.56
+          ]
+        },
+        {
+          "governorate": "gharbia",
+          "name": "Al-Mahallah al-Kubra 2",
+          "c": [
+            422.58,
+            110.66
+          ]
+        },
+        {
+          "governorate": "giza",
+          "name": "Imbabah",
+          "c": [
+            412.61,
+            162.11
+          ]
+        },
+        {
+          "governorate": "giza",
+          "name": "Al-Wahat al-Bahariyah",
+          "c": [
+            276.63,
+            292.76
+          ]
+        },
+        {
+          "governorate": "ismailia",
+          "name": "Fa'id",
+          "c": [
+            498.86,
+            143.59
+          ]
+        },
+        {
+          "governorate": "ismailia",
+          "name": "Ismailia 2",
+          "c": [
+            493.29,
+            135.03
+          ]
+        },
+        {
+          "governorate": "ismailia",
+          "name": "Ismailia 1",
+          "c": [
+            493.51,
+            136.52
+          ]
+        },
+        {
+          "governorate": "kafr-el-sheikh",
+          "name": "Kafr ash-Shaykh",
+          "c": [
+            410.19,
+            99.53
+          ]
+        },
+        {
+          "governorate": "matrouh",
+          "name": "Al-Hammam",
+          "c": [
+            163.93,
+            96.58
+          ]
+        },
+        {
+          "governorate": "matrouh",
+          "name": "North Coast",
+          "c": [
+            317.74,
+            112.6
+          ]
+        }
+      ]
+    },
+    "anchorFarFromCentroid": {
+      "count": 14,
+      "items": [
+        {
+          "governorate": "matrouh",
+          "name": "Marsa Matruh",
+          "distance": 82.35
+        },
+        {
+          "governorate": "matrouh",
+          "name": "Siwa",
+          "distance": 50.58
+        },
+        {
+          "governorate": "matrouh",
+          "name": "Ad-Dab'ah",
+          "distance": 70.28
+        },
+        {
+          "governorate": "matrouh",
+          "name": "Al-Hammam",
+          "distance": 161.38
+        },
+        {
+          "governorate": "new-valley",
+          "name": "Shurtah al-Dakhlah",
+          "distance": 126.65
+        },
+        {
+          "governorate": "new-valley",
+          "name": "Al-Wahat al-Kharijah",
+          "distance": 64.82
+        },
+        {
+          "governorate": "new-valley",
+          "name": "Shurtah al-Farafirah",
+          "distance": 53.68
+        },
+        {
+          "governorate": "red-sea",
+          "name": "Ash-Shalatin",
+          "distance": 70.54
+        },
+        {
+          "governorate": "red-sea",
+          "name": "Halayib",
+          "distance": 214.65
+        },
+        {
+          "governorate": "aswan",
+          "name": "aswan",
+          "distance": 90.71
+        },
+        {
+          "governorate": "giza",
+          "name": "giza",
+          "distance": 123.31
+        },
+        {
+          "governorate": "matrouh",
+          "name": "matrouh",
+          "distance": 88.46
+        },
+        {
+          "governorate": "new-valley",
+          "name": "new-valley",
+          "distance": 167.82
+        },
+        {
+          "governorate": "red-sea",
+          "name": "red-sea",
+          "distance": 53.57
+        }
+      ]
+    },
+    "localParentCoverage": {
+      "count": 162,
+      "items": [
+        {
+          "governorate": "al-sharqia",
+          "name": "Al-Husayniyah",
+          "outsideArea": 0.5629
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Az-Zaqaziq",
+          "outsideArea": 0.8958
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Awlad Saqr",
+          "outsideArea": 0.9195
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Minya al-Qamh",
+          "outsideArea": 0.9169
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Abu Hammad",
+          "outsideArea": 0.1453
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Diyarb Najm",
+          "outsideArea": 0.8625
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Kafr Saqr",
+          "outsideArea": 0.3231
+        },
+        {
+          "governorate": "al-sharqia",
+          "name": "Mashtul as-Suq",
+          "outsideArea": 0.0197
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Al-'Amriyah",
+          "outsideArea": 0.0768
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Burj al-'Arab",
+          "outsideArea": 1.4005
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Al-Muntazah",
+          "outsideArea": 0.1779
+        },
+        {
+          "governorate": "alexandria",
+          "name": "El Dekhela",
+          "outsideArea": 0.3122
+        },
+        {
+          "governorate": "alexandria",
+          "name": "North Coast",
+          "outsideArea": 3.9541
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Mina El Basal",
+          "outsideArea": 0.4652
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Sidi Jabir",
+          "outsideArea": 0.011
+        },
+        {
+          "governorate": "alexandria",
+          "name": "2nd El Raml",
+          "outsideArea": 0.0421
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Al-Jumruk",
+          "outsideArea": 0.312
+        },
+        {
+          "governorate": "aswan",
+          "name": "Idfu",
+          "outsideArea": 0.1637
+        },
+        {
+          "governorate": "asyut",
+          "name": "Dayrut",
+          "outsideArea": 0.3471
+        },
+        {
+          "governorate": "asyut",
+          "name": "Asyut",
+          "outsideArea": 0.7495
+        },
+        {
+          "governorate": "asyut",
+          "name": "Manfalut",
+          "outsideArea": 0.2457
+        },
+        {
+          "governorate": "asyut",
+          "name": "Al-Qusiyah",
+          "outsideArea": 1.0021
+        },
+        {
+          "governorate": "asyut",
+          "name": "Sidfa",
+          "outsideArea": 0.7993
+        },
+        {
+          "governorate": "asyut",
+          "name": "Al-Badari",
+          "outsideArea": 0.9135
+        },
+        {
+          "governorate": "beheira",
+          "name": "West Nubariyah",
+          "outsideArea": 1.0478
+        },
+        {
+          "governorate": "beheira",
+          "name": "Abu al-Matamir",
+          "outsideArea": 0.0686
+        },
+        {
+          "governorate": "beheira",
+          "name": "Badr",
+          "outsideArea": 0.1186
+        },
+        {
+          "governorate": "beheira",
+          "name": "Kafr ad-Dawwar",
+          "outsideArea": 0.2477
+        },
+        {
+          "governorate": "beheira",
+          "name": "Kawm Hamadah",
+          "outsideArea": 0.4703
+        },
+        {
+          "governorate": "beheira",
+          "name": "Ityay al-Barud",
+          "outsideArea": 0.7313
+        }
+      ]
+    },
+    "degenerateRecords": {
+      "count": 14,
+      "items": [
+        {
+          "governorate": "alexandria",
+          "name": "Al-Muntazah",
+          "rings": 3
+        },
+        {
+          "governorate": "alexandria",
+          "name": "El Dekhela",
+          "rings": 1
+        },
+        {
+          "governorate": "alexandria",
+          "name": "Al-Laban",
+          "rings": 1
+        },
+        {
+          "governorate": "matrouh",
+          "name": "Al-Hammam",
+          "rings": 5
+        },
+        {
+          "governorate": "new-valley",
+          "name": "Shurtah al-Dakhlah",
+          "rings": 2
+        },
+        {
+          "governorate": "north-sinai",
+          "name": "El Hassana",
+          "rings": 1
+        },
+        {
+          "governorate": "port-said",
+          "name": "Ash-Sharq",
+          "rings": 4
+        },
+        {
+          "governorate": "port-said",
+          "name": "Al-'Arab",
+          "rings": 3
+        },
+        {
+          "governorate": "qalyubia",
+          "name": "Al-'Ubur",
+          "rings": 1
+        },
+        {
+          "governorate": "red-sea",
+          "name": "Halayib",
+          "rings": 8
+        },
+        {
+          "governorate": "south-sinai",
+          "name": "At-Tur",
+          "rings": 1
+        },
+        {
+          "governorate": "south-sinai",
+          "name": "Abu Radis",
+          "rings": 12
+        },
+        {
+          "governorate": "suez",
+          "name": "Al-Arb'in",
+          "rings": 1
+        },
+        {
+          "governorate": "suez",
+          "name": "Suez",
+          "rings": 1
+        }
+      ]
+    },
+    "withinGovernorateOverlaps": {
+      "count": 278,
+      "overOneSquareUnit": 0,
+      "items": [
+        {
+          "a": "al-sharqia/Al-Husayniyah",
+          "b": "al-sharqia/Faqus",
+          "area": 0.1396
+        },
+        {
+          "a": "al-sharqia/Al-Husayniyah",
+          "b": "al-sharqia/Awlad Saqr",
+          "area": 0.4516
+        },
+        {
+          "a": "al-sharqia/New Salhiyah",
+          "b": "al-sharqia/Faqus",
+          "area": 0.0286
+        },
+        {
+          "a": "al-sharqia/New Salhiyah",
+          "b": "al-sharqia/El Qurein",
+          "area": 0.1288
+        },
+        {
+          "a": "al-sharqia/Faqus",
+          "b": "al-sharqia/Awlad Saqr",
+          "area": 0.2183
+        },
+        {
+          "a": "al-sharqia/Faqus",
+          "b": "al-sharqia/Abu Kabir",
+          "area": 0.0205
+        },
+        {
+          "a": "al-sharqia/Faqus",
+          "b": "al-sharqia/Kafr Saqr",
+          "area": 0.0173
+        },
+        {
+          "a": "al-sharqia/Faqus",
+          "b": "al-sharqia/El Qurein",
+          "area": 0.156
+        },
+        {
+          "a": "al-sharqia/Bilbeis",
+          "b": "al-sharqia/Az-Zaqaziq",
+          "area": 0.0731
+        },
+        {
+          "a": "al-sharqia/Bilbeis",
+          "b": "al-sharqia/Minya al-Qamh",
+          "area": 0.0858
+        },
+        {
+          "a": "al-sharqia/Bilbeis",
+          "b": "al-sharqia/Mashtul as-Suq",
+          "area": 0.0684
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Minya al-Qamh",
+          "area": 0.3336
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Abu Hammad",
+          "area": 0.0523
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Diyarb Najm",
+          "area": 0.1756
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Hihya",
+          "area": 0.1673
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Az-Zaqaziq 2",
+          "area": 0.0247
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "al-sharqia/Az-Zaqaziq 1",
+          "area": 0.0211
+        },
+        {
+          "a": "al-sharqia/Awlad Saqr",
+          "b": "al-sharqia/Kafr Saqr",
+          "area": 0.052
+        },
+        {
+          "a": "al-sharqia/Minya al-Qamh",
+          "b": "al-sharqia/Mashtul as-Suq",
+          "area": 0.2952
+        },
+        {
+          "a": "al-sharqia/Abu Hammad",
+          "b": "al-sharqia/Abu Kabir",
+          "area": 0.0342
+        }
+      ]
+    },
+    "acrossGovernorateOverlaps": {
+      "count": 69,
+      "overOneSquareUnit": 5,
+      "items": [
+        {
+          "a": "al-sharqia/Al-Husayniyah",
+          "b": "dakahlia/El Manzala",
+          "area": 0.0896
+        },
+        {
+          "a": "al-sharqia/Al-Husayniyah",
+          "b": "ismailia/Al-Qantarah",
+          "area": 0.0789
+        },
+        {
+          "a": "al-sharqia/Al-Husayniyah",
+          "b": "port-said/Southern 2",
+          "area": 0.0376
+        },
+        {
+          "a": "al-sharqia/New Salhiyah",
+          "b": "ismailia/Al-Qantarah",
+          "area": 0.1706
+        },
+        {
+          "a": "al-sharqia/Az-Zaqaziq",
+          "b": "dakahlia/Mit Ghamr",
+          "area": 0.4348
+        },
+        {
+          "a": "al-sharqia/Awlad Saqr",
+          "b": "dakahlia/Dikirnis",
+          "area": 0.1286
+        },
+        {
+          "a": "al-sharqia/Awlad Saqr",
+          "b": "dakahlia/Timay al-Imdid",
+          "area": 0.1762
+        },
+        {
+          "a": "al-sharqia/Awlad Saqr",
+          "b": "dakahlia/Bani Ubayd",
+          "area": 0.1228
+        },
+        {
+          "a": "al-sharqia/Minya al-Qamh",
+          "b": "qalyubia/Banha",
+          "area": 0.2363
+        },
+        {
+          "a": "al-sharqia/Minya al-Qamh",
+          "b": "qalyubia/Shibin al-Qanatir",
+          "area": 0.0199
+        },
+        {
+          "a": "al-sharqia/Minya al-Qamh",
+          "b": "qalyubia/Kafr Shukr",
+          "area": 0.1884
+        },
+        {
+          "a": "al-sharqia/Diyarb Najm",
+          "b": "dakahlia/Mit Ghamr",
+          "area": 0.1192
+        },
+        {
+          "a": "al-sharqia/Kafr Saqr",
+          "b": "dakahlia/Timay al-Imdid",
+          "area": 0.0254
+        },
+        {
+          "a": "al-sharqia/Mashtul as-Suq",
+          "b": "qalyubia/Shibin al-Qanatir",
+          "area": 1.15
+        },
+        {
+          "a": "al-sharqia/Mashtul as-Suq",
+          "b": "qalyubia/Al-Khankah",
+          "area": 0.0313
+        },
+        {
+          "a": "alexandria/Al-'Amriyah",
+          "b": "beheira/Abu al-Matamir",
+          "area": 0.064
+        },
+        {
+          "a": "alexandria/Al-'Amriyah",
+          "b": "beheira/Kafr ad-Dawwar",
+          "area": 0.0937
+        },
+        {
+          "a": "alexandria/Burj al-'Arab",
+          "b": "matrouh/Burg al-'Arab",
+          "area": 0.2666
+        },
+        {
+          "a": "alexandria/Al-Muntazah",
+          "b": "beheira/Kafr ad-Dawwar",
+          "area": 0.0305
+        },
+        {
+          "a": "asyut/Dayrut",
+          "b": "minya/Dayr Mawas",
+          "area": 0.3526
+        }
+      ]
+    },
+    "note": "These are legacy source/derived-anchor findings. The campaign preserves the working playable paths and quarantines shippedD/shippedC; a shared-topology GIS rebuild is still required for a complete topological cleanup."
+  },
+  "contentAssets": {
+    "people": 82,
+    "provinces": 27,
+    "missing": [],
+    "ok": true
+  },
+  "regionConsistency": {
+    "faiyum": {
+      "governorateRegion": "upper",
+      "deltaListContains": true,
+      "campaignRegion": "upper"
+    },
+    "note": "The legacy region membership is preserved and explicitly reported; campaign province.region follows the governorate record.",
+    "farafraFeature": {
+      "feature": [
+        230.65,
+        383.58
+      ],
+      "city": [
+        230.65,
+        383.58
+      ],
+      "aligned": true
+    }
+  },
+  "summary": {
+    "coordinateCorrectionsOk": true,
+    "roadWaypointsOk": true,
+    "assetsOk": true,
+    "farafraAligned": true,
+    "legacyTopologyClean": false
+  }
+}

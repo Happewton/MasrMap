@@ -17,6 +17,7 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'masrmap', 'data.js')
 OUT = os.path.join(ROOT, 'masrmap', 'cities.js')
 sys.path.insert(0, HERE)
+from canonical import AFFINE
 
 
 def load_data():
@@ -29,7 +30,7 @@ def main():
     from make_places import merged_regions
 
     data = load_data()
-    a, b, c, d, e, f = data['meta']['affine']
+    a, b, c, d, e, f = AFFINE
 
     def to_xy(lon, lat):
         return round(a * lon + b * lat + c, 2), round(d * lon + e * lat + f, 2)

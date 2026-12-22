@@ -1,6 +1,7 @@
 /* MasrMap — the faces of Egypt.
-   Fifty-three people from every era and every corner of the country, plus
-   the teams and the places worth knowing. Short hooks fire when the player
+   Sixty-four people from every era and every corner of the country, plus
+   six teams and ten places. The campaign catalogue expands this set at runtime.
+   Short hooks fire when the player
    puts a famous place, city or governorate on the map; the home panel shows
    five of the people at a time.
 
@@ -8,7 +9,7 @@
      items: [...]
      each item: { id, kind:'person'|'team'|'place', en, ar, enT, arT,
                   link:[ids],        place ids (MASRPLACES) + city ids (MASRCITIES)
-                  face, era, field, gov }   — people only
+                  face, era, field, gov (nullable) } — people only
    }
 */
 (function () {
@@ -44,7 +45,7 @@
       { id: 'cleopatra-vii', kind: 'person', face: '🐍', era: 'classic', field: 'ruler', gov: 'alexandria',
         en: 'Cleopatra VII', ar: 'كليوباترا السابعة',
         enT: 'The last queen of the Ptolemies — and the first of them to speak Egyptian.',
-        arT: 'آخر ملوك البطالمة — وأولهم الذي تكلّم المصرية.',
+        arT: 'آخر ملكة من البطالمة، وأول من تكلّمت المصرية منهم.',
         link: ['alexandria', 'alexandria-city', 'qaitbay-citadel'] },
       { id: 'hypatia', kind: 'person', face: '🧮', era: 'classic', field: 'science', gov: 'alexandria',
         en: 'Hypatia', ar: 'هيباتيا',
@@ -174,14 +175,14 @@
         link: ['cairo', 'cairo-tower-1961'] },
       { id: 'abdel-halim', kind: 'person', face: '🎙️', era: 'modern', field: 'art', gov: 'al-sharqia',
         en: 'Abdel Halim Hafez', ar: 'عبد الحليم حافظ',
-        enT: 'The eternal — his voice carried Egypt from the 50s to the 80s.',
-        arT: 'صوت لا يُنسى — حمل مصر من الخمسينيات إلى الثمانينيات.',
+        enT: 'His voice defined Egyptian music from the 1950s through the 1970s and remained influential afterward.',
+        arT: 'صوت لا يُنسى — شكّل الأغنية المصرية من الخمسينيات إلى السبعينيات.',
         link: ['zagazig', 'cairo'] },
-      { id: 'farid-al-atrash', kind: 'person', face: '🪕', era: 'modern', field: 'art', gov: 'north-sinai',
+      { id: 'farid-al-atrash', kind: 'person', face: '🪕', era: 'modern', field: 'art', gov: null,
         en: 'Farid El Atrash', ar: 'فريد الأطرش',
-        enT: 'The oud master born in El Arish at the edge of Sinai.',
-        arT: 'عبقري العود، وُلد في العريش على حدود سيناء.',
-        link: ['el-arish', 'al-tur'] },
+        enT: 'A Syrian-born Egyptian oud master, composer and singer.',
+        arT: 'عبقري العود والموسيقار المصري، وُلد في القريا بجنوب سوريا.',
+        link: [] },
       { id: 'layla-murad', kind: 'person', face: '🌟', era: 'modern', field: 'art', gov: 'cairo',
         en: 'Layla Murad', ar: 'ليلى مراد',
         enT: 'Cinema\u2019s golden voice of the 1940s — 27 films, hundreds of songs.',
@@ -194,8 +195,8 @@
         link: ['aswan', 'nubia', 'nubian-museum'] },
       { id: 'amr-diab', kind: 'person', face: '🎸', era: 'modern', field: 'art', gov: 'port-said',
         en: 'Amr Diab', ar: 'عمرو دياب',
-        enT: 'The Hadaba sound of Port Said — three World Music Awards on one shelf.',
-        arT: 'صوت الهضبة من بورسعيد — ثلاث جوائز مونديالية للموسيقى.',
+        enT: 'The Hadaba sound of Port Said — a multiple World Music Award winner.',
+        arT: 'صوت الهضبة من بورسعيد — فنان حائز على جوائز موسيقية عالمية.',
         link: ['port-said', 'port-said-city'] },
 
       /* ── stage & screen ─────────────────────────────────────────── */
@@ -234,12 +235,12 @@
       { id: 'ahmed-zewail', kind: 'person', face: '⚛️', era: 'modern', field: 'science', gov: 'beheira',
         en: 'Ahmed Zewail', ar: 'أحمد زويل',
         enT: 'The Damanhour boy who caught a chemical reaction in a femtosecond — Nobel, 1999.',
-        arT: 'بنت دمنهور التي التقط تفاعلاً كيميائياً في جزء من مليون مليون ثانية — نوبل 1999.',
+        arT: 'العالم المصري الذي التقط تفاعلاً كيميائياً في جزء من مليون مليون ثانية — نوبل 1999.',
         link: ['damanhur', 'desouk', 'kafr-el-dawwar'] },
       { id: 'magdi-yacoub', kind: 'person', face: '🫀', era: 'modern', field: 'science', gov: 'dakahlia',
         en: 'Magdi Yacoub', ar: 'مجدي يعقوب',
         enT: 'The Belqas boy who became the world\u2019s great heart surgeon — and gives the work away.',
-        arT: 'بنت بلقاس الذي صار أعظم جراح قلب في العالم — ويتبرع بعمله للفقراء.',
+        arT: 'الجراح المصري الذي صار من أبرز جراحي القلب في العالم — ويتبرع بعمله للفقراء.',
         link: ['mansoura', 'aswan'] },
       { id: 'farouk-el-baz', kind: 'person', face: '🌕', era: 'modern', field: 'science', gov: 'al-sharqia',
         en: 'Farouk El-Baz', ar: 'فاروق الباز',
@@ -280,8 +281,8 @@
         link: ['damietta', 'damietta-port'] },
       { id: 'nour-el-sherbini', kind: 'person', face: '🎾', era: 'modern', field: 'sport', gov: 'alexandria',
         en: 'Nour El Sherbini', ar: 'نور الشربيني',
-        enT: 'The squash queen of Alexandria — the youngest world champion in the sport\u2019s history.',
-        arT: 'ملكة الإسكوش من الإسكندرية — أصغر بطلة عالم في تاريخ اللعبة.',
+        enT: 'An Egyptian squash champion from Alexandria.',
+        arT: 'بطلة إسكوش مصرية من الإسكندرية.',
         link: ['alexandria', 'alexandria-city'] },
 
       /* ── business & modern history ──────────────────────────────── */
@@ -292,13 +293,13 @@
         link: ['sohag', 'akhmim'] },
       { id: 'gamal-abdel-nasser', kind: 'person', face: '🦅', era: 'modern', field: 'ruler', gov: 'alexandria',
         en: 'Gamal Abdel Nasser', ar: 'جمال عبد الناصر',
-        enT: 'Born in Alexandria — led 1952, and the High Dam rose under his eagle.',
-        arT: 'وُلد في الإسكندرية — قاد ثورة 1952، وعلى جناح نسره شيُد السد العالي.',
+        enT: 'Born in Alexandria — one of the leaders of the 1952 revolution, and the High Dam was built during his rule.',
+        arT: 'وُلد في الإسكندرية — كان من قادة ثورة 1952، وشُيِّد السد العالي في عهده.',
         link: ['high-dam', 'aswan-high-dam', 'alexandria', 'suez-crisis-1956'] },
       { id: 'ahmed-hamdi', kind: 'person', face: '🎖️', era: 'modern', field: 'military', gov: 'suez',
         en: 'Ahmed Hamdi', ar: 'أحمد حمدي',
-        enT: 'The engineer who gave his life crossing the canal in 1973 — the tunnel under it bears his name.',
-        arT: 'المهندس الذي استشهد عند عبور القناة عام 1973 — والنفق تحتها يحمل اسمه.',
+        enT: 'An Egyptian service member who died during the 1973 canal crossing; the tunnel bears his name.',
+        arT: 'عسكري مصري استشهد خلال عبور القناة عام 1973 — والنفق تحته يحمل اسمه.',
         link: ['suez', 'suez-city', 'suez-waterway', 'port-tawfik'] },
 
       { id: 'sadat', kind: 'person', face: '🕊️', era: 'modern', field: 'ruler', gov: 'monufia',
@@ -326,11 +327,11 @@
         enT: 'Turned the Faiyum marshes into farmland — his pyramid still watches over Lahun.',
         arT: 'حوّل مستنقعات الفيوم إلى أرض زراعة — وهرمه ما زال يشرف على اللاهون.',
         link: ['fayoum', 'lake-qarun', 'faiyum-city'] },
-      { id: 'necho-ii', kind: 'person', face: '⛵', era: 'pharaonic', field: 'ruler', gov: 'kafr-el-sheikh',
+      { id: 'necho-ii', kind: 'person', face: '⛵', era: 'pharaonic', field: 'ruler', gov: 'gharbia',
         en: 'Necho II', ar: 'نخاو الثاني',
-        enT: 'Pharaoh of Sais — began the first canal to join the Nile to the Red Sea.',
-        arT: 'فرعون سايس — بدأ أول قناة تصل النيل بالبحر الأحمر.',
-        link: ['suez-waterway', 'suez-canal-opened-1869'] },
+        enT: 'A Saite pharaoh associated with Sais; ancient accounts credit him with beginning a Nile–Red Sea canal project.',
+        arT: 'فرعون سايتي مرتبط بسايس — تنسب إليه روايات قديمة بدء مشروع قناة تربط النيل بالبحر الأحمر.',
+        link: ['gharbia'] },
       { id: 'alexander', kind: 'person', face: '🏛️', era: 'classic', field: 'ruler', gov: 'matrouh',
         en: 'Alexander the Great', ar: 'الإسكندر الأكبر',
         enT: 'Trekked across the desert to the Oracle of Siwa — the priests called him a son of Amun.',
@@ -348,8 +349,8 @@
         link: ['st-catherines-monastery', 'jebel-musa-mount-sinai'] },
       { id: 'khedive-ismail', kind: 'person', face: '🏙️', era: 'modern', field: 'ruler', gov: 'ismailia',
         en: 'Khedive Ismail', ar: 'الخديوي إسماعيل',
-        enT: 'Gave the canal city his name, and Cairo its grand downtown — \u201cEgypt is no longer in Africa.\u201d',
-        arT: 'أعطى مدينة القناة اسمه، والقاهرة وسطها الأنيق — «مصر لم تعد في أفريقيا».',
+        enT: 'Gave the canal city his name and shaped Cairo’s grand downtown.',
+        arT: 'أعطى مدينة القناة اسمه، وساهم في تشكيل وسط القاهرة الأنيق.',
         link: ['ismailia', 'ismailia-founded-1863', 'ismailia-city', 'cairo', 'suez-canal-opened-1869'] },
 
       /* ── the teams ──────────────────────────────────────────────── */

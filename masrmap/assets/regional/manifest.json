@@ -1,0 +1,1135 @@
+{
+  "name": "MasrMap original regional art",
+  "generator": "build/generate_regional_art.py",
+  "deterministic": true,
+  "counts": {
+    "governorates": 27,
+    "regionalSvg": 141,
+    "peopleSvg": 83,
+    "totalSvg": 224
+  },
+  "files": [
+    {
+      "file": "al-sharqia-animal.svg",
+      "path": "al-sharqia-animal.svg",
+      "alt": "Original vector illustration of buffalo for Al Sharqia Governorate, using its #0F766E province color."
+    },
+    {
+      "file": "al-sharqia-tree.svg",
+      "path": "al-sharqia-tree.svg",
+      "alt": "Original vector illustration of palm for Al Sharqia Governorate, using its #0F766E province color."
+    },
+    {
+      "file": "al-sharqia-flower.svg",
+      "path": "al-sharqia-flower.svg",
+      "alt": "Original vector illustration of cotton for Al Sharqia Governorate, using its #0F766E province color."
+    },
+    {
+      "file": "al-sharqia-activity.svg",
+      "path": "al-sharqia-activity.svg",
+      "alt": "Original vector illustration of harvest for Al Sharqia Governorate, using its #0F766E province color."
+    },
+    {
+      "file": "al-sharqia-scene.svg",
+      "path": "al-sharqia-scene.svg",
+      "alt": "Original vector illustration of delta farm for Al Sharqia Governorate, using its #0F766E province color."
+    },
+    {
+      "file": "alexandria-animal.svg",
+      "path": "alexandria-animal.svg",
+      "alt": "Original vector illustration of dolphin for Alexandria Governorate, using its #0E7490 province color."
+    },
+    {
+      "file": "alexandria-tree.svg",
+      "path": "alexandria-tree.svg",
+      "alt": "Original vector illustration of palm for Alexandria Governorate, using its #0E7490 province color."
+    },
+    {
+      "file": "alexandria-flower.svg",
+      "path": "alexandria-flower.svg",
+      "alt": "Original vector illustration of sea lily for Alexandria Governorate, using its #0E7490 province color."
+    },
+    {
+      "file": "alexandria-activity.svg",
+      "path": "alexandria-activity.svg",
+      "alt": "Original vector illustration of fishing for Alexandria Governorate, using its #0E7490 province color."
+    },
+    {
+      "file": "alexandria-scene.svg",
+      "path": "alexandria-scene.svg",
+      "alt": "Original vector illustration of mediterranean port for Alexandria Governorate, using its #0E7490 province color."
+    },
+    {
+      "file": "aswan-animal.svg",
+      "path": "aswan-animal.svg",
+      "alt": "Original vector illustration of ibis for Aswan Governorate, using its #1D4ED8 province color."
+    },
+    {
+      "file": "aswan-tree.svg",
+      "path": "aswan-tree.svg",
+      "alt": "Original vector illustration of palm for Aswan Governorate, using its #1D4ED8 province color."
+    },
+    {
+      "file": "aswan-flower.svg",
+      "path": "aswan-flower.svg",
+      "alt": "Original vector illustration of lotus for Aswan Governorate, using its #1D4ED8 province color."
+    },
+    {
+      "file": "aswan-activity.svg",
+      "path": "aswan-activity.svg",
+      "alt": "Original vector illustration of sailing for Aswan Governorate, using its #1D4ED8 province color."
+    },
+    {
+      "file": "aswan-scene.svg",
+      "path": "aswan-scene.svg",
+      "alt": "Original vector illustration of nubian temple for Aswan Governorate, using its #1D4ED8 province color."
+    },
+    {
+      "file": "asyut-animal.svg",
+      "path": "asyut-animal.svg",
+      "alt": "Original vector illustration of cow for Asyut Governorate, using its #4338CA province color."
+    },
+    {
+      "file": "asyut-tree.svg",
+      "path": "asyut-tree.svg",
+      "alt": "Original vector illustration of palm for Asyut Governorate, using its #4338CA province color."
+    },
+    {
+      "file": "asyut-flower.svg",
+      "path": "asyut-flower.svg",
+      "alt": "Original vector illustration of cotton for Asyut Governorate, using its #4338CA province color."
+    },
+    {
+      "file": "asyut-activity.svg",
+      "path": "asyut-activity.svg",
+      "alt": "Original vector illustration of weaving for Asyut Governorate, using its #4338CA province color."
+    },
+    {
+      "file": "asyut-scene.svg",
+      "path": "asyut-scene.svg",
+      "alt": "Original vector illustration of nile barrage for Asyut Governorate, using its #4338CA province color."
+    },
+    {
+      "file": "beheira-animal.svg",
+      "path": "beheira-animal.svg",
+      "alt": "Original vector illustration of buffalo for Beheira Governorate, using its #6D28D9 province color."
+    },
+    {
+      "file": "beheira-tree.svg",
+      "path": "beheira-tree.svg",
+      "alt": "Original vector illustration of palm for Beheira Governorate, using its #6D28D9 province color."
+    },
+    {
+      "file": "beheira-flower.svg",
+      "path": "beheira-flower.svg",
+      "alt": "Original vector illustration of lotus for Beheira Governorate, using its #6D28D9 province color."
+    },
+    {
+      "file": "beheira-activity.svg",
+      "path": "beheira-activity.svg",
+      "alt": "Original vector illustration of fishing for Beheira Governorate, using its #6D28D9 province color."
+    },
+    {
+      "file": "beheira-scene.svg",
+      "path": "beheira-scene.svg",
+      "alt": "Original vector illustration of lake fishing for Beheira Governorate, using its #6D28D9 province color."
+    },
+    {
+      "file": "beni-suef-animal.svg",
+      "path": "beni-suef-animal.svg",
+      "alt": "Original vector illustration of camel for Beni Suef Governorate, using its #7E22CE province color."
+    },
+    {
+      "file": "beni-suef-tree.svg",
+      "path": "beni-suef-tree.svg",
+      "alt": "Original vector illustration of acacia for Beni Suef Governorate, using its #7E22CE province color."
+    },
+    {
+      "file": "beni-suef-flower.svg",
+      "path": "beni-suef-flower.svg",
+      "alt": "Original vector illustration of desert rose for Beni Suef Governorate, using its #7E22CE province color."
+    },
+    {
+      "file": "beni-suef-activity.svg",
+      "path": "beni-suef-activity.svg",
+      "alt": "Original vector illustration of pottery for Beni Suef Governorate, using its #7E22CE province color."
+    },
+    {
+      "file": "beni-suef-scene.svg",
+      "path": "beni-suef-scene.svg",
+      "alt": "Original vector illustration of oasis monastery for Beni Suef Governorate, using its #7E22CE province color."
+    },
+    {
+      "file": "cairo-animal.svg",
+      "path": "cairo-animal.svg",
+      "alt": "Original vector illustration of cat for Cairo Governorate, using its #A21CAF province color."
+    },
+    {
+      "file": "cairo-tree.svg",
+      "path": "cairo-tree.svg",
+      "alt": "Original vector illustration of palm for Cairo Governorate, using its #A21CAF province color."
+    },
+    {
+      "file": "cairo-flower.svg",
+      "path": "cairo-flower.svg",
+      "alt": "Original vector illustration of lotus for Cairo Governorate, using its #A21CAF province color."
+    },
+    {
+      "file": "cairo-activity.svg",
+      "path": "cairo-activity.svg",
+      "alt": "Original vector illustration of market for Cairo Governorate, using its #A21CAF province color."
+    },
+    {
+      "file": "cairo-scene.svg",
+      "path": "cairo-scene.svg",
+      "alt": "Original vector illustration of cairo skyline for Cairo Governorate, using its #A21CAF province color."
+    },
+    {
+      "file": "dakahlia-animal.svg",
+      "path": "dakahlia-animal.svg",
+      "alt": "Original vector illustration of buffalo for Dakahlia Governorate, using its #BE185D province color."
+    },
+    {
+      "file": "dakahlia-tree.svg",
+      "path": "dakahlia-tree.svg",
+      "alt": "Original vector illustration of palm for Dakahlia Governorate, using its #BE185D province color."
+    },
+    {
+      "file": "dakahlia-flower.svg",
+      "path": "dakahlia-flower.svg",
+      "alt": "Original vector illustration of lotus for Dakahlia Governorate, using its #BE185D province color."
+    },
+    {
+      "file": "dakahlia-activity.svg",
+      "path": "dakahlia-activity.svg",
+      "alt": "Original vector illustration of harvest for Dakahlia Governorate, using its #BE185D province color."
+    },
+    {
+      "file": "dakahlia-scene.svg",
+      "path": "dakahlia-scene.svg",
+      "alt": "Original vector illustration of delta village for Dakahlia Governorate, using its #BE185D province color."
+    },
+    {
+      "file": "damietta-animal.svg",
+      "path": "damietta-animal.svg",
+      "alt": "Original vector illustration of fish for Damietta Governorate, using its #BE123C province color."
+    },
+    {
+      "file": "damietta-tree.svg",
+      "path": "damietta-tree.svg",
+      "alt": "Original vector illustration of palm for Damietta Governorate, using its #BE123C province color."
+    },
+    {
+      "file": "damietta-flower.svg",
+      "path": "damietta-flower.svg",
+      "alt": "Original vector illustration of sea lily for Damietta Governorate, using its #BE123C province color."
+    },
+    {
+      "file": "damietta-activity.svg",
+      "path": "damietta-activity.svg",
+      "alt": "Original vector illustration of fishing for Damietta Governorate, using its #BE123C province color."
+    },
+    {
+      "file": "damietta-scene.svg",
+      "path": "damietta-scene.svg",
+      "alt": "Original vector illustration of port for Damietta Governorate, using its #BE123C province color."
+    },
+    {
+      "file": "faiyum-animal.svg",
+      "path": "faiyum-animal.svg",
+      "alt": "Original vector illustration of flamingo for Faiyum Governorate, using its #C2410C province color."
+    },
+    {
+      "file": "faiyum-tree.svg",
+      "path": "faiyum-tree.svg",
+      "alt": "Original vector illustration of palm for Faiyum Governorate, using its #C2410C province color."
+    },
+    {
+      "file": "faiyum-flower.svg",
+      "path": "faiyum-flower.svg",
+      "alt": "Original vector illustration of lotus for Faiyum Governorate, using its #C2410C province color."
+    },
+    {
+      "file": "faiyum-activity.svg",
+      "path": "faiyum-activity.svg",
+      "alt": "Original vector illustration of birdwatching for Faiyum Governorate, using its #C2410C province color."
+    },
+    {
+      "file": "faiyum-scene.svg",
+      "path": "faiyum-scene.svg",
+      "alt": "Original vector illustration of oasis lake for Faiyum Governorate, using its #C2410C province color."
+    },
+    {
+      "file": "gharbia-animal.svg",
+      "path": "gharbia-animal.svg",
+      "alt": "Original vector illustration of cow for Gharbia Governorate, using its #B45309 province color."
+    },
+    {
+      "file": "gharbia-tree.svg",
+      "path": "gharbia-tree.svg",
+      "alt": "Original vector illustration of palm for Gharbia Governorate, using its #B45309 province color."
+    },
+    {
+      "file": "gharbia-flower.svg",
+      "path": "gharbia-flower.svg",
+      "alt": "Original vector illustration of cotton for Gharbia Governorate, using its #B45309 province color."
+    },
+    {
+      "file": "gharbia-activity.svg",
+      "path": "gharbia-activity.svg",
+      "alt": "Original vector illustration of textile for Gharbia Governorate, using its #B45309 province color."
+    },
+    {
+      "file": "gharbia-scene.svg",
+      "path": "gharbia-scene.svg",
+      "alt": "Original vector illustration of tanta market for Gharbia Governorate, using its #B45309 province color."
+    },
+    {
+      "file": "giza-animal.svg",
+      "path": "giza-animal.svg",
+      "alt": "Original vector illustration of cat for Giza Governorate, using its #A16207 province color."
+    },
+    {
+      "file": "giza-tree.svg",
+      "path": "giza-tree.svg",
+      "alt": "Original vector illustration of palm for Giza Governorate, using its #A16207 province color."
+    },
+    {
+      "file": "giza-flower.svg",
+      "path": "giza-flower.svg",
+      "alt": "Original vector illustration of lotus for Giza Governorate, using its #A16207 province color."
+    },
+    {
+      "file": "giza-activity.svg",
+      "path": "giza-activity.svg",
+      "alt": "Original vector illustration of tourism for Giza Governorate, using its #A16207 province color."
+    },
+    {
+      "file": "giza-scene.svg",
+      "path": "giza-scene.svg",
+      "alt": "Original vector illustration of pyramids for Giza Governorate, using its #A16207 province color."
+    },
+    {
+      "file": "ismailia-animal.svg",
+      "path": "ismailia-animal.svg",
+      "alt": "Original vector illustration of camel for Ismailia Governorate, using its #4D7C0F province color."
+    },
+    {
+      "file": "ismailia-tree.svg",
+      "path": "ismailia-tree.svg",
+      "alt": "Original vector illustration of palm for Ismailia Governorate, using its #4D7C0F province color."
+    },
+    {
+      "file": "ismailia-flower.svg",
+      "path": "ismailia-flower.svg",
+      "alt": "Original vector illustration of desert rose for Ismailia Governorate, using its #4D7C0F province color."
+    },
+    {
+      "file": "ismailia-activity.svg",
+      "path": "ismailia-activity.svg",
+      "alt": "Original vector illustration of canal shipping for Ismailia Governorate, using its #4D7C0F province color."
+    },
+    {
+      "file": "ismailia-scene.svg",
+      "path": "ismailia-scene.svg",
+      "alt": "Original vector illustration of suez canal for Ismailia Governorate, using its #4D7C0F province color."
+    },
+    {
+      "file": "kafr-el-sheikh-animal.svg",
+      "path": "kafr-el-sheikh-animal.svg",
+      "alt": "Original vector illustration of buffalo for Kafr el-Sheikh Governorate, using its #15803D province color."
+    },
+    {
+      "file": "kafr-el-sheikh-tree.svg",
+      "path": "kafr-el-sheikh-tree.svg",
+      "alt": "Original vector illustration of palm for Kafr el-Sheikh Governorate, using its #15803D province color."
+    },
+    {
+      "file": "kafr-el-sheikh-flower.svg",
+      "path": "kafr-el-sheikh-flower.svg",
+      "alt": "Original vector illustration of cotton for Kafr el-Sheikh Governorate, using its #15803D province color."
+    },
+    {
+      "file": "kafr-el-sheikh-activity.svg",
+      "path": "kafr-el-sheikh-activity.svg",
+      "alt": "Original vector illustration of harvest for Kafr el-Sheikh Governorate, using its #15803D province color."
+    },
+    {
+      "file": "kafr-el-sheikh-scene.svg",
+      "path": "kafr-el-sheikh-scene.svg",
+      "alt": "Original vector illustration of delta village for Kafr el-Sheikh Governorate, using its #15803D province color."
+    },
+    {
+      "file": "luxor-animal.svg",
+      "path": "luxor-animal.svg",
+      "alt": "Original vector illustration of ibis for Luxor Governorate, using its #047857 province color."
+    },
+    {
+      "file": "luxor-tree.svg",
+      "path": "luxor-tree.svg",
+      "alt": "Original vector illustration of palm for Luxor Governorate, using its #047857 province color."
+    },
+    {
+      "file": "luxor-flower.svg",
+      "path": "luxor-flower.svg",
+      "alt": "Original vector illustration of lotus for Luxor Governorate, using its #047857 province color."
+    },
+    {
+      "file": "luxor-activity.svg",
+      "path": "luxor-activity.svg",
+      "alt": "Original vector illustration of tourism for Luxor Governorate, using its #047857 province color."
+    },
+    {
+      "file": "luxor-scene.svg",
+      "path": "luxor-scene.svg",
+      "alt": "Original vector illustration of karnak temple for Luxor Governorate, using its #047857 province color."
+    },
+    {
+      "file": "matrouh-animal.svg",
+      "path": "matrouh-animal.svg",
+      "alt": "Original vector illustration of camel for Matrouh Governorate, using its #0369A1 province color."
+    },
+    {
+      "file": "matrouh-tree.svg",
+      "path": "matrouh-tree.svg",
+      "alt": "Original vector illustration of olive for Matrouh Governorate, using its #0369A1 province color."
+    },
+    {
+      "file": "matrouh-flower.svg",
+      "path": "matrouh-flower.svg",
+      "alt": "Original vector illustration of desert rose for Matrouh Governorate, using its #0369A1 province color."
+    },
+    {
+      "file": "matrouh-activity.svg",
+      "path": "matrouh-activity.svg",
+      "alt": "Original vector illustration of beach for Matrouh Governorate, using its #0369A1 province color."
+    },
+    {
+      "file": "matrouh-scene.svg",
+      "path": "matrouh-scene.svg",
+      "alt": "Original vector illustration of mediterranean coast for Matrouh Governorate, using its #0369A1 province color."
+    },
+    {
+      "file": "minya-animal.svg",
+      "path": "minya-animal.svg",
+      "alt": "Original vector illustration of camel for Minya Governorate, using its #0284C7 province color."
+    },
+    {
+      "file": "minya-tree.svg",
+      "path": "minya-tree.svg",
+      "alt": "Original vector illustration of palm for Minya Governorate, using its #0284C7 province color."
+    },
+    {
+      "file": "minya-flower.svg",
+      "path": "minya-flower.svg",
+      "alt": "Original vector illustration of cotton for Minya Governorate, using its #0284C7 province color."
+    },
+    {
+      "file": "minya-activity.svg",
+      "path": "minya-activity.svg",
+      "alt": "Original vector illustration of fruit for Minya Governorate, using its #0284C7 province color."
+    },
+    {
+      "file": "minya-scene.svg",
+      "path": "minya-scene.svg",
+      "alt": "Original vector illustration of nile valley for Minya Governorate, using its #0284C7 province color."
+    },
+    {
+      "file": "monufia-animal.svg",
+      "path": "monufia-animal.svg",
+      "alt": "Original vector illustration of cow for Monufia Governorate, using its #2563EB province color."
+    },
+    {
+      "file": "monufia-tree.svg",
+      "path": "monufia-tree.svg",
+      "alt": "Original vector illustration of palm for Monufia Governorate, using its #2563EB province color."
+    },
+    {
+      "file": "monufia-flower.svg",
+      "path": "monufia-flower.svg",
+      "alt": "Original vector illustration of cotton for Monufia Governorate, using its #2563EB province color."
+    },
+    {
+      "file": "monufia-activity.svg",
+      "path": "monufia-activity.svg",
+      "alt": "Original vector illustration of farming for Monufia Governorate, using its #2563EB province color."
+    },
+    {
+      "file": "monufia-scene.svg",
+      "path": "monufia-scene.svg",
+      "alt": "Original vector illustration of village fields for Monufia Governorate, using its #2563EB province color."
+    },
+    {
+      "file": "new-valley-animal.svg",
+      "path": "new-valley-animal.svg",
+      "alt": "Original vector illustration of fox for New Valley Governorate, using its #4F46E5 province color."
+    },
+    {
+      "file": "new-valley-tree.svg",
+      "path": "new-valley-tree.svg",
+      "alt": "Original vector illustration of palm for New Valley Governorate, using its #4F46E5 province color."
+    },
+    {
+      "file": "new-valley-flower.svg",
+      "path": "new-valley-flower.svg",
+      "alt": "Original vector illustration of desert rose for New Valley Governorate, using its #4F46E5 province color."
+    },
+    {
+      "file": "new-valley-activity.svg",
+      "path": "new-valley-activity.svg",
+      "alt": "Original vector illustration of solar for New Valley Governorate, using its #4F46E5 province color."
+    },
+    {
+      "file": "new-valley-scene.svg",
+      "path": "new-valley-scene.svg",
+      "alt": "Original vector illustration of white desert for New Valley Governorate, using its #4F46E5 province color."
+    },
+    {
+      "file": "north-sinai-animal.svg",
+      "path": "north-sinai-animal.svg",
+      "alt": "Original vector illustration of camel for North Sinai Governorate, using its #9333EA province color."
+    },
+    {
+      "file": "north-sinai-tree.svg",
+      "path": "north-sinai-tree.svg",
+      "alt": "Original vector illustration of acacia for North Sinai Governorate, using its #9333EA province color."
+    },
+    {
+      "file": "north-sinai-flower.svg",
+      "path": "north-sinai-flower.svg",
+      "alt": "Original vector illustration of desert rose for North Sinai Governorate, using its #9333EA province color."
+    },
+    {
+      "file": "north-sinai-activity.svg",
+      "path": "north-sinai-activity.svg",
+      "alt": "Original vector illustration of fishing for North Sinai Governorate, using its #9333EA province color."
+    },
+    {
+      "file": "north-sinai-scene.svg",
+      "path": "north-sinai-scene.svg",
+      "alt": "Original vector illustration of sinai beach for North Sinai Governorate, using its #9333EA province color."
+    },
+    {
+      "file": "port-said-animal.svg",
+      "path": "port-said-animal.svg",
+      "alt": "Original vector illustration of dolphin for Port Said Governorate, using its #C026D3 province color."
+    },
+    {
+      "file": "port-said-tree.svg",
+      "path": "port-said-tree.svg",
+      "alt": "Original vector illustration of palm for Port Said Governorate, using its #C026D3 province color."
+    },
+    {
+      "file": "port-said-flower.svg",
+      "path": "port-said-flower.svg",
+      "alt": "Original vector illustration of sea lily for Port Said Governorate, using its #C026D3 province color."
+    },
+    {
+      "file": "port-said-activity.svg",
+      "path": "port-said-activity.svg",
+      "alt": "Original vector illustration of canal shipping for Port Said Governorate, using its #C026D3 province color."
+    },
+    {
+      "file": "port-said-scene.svg",
+      "path": "port-said-scene.svg",
+      "alt": "Original vector illustration of canal port for Port Said Governorate, using its #C026D3 province color."
+    },
+    {
+      "file": "qalyubia-animal.svg",
+      "path": "qalyubia-animal.svg",
+      "alt": "Original vector illustration of cow for Qalyubia Governorate, using its #DB2777 province color."
+    },
+    {
+      "file": "qalyubia-tree.svg",
+      "path": "qalyubia-tree.svg",
+      "alt": "Original vector illustration of citrus for Qalyubia Governorate, using its #DB2777 province color."
+    },
+    {
+      "file": "qalyubia-flower.svg",
+      "path": "qalyubia-flower.svg",
+      "alt": "Original vector illustration of citrus blossom for Qalyubia Governorate, using its #DB2777 province color."
+    },
+    {
+      "file": "qalyubia-activity.svg",
+      "path": "qalyubia-activity.svg",
+      "alt": "Original vector illustration of fruit for Qalyubia Governorate, using its #DB2777 province color."
+    },
+    {
+      "file": "qalyubia-scene.svg",
+      "path": "qalyubia-scene.svg",
+      "alt": "Original vector illustration of agricultural village for Qalyubia Governorate, using its #DB2777 province color."
+    },
+    {
+      "file": "qena-animal.svg",
+      "path": "qena-animal.svg",
+      "alt": "Original vector illustration of ibis for Qena Governorate, using its #E11D48 province color."
+    },
+    {
+      "file": "qena-tree.svg",
+      "path": "qena-tree.svg",
+      "alt": "Original vector illustration of palm for Qena Governorate, using its #E11D48 province color."
+    },
+    {
+      "file": "qena-flower.svg",
+      "path": "qena-flower.svg",
+      "alt": "Original vector illustration of lotus for Qena Governorate, using its #E11D48 province color."
+    },
+    {
+      "file": "qena-activity.svg",
+      "path": "qena-activity.svg",
+      "alt": "Original vector illustration of pottery for Qena Governorate, using its #E11D48 province color."
+    },
+    {
+      "file": "qena-scene.svg",
+      "path": "qena-scene.svg",
+      "alt": "Original vector illustration of dendera temple for Qena Governorate, using its #E11D48 province color."
+    },
+    {
+      "file": "red-sea-animal.svg",
+      "path": "red-sea-animal.svg",
+      "alt": "Original vector illustration of sea turtle for Red Sea Governorate, using its #EA580C province color."
+    },
+    {
+      "file": "red-sea-tree.svg",
+      "path": "red-sea-tree.svg",
+      "alt": "Original vector illustration of acacia for Red Sea Governorate, using its #EA580C province color."
+    },
+    {
+      "file": "red-sea-flower.svg",
+      "path": "red-sea-flower.svg",
+      "alt": "Original vector illustration of desert rose for Red Sea Governorate, using its #EA580C province color."
+    },
+    {
+      "file": "red-sea-activity.svg",
+      "path": "red-sea-activity.svg",
+      "alt": "Original vector illustration of diving for Red Sea Governorate, using its #EA580C province color."
+    },
+    {
+      "file": "red-sea-scene.svg",
+      "path": "red-sea-scene.svg",
+      "alt": "Original vector illustration of red sea reef for Red Sea Governorate, using its #EA580C province color."
+    },
+    {
+      "file": "sohag-animal.svg",
+      "path": "sohag-animal.svg",
+      "alt": "Original vector illustration of cow for Sohag Governorate, using its #CA8A04 province color."
+    },
+    {
+      "file": "sohag-tree.svg",
+      "path": "sohag-tree.svg",
+      "alt": "Original vector illustration of palm for Sohag Governorate, using its #CA8A04 province color."
+    },
+    {
+      "file": "sohag-flower.svg",
+      "path": "sohag-flower.svg",
+      "alt": "Original vector illustration of cotton for Sohag Governorate, using its #CA8A04 province color."
+    },
+    {
+      "file": "sohag-activity.svg",
+      "path": "sohag-activity.svg",
+      "alt": "Original vector illustration of weaving for Sohag Governorate, using its #CA8A04 province color."
+    },
+    {
+      "file": "sohag-scene.svg",
+      "path": "sohag-scene.svg",
+      "alt": "Original vector illustration of nile village for Sohag Governorate, using its #CA8A04 province color."
+    },
+    {
+      "file": "south-sinai-animal.svg",
+      "path": "south-sinai-animal.svg",
+      "alt": "Original vector illustration of ibex for South Sinai Governorate, using its #65A30D province color."
+    },
+    {
+      "file": "south-sinai-tree.svg",
+      "path": "south-sinai-tree.svg",
+      "alt": "Original vector illustration of acacia for South Sinai Governorate, using its #65A30D province color."
+    },
+    {
+      "file": "south-sinai-flower.svg",
+      "path": "south-sinai-flower.svg",
+      "alt": "Original vector illustration of desert rose for South Sinai Governorate, using its #65A30D province color."
+    },
+    {
+      "file": "south-sinai-activity.svg",
+      "path": "south-sinai-activity.svg",
+      "alt": "Original vector illustration of mountaineering for South Sinai Governorate, using its #65A30D province color."
+    },
+    {
+      "file": "south-sinai-scene.svg",
+      "path": "south-sinai-scene.svg",
+      "alt": "Original vector illustration of mount sinai for South Sinai Governorate, using its #65A30D province color."
+    },
+    {
+      "file": "suez-animal.svg",
+      "path": "suez-animal.svg",
+      "alt": "Original vector illustration of camel for Suez Governorate, using its #059669 province color."
+    },
+    {
+      "file": "suez-tree.svg",
+      "path": "suez-tree.svg",
+      "alt": "Original vector illustration of acacia for Suez Governorate, using its #059669 province color."
+    },
+    {
+      "file": "suez-flower.svg",
+      "path": "suez-flower.svg",
+      "alt": "Original vector illustration of desert rose for Suez Governorate, using its #059669 province color."
+    },
+    {
+      "file": "suez-activity.svg",
+      "path": "suez-activity.svg",
+      "alt": "Original vector illustration of canal shipping for Suez Governorate, using its #059669 province color."
+    },
+    {
+      "file": "suez-scene.svg",
+      "path": "suez-scene.svg",
+      "alt": "Original vector illustration of suez canal for Suez Governorate, using its #059669 province color."
+    },
+    {
+      "file": "nile-delta-scene.svg",
+      "path": "nile-delta-scene.svg",
+      "alt": "Original panoramic vector illustration of delta farm for the Nile Delta region."
+    },
+    {
+      "file": "nile-valley-scene.svg",
+      "path": "nile-valley-scene.svg",
+      "alt": "Original panoramic vector illustration of nile valley for the Nile Valley region."
+    },
+    {
+      "file": "upper-egypt-scene.svg",
+      "path": "upper-egypt-scene.svg",
+      "alt": "Original panoramic vector illustration of karnak temple for the Upper Egypt region."
+    },
+    {
+      "file": "red-sea-reef-scene.svg",
+      "path": "red-sea-reef-scene.svg",
+      "alt": "Original panoramic vector illustration of red sea reef for the Red Sea Reef region."
+    },
+    {
+      "file": "sinai-scene.svg",
+      "path": "sinai-scene.svg",
+      "alt": "Original panoramic vector illustration of mount sinai for the Sinai Mountains region."
+    },
+    {
+      "file": "western-desert-scene.svg",
+      "path": "western-desert-scene.svg",
+      "alt": "Original panoramic vector illustration of white desert for the Western Desert region."
+    }
+  ],
+  "people": [
+    {
+      "file": "khufu.svg",
+      "path": "../people/khufu.svg",
+      "alt": "Stylized original vector portrait of Khufu, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "imhotep.svg",
+      "path": "../people/imhotep.svg",
+      "alt": "Stylized original vector portrait of Imhotep, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "hatshepsut.svg",
+      "path": "../people/hatshepsut.svg",
+      "alt": "Stylized original vector portrait of Hatshepsut, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ramesses-ii.svg",
+      "path": "../people/ramesses-ii.svg",
+      "alt": "Stylized original vector portrait of Ramesses II, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "tutankhamun.svg",
+      "path": "../people/tutankhamun.svg",
+      "alt": "Stylized original vector portrait of Tutankhamun, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "cleopatra-vii.svg",
+      "path": "../people/cleopatra-vii.svg",
+      "alt": "Stylized original vector portrait of Cleopatra VII, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "hypatia.svg",
+      "path": "../people/hypatia.svg",
+      "alt": "Stylized original vector portrait of Hypatia, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ptolemy.svg",
+      "path": "../people/ptolemy.svg",
+      "alt": "Stylized original vector portrait of Claudius Ptolemy, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "saint-anthony.svg",
+      "path": "../people/saint-anthony.svg",
+      "alt": "Stylized original vector portrait of Saint Anthony, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "amr-ibn-al-as.svg",
+      "path": "../people/amr-ibn-al-as.svg",
+      "alt": "Stylized original vector portrait of Amr ibn al-As, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "saladin.svg",
+      "path": "../people/saladin.svg",
+      "alt": "Stylized original vector portrait of Saladin, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ibn-al-haytham.svg",
+      "path": "../people/ibn-al-haytham.svg",
+      "alt": "Stylized original vector portrait of Ibn al-Haytham, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "al-jabarti.svg",
+      "path": "../people/al-jabarti.svg",
+      "alt": "Stylized original vector portrait of Al-Jabarti, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "muhammad-ali.svg",
+      "path": "../people/muhammad-ali.svg",
+      "alt": "Stylized original vector portrait of Muhammad Ali, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "rifaa-al-tahtawi.svg",
+      "path": "../people/rifaa-al-tahtawi.svg",
+      "alt": "Stylized original vector portrait of Rifa’a al-Tahtawi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-orabi.svg",
+      "path": "../people/ahmed-orabi.svg",
+      "alt": "Stylized original vector portrait of Ahmed Orabi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "saad-zaghloul.svg",
+      "path": "../people/saad-zaghloul.svg",
+      "alt": "Stylized original vector portrait of Saad Zaghloul, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mostafa-kamel.svg",
+      "path": "../people/mostafa-kamel.svg",
+      "alt": "Stylized original vector portrait of Mostafa Kamel, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "huda-shaarawi.svg",
+      "path": "../people/huda-shaarawi.svg",
+      "alt": "Stylized original vector portrait of Huda Shaarawi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "doria-shafik.svg",
+      "path": "../people/doria-shafik.svg",
+      "alt": "Stylized original vector portrait of Doria Shafik, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "lotfia-el-nadi.svg",
+      "path": "../people/lotfia-el-nadi.svg",
+      "alt": "Stylized original vector portrait of Lotfia El Nadi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "taha-hussein.svg",
+      "path": "../people/taha-hussein.svg",
+      "alt": "Stylized original vector portrait of Taha Hussein, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "naguib-mahfouz.svg",
+      "path": "../people/naguib-mahfouz.svg",
+      "alt": "Stylized original vector portrait of Naguib Mahfouz, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "tawfiq-al-hakim.svg",
+      "path": "../people/tawfiq-al-hakim.svg",
+      "alt": "Stylized original vector portrait of Tawfiq al-Hakim, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "hafez-ibrahim.svg",
+      "path": "../people/hafez-ibrahim.svg",
+      "alt": "Stylized original vector portrait of Hafez Ibrahim, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-shawqi.svg",
+      "path": "../people/ahmed-shawqi.svg",
+      "alt": "Stylized original vector portrait of Ahmed Shawqi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "bint-al-shati.svg",
+      "path": "../people/bint-al-shati.svg",
+      "alt": "Stylized original vector portrait of Bint al-Shati, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ibrahim-nagi.svg",
+      "path": "../people/ibrahim-nagi.svg",
+      "alt": "Stylized original vector portrait of Ibrahim Nagi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "umm-kulthum.svg",
+      "path": "../people/umm-kulthum.svg",
+      "alt": "Stylized original vector portrait of Umm Kulthum, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mohamed-abdel-wahab.svg",
+      "path": "../people/mohamed-abdel-wahab.svg",
+      "alt": "Stylized original vector portrait of Mohamed Abdel Wahab, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "abdel-halim.svg",
+      "path": "../people/abdel-halim.svg",
+      "alt": "Stylized original vector portrait of Abdel Halim Hafez, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "farid-al-atrash.svg",
+      "path": "../people/farid-al-atrash.svg",
+      "alt": "Stylized original vector portrait of Farid El Atrash, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "layla-murad.svg",
+      "path": "../people/layla-murad.svg",
+      "alt": "Stylized original vector portrait of Layla Murad, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mohamed-mounir.svg",
+      "path": "../people/mohamed-mounir.svg",
+      "alt": "Stylized original vector portrait of Mohamed Mounir, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "amr-diab.svg",
+      "path": "../people/amr-diab.svg",
+      "alt": "Stylized original vector portrait of Amr Diab, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "youssef-wahbi.svg",
+      "path": "../people/youssef-wahbi.svg",
+      "alt": "Stylized original vector portrait of Youssef Wahbi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "omar-sharif.svg",
+      "path": "../people/omar-sharif.svg",
+      "alt": "Stylized original vector portrait of Omar Sharif, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "faten-hamama.svg",
+      "path": "../people/faten-hamama.svg",
+      "alt": "Stylized original vector portrait of Faten Hamama, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "youssef-chahine.svg",
+      "path": "../people/youssef-chahine.svg",
+      "alt": "Stylized original vector portrait of Youssef Chahine, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "adel-emam.svg",
+      "path": "../people/adel-emam.svg",
+      "alt": "Stylized original vector portrait of Adel Emam, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "rushdy-abaza.svg",
+      "path": "../people/rushdy-abaza.svg",
+      "alt": "Stylized original vector portrait of Rushdy Abaza, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-zewail.svg",
+      "path": "../people/ahmed-zewail.svg",
+      "alt": "Stylized original vector portrait of Ahmed Zewail, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "magdi-yacoub.svg",
+      "path": "../people/magdi-yacoub.svg",
+      "alt": "Stylized original vector portrait of Magdi Yacoub, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "farouk-el-baz.svg",
+      "path": "../people/farouk-el-baz.svg",
+      "alt": "Stylized original vector portrait of Farouk El-Baz, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "sameera-moussa.svg",
+      "path": "../people/sameera-moussa.svg",
+      "alt": "Stylized original vector portrait of Sameera Moussa, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "hasan-fathy.svg",
+      "path": "../people/hasan-fathy.svg",
+      "alt": "Stylized original vector portrait of Hassan Fathy, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mohamed-salah.svg",
+      "path": "../people/mohamed-salah.svg",
+      "alt": "Stylized original vector portrait of Mohamed Salah, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mohamed-aboutrika.svg",
+      "path": "../people/mohamed-aboutrika.svg",
+      "alt": "Stylized original vector portrait of Mohamed Aboutrika, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mahmoud-al-khatib.svg",
+      "path": "../people/mahmoud-al-khatib.svg",
+      "alt": "Stylized original vector portrait of Mahmoud Al-Khatib, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "essam-el-hadary.svg",
+      "path": "../people/essam-el-hadary.svg",
+      "alt": "Stylized original vector portrait of Essam El-Hadary, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "nour-el-sherbini.svg",
+      "path": "../people/nour-el-sherbini.svg",
+      "alt": "Stylized original vector portrait of Nour El Sherbini, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "onsi-sawiris.svg",
+      "path": "../people/onsi-sawiris.svg",
+      "alt": "Stylized original vector portrait of Onsi Sawiris, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "gamal-abdel-nasser.svg",
+      "path": "../people/gamal-abdel-nasser.svg",
+      "alt": "Stylized original vector portrait of Gamal Abdel Nasser, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-hamdi.svg",
+      "path": "../people/ahmed-hamdi.svg",
+      "alt": "Stylized original vector portrait of Ahmed Hamdi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "sadat.svg",
+      "path": "../people/sadat.svg",
+      "alt": "Stylized original vector portrait of Anwar Sadat, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "abdel-halim-mahmoud.svg",
+      "path": "../people/abdel-halim-mahmoud.svg",
+      "alt": "Stylized original vector portrait of Abdel Halim Mahmoud, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ali-mubarak.svg",
+      "path": "../people/ali-mubarak.svg",
+      "alt": "Stylized original vector portrait of Ali Mubarak, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "sneferu.svg",
+      "path": "../people/sneferu.svg",
+      "alt": "Stylized original vector portrait of Sneferu, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "senusret-ii.svg",
+      "path": "../people/senusret-ii.svg",
+      "alt": "Stylized original vector portrait of Senusret II, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "necho-ii.svg",
+      "path": "../people/necho-ii.svg",
+      "alt": "Stylized original vector portrait of Necho II, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "alexander.svg",
+      "path": "../people/alexander.svg",
+      "alt": "Stylized original vector portrait of Alexander the Great, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-fakhry.svg",
+      "path": "../people/ahmed-fakhry.svg",
+      "alt": "Stylized original vector portrait of Ahmed Fakhry, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "john-climacus.svg",
+      "path": "../people/john-climacus.svg",
+      "alt": "Stylized original vector portrait of John Climacus, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "khedive-ismail.svg",
+      "path": "../people/khedive-ismail.svg",
+      "alt": "Stylized original vector portrait of Khedive Ismail, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "djoser.svg",
+      "path": "../people/djoser.svg",
+      "alt": "Stylized original vector portrait of Djoser, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "khafre.svg",
+      "path": "../people/khafre.svg",
+      "alt": "Stylized original vector portrait of Khafre, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "akhenaten.svg",
+      "path": "../people/akhenaten.svg",
+      "alt": "Stylized original vector portrait of Akhenaten, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "nefertiti.svg",
+      "path": "../people/nefertiti.svg",
+      "alt": "Stylized original vector portrait of Nefertiti, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "abba-shenouda.svg",
+      "path": "../people/abba-shenouda.svg",
+      "alt": "Stylized original vector portrait of Abba Shenouda, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "al-suyuti.svg",
+      "path": "../people/al-suyuti.svg",
+      "alt": "Stylized original vector portrait of Al-Suyuti, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "al-maqrizi.svg",
+      "path": "../people/al-maqrizi.svg",
+      "alt": "Stylized original vector portrait of Al-Maqrizi, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ibn-al-farid.svg",
+      "path": "../people/ibn-al-farid.svg",
+      "alt": "Stylized original vector portrait of Ibn al-Farid, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "muhammad-abduh.svg",
+      "path": "../people/muhammad-abduh.svg",
+      "alt": "Stylized original vector portrait of Muhammad Abduh, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "yusuf-idris.svg",
+      "path": "../people/yusuf-idris.svg",
+      "alt": "Stylized original vector portrait of Yusuf Idris, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mustafa-mahmoud.svg",
+      "path": "../people/mustafa-mahmoud.svg",
+      "alt": "Stylized original vector portrait of Mustafa Mahmoud, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "salah-jahine.svg",
+      "path": "../people/salah-jahine.svg",
+      "alt": "Stylized original vector portrait of Salah Jahin, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "gamal-al-ghitani.svg",
+      "path": "../people/gamal-al-ghitani.svg",
+      "alt": "Stylized original vector portrait of Gamal al-Ghitani, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "nasr-hamid-abu-zayd.svg",
+      "path": "../people/nasr-hamid-abu-zayd.svg",
+      "alt": "Stylized original vector portrait of Nasr Hamid Abu Zayd, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "ahmed-el-mohamady.svg",
+      "path": "../people/ahmed-el-mohamady.svg",
+      "alt": "Stylized original vector portrait of Ahmed Elmohamady, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "trezeguet.svg",
+      "path": "../people/trezeguet.svg",
+      "alt": "Stylized original vector portrait of Mahmoud Trezeguet, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "radwa-ashour.svg",
+      "path": "../people/radwa-ashour.svg",
+      "alt": "Stylized original vector portrait of Radwa Ashour, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "mohamed-elnenny.svg",
+      "path": "../people/mohamed-elnenny.svg",
+      "alt": "Stylized original vector portrait of Mohamed Elnenny, with an invented illustrated face rather than a photograph."
+    },
+    {
+      "file": "narrator-portrait.svg",
+      "path": "../people/narrator-portrait.svg",
+      "alt": "Friendly original vector narrator portrait with a headset and microphone."
+    }
+  ]
+}

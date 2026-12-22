@@ -1,0 +1,212 @@
+{
+  "viewport": 800,
+  "affine": {
+    "values": [
+      62.78651208657666,
+      -0.00007971257482708438,
+      -1533.024612755032,
+      0.00001538698676029071,
+      -69.85668309031502,
+      2273.8998077109068
+    ],
+    "determinant": -4386.057477176992,
+    "residualNote": "Fitted vs shipped outline; ~0.008 artwork units (see data.js meta.affineResidual)."
+  },
+  "sources": {
+    "boundaries": {
+      "id": "boundaries",
+      "label": "Boundary artwork (canonical)",
+      "data": "window.MASRMAP",
+      "files": [
+        "data.js"
+      ],
+      "origin": "geoBoundaries ADM1/ADM2 (EGY) + Natural Earth 1:50m/1:10m outline & artwork",
+      "frame": "artwork-800x800",
+      "geometry": "preserved-as-shipped",
+      "note": "Governorate, locality/district, outline, Nile and feature paths are the shipped artwork; they are not re-projected here."
+    },
+    "places": {
+      "id": "places",
+      "label": "Curated WGS84 point overlays — landmarks & history",
+      "data": "window.MASRPLACES",
+      "files": [
+        "places.js"
+      ],
+      "origin": "Curated place list; WGS84 coordinates projected by the build pipeline",
+      "frame": "artwork-800x800",
+      "geometry": "points",
+      "note": "Landmark/event points; positions derive from WGS84 via the same affine."
+    },
+    "cities": {
+      "id": "cities",
+      "label": "Curated WGS84 point overlays — cities & towns",
+      "data": "window.MASRCITIES",
+      "files": [
+        "cities.js"
+      ],
+      "origin": "Curated city list; WGS84 coordinates projected by the build pipeline",
+      "frame": "artwork-800x800",
+      "geometry": "points",
+      "note": "City/town points; positions derive from WGS84 via the same affine."
+    },
+    "metro": {
+      "id": "metro",
+      "label": "OSM metro overlay — Cairo Metro (geographic)",
+      "data": "window.MASRMETROGEO",
+      "files": [
+        "metro_geo.js"
+      ],
+      "origin": "OpenStreetMap route relations 421705, 421706, 2063304, 17625746",
+      "frame": "artwork-800x800",
+      "geometry": "polylines+stations",
+      "note": "Track chains and station positions projected from OSM WGS84 with the same affine."
+    },
+    "roads": {
+      "id": "roads",
+      "label": "Curated roads & railways overlay",
+      "data": "window.MASRROADS",
+      "files": [
+        "roads.js"
+      ],
+      "origin": "Curated route list; waypoints in artwork space",
+      "frame": "artwork-800x800",
+      "geometry": "polylines",
+      "note": "Route polylines through city waypoints; schematic, not survey-grade."
+    }
+  },
+  "geometry": {
+    "id": "egy-artwork-800-v1",
+    "viewport": 800,
+    "affine": [
+      62.78651208657666,
+      -0.00007971257482708438,
+      -1533.024612755032,
+      0.00001538698676029071,
+      -69.85668309031502,
+      2273.8998077109068
+    ],
+    "activeBoundaryFields": [
+      "d",
+      "c",
+      "bbox"
+    ],
+    "legacyFields": [
+      "shippedD",
+      "shippedC",
+      "shippedBbox"
+    ],
+    "legacyPolicy": "quarantined — never use for playable geometry or labels",
+    "note": "All active subdivisions, neighbourhoods, cities and overlays use this one frame. Curated WGS84 points and OSM metro routes are overlays projected into it, not independent basemaps."
+  },
+  "finite": {
+    "total": 1078,
+    "bad": [],
+    "ok": 1078
+  },
+  "bounds": {
+    "total": 1078,
+    "outside": [],
+    "ok": 1078
+  },
+  "affineRoundTrip": {
+    "samples": 49,
+    "maxError": 9.094947017729282e-13,
+    "bad": []
+  },
+  "counts": {
+    "boundaries/governorate-centre": 27,
+    "boundaries/governorate-bbox": 54,
+    "boundaries/locality-centre": 333,
+    "boundaries/feature-point": 8,
+    "places/landmark": 116,
+    "places/event": 24,
+    "cities/city": 115,
+    "metro/station": 110,
+    "metro/track-vertex": 143,
+    "roads/route-vertex": 126,
+    "roads/route-mid": 22
+  },
+  "issues": [],
+  "registry": {
+    "total": 828,
+    "active": 747,
+    "quarantined": 81,
+    "byLayer": {
+      "boundaries": 360,
+      "legacy": 81,
+      "places": 140,
+      "cities": 115,
+      "metro": 110,
+      "roads": 22
+    }
+  },
+  "sourcePresence": {
+    "boundaries": true,
+    "places": true,
+    "cities": true,
+    "metro": true,
+    "roads": true
+  },
+  "affineConsistency": {
+    "canonical": [
+      62.78651208657666,
+      -0.00007971257482708438,
+      -1533.024612755032,
+      0.00001538698676029071,
+      -69.85668309031502,
+      2273.8998077109068
+    ],
+    "layers": {
+      "data": {
+        "values": [
+          62.78651208657666,
+          -0.00007971257482708438,
+          -1533.024612755032,
+          0.00001538698676029071,
+          -69.85668309031502,
+          2273.8998077109068
+        ],
+        "matches": true
+      },
+      "metro": {
+        "values": [
+          62.78651208657666,
+          -0.00007971257482708438,
+          -1533.024612755032,
+          0.00001538698676029071,
+          -69.85668309031502,
+          2273.8998077109068
+        ],
+        "matches": true
+      }
+    },
+    "matches": true
+  },
+  "legacyQuarantine": {
+    "fields": [
+      "shippedD",
+      "shippedC",
+      "shippedBbox"
+    ],
+    "policy": "quarantined — never use for playable geometry or labels"
+  },
+  "warnings": [
+    {
+      "type": "legacy-derived-anchors",
+      "note": "Some legacy c anchors are vertex averages rather than true interior centroids; see build/basemap-source-report.json."
+    },
+    {
+      "type": "legacy-topology",
+      "note": "Small source-polygon slivers and cross-governorate overlaps require a versioned shared-topology rebuild; active playable geometry was not silently rewritten."
+    },
+    {
+      "type": "region-membership",
+      "note": "Faiyum has different governorate/region-list membership in the legacy data; campaign province.region follows the governorate record."
+    },
+    {
+      "type": "overlay-provenance",
+      "note": "Curated WGS84 places/cities, OSM metro routes and curated roads are labelled overlays, not independent surveyed basemaps."
+    }
+  ],
+  "ok": true
+}

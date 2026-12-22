@@ -20,8 +20,7 @@ ROOT = os.path.dirname(HERE)
 MASR = os.path.join(ROOT, 'masrmap')
 WORK = os.path.join(ROOT, 'work')
 
-AFFINE = [62.78651209, -7.971e-05, -1533.02461276,
-          1.539e-05, -69.85668309, 2273.89980771]
+from canonical import AFFINE
 
 def proj(lon, lat):
     x = AFFINE[0] * lon + AFFINE[1] * lat + AFFINE[2]

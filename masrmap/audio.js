@@ -624,6 +624,143 @@
     }
   }
 
+  /* ── Regional sound identities ────────────────────────────────
+     Every governorate gets its own mode, tempo, lead voice and percussion
+     figure. These are original procedural motifs, not recordings: they keep
+     working offline and share the same music bus as the rest of the game. */
+  const REGION_ORDER = [
+    'al-sharqia', 'alexandria', 'aswan', 'asyut', 'beheira', 'beni-suef',
+    'cairo', 'dakahlia', 'damietta', 'faiyum', 'gharbia', 'giza',
+    'ismailia', 'kafr-el-sheikh', 'luxor', 'matrouh', 'minya', 'monufia',
+    'new-valley', 'north-sinai', 'port-said', 'qalyubia', 'qena', 'red-sea',
+    'sohag', 'south-sinai', 'suez'
+  ];
+  const REGION_MODES = [
+    [0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 5, 7, 9, 11],
+    [0, 1, 4, 5, 7, 8, 10], [0, 2, 3, 5, 7, 9, 10],
+    [0, 2, 4, 6, 7, 9, 11], [0, 1, 3, 5, 7, 8, 11]
+  ];
+  const REGION_RHYTHMS = ['DT.TD.T.', 'D..T.D..', 'D.T.D.T.', 'DT..D.T.', 'D.T..D.T'];
+  const REGION_ACTIVITY = {
+    cairo: 'city', giza: 'temple', alexandria: 'water', aswan: 'water',
+    luxor: 'temple', suez: 'water', 'port-said': 'water', ismailia: 'water',
+    'north-sinai': 'desert', 'south-sinai': 'desert', matrouh: 'desert',
+    'new-valley': 'desert', 'red-sea': 'reef', faiyum: 'farm',
+    dakahlia: 'farm', damietta: 'farm', beheira: 'farm', gharbia: 'farm',
+    monufia: 'farm', qalyubia: 'farm', 'al-sharqia': 'farm',
+    'kafr-el-sheikh': 'farm', minya: 'farm', 'beni-suef': 'farm',
+    asyut: 'farm', sohag: 'farm', qena: 'farm'
+  };
+  function regionIndex(id) {
+    const i = REGION_ORDER.indexOf(id);
+    return i < 0 ? 0 : i;
+  }
+  function regionalTheme(id) {
+    const i = regionIndex(id);
+    const theme = {
+      id: id,
+      root: 50 + ((i * 7) % 12),
+      mode: REGION_MODES[i % REGION_MODES.length],
+      bpm: 82 + ((i * 13) % 37),
+      lead: ['oud', 'nay', 'triangle', 'bell'][i % 4],
+      rhythm: REGION_RHYTHMS[i % REGION_RHYTHMS.length],
+      activity: REGION_ACTIVITY[id] || 'city'
+    };
+    // When the campaign database is present, its province-specific motif is
+    // authoritative for tempo, scale and lead timbre. The procedural
+    // fallbacks keep audio.js usable on its own.
+    try {
+      const list = window.MASRCAMPAIGN_DATA && window.MASRCAMPAIGN_DATA.PROVINCES;
+      const province = (list || []).find(p => p.id === id || p.gov === id);
+      if (province && province.audio) {
+        if (province.audio.tempo) theme.bpm = province.audio.tempo;
+        if (Array.isArray(province.audio.scale) && province.audio.scale.length) theme.mode = province.audio.scale;
+        if (province.audio.waveform === 'sine') theme.lead = 'nay';
+        else if (province.audio.waveform === 'triangle') theme.lead = 'triangle';
+      }
+      if (province && province.activity) {
+        const sound = String(province.activity.sound || '').toLowerCase();
+        if (/reef|coral/.test(sound)) theme.activity = 'reef';
+        else if (/sea|river|water|wave|felucca/.test(sound)) theme.activity = 'water';
+        else if (/desert|wind|sand/.test(sound)) theme.activity = 'desert';
+        else if (/field|harvest|insect|farm|rice|cotton/.test(sound)) theme.activity = 'farm';
+        else if (/temple|ancient|pharaoh/.test(sound)) theme.activity = 'temple';
+        else if (/city|metro|market|street/.test(sound)) theme.activity = 'city';
+        else theme.activity = sound || theme.activity;
+      }
+    } catch (e) { /* use the procedural fallback */ }
+    return theme;
+  }
+  function regionalFreq(theme, degree, octave) {
+    const n = theme.mode.length;
+    const oct = Math.floor(degree / n) + (octave || 0);
+    const idx = ((degree % n) + n) % n;
+    return 440 * Math.pow(2, (theme.root + oct * 12 + theme.mode[idx] - 69) / 12);
+  }
+  function regionalLead(theme, degree, t, dur, dest, gain) {
+    const f = regionalFreq(theme, degree, 1);
+    if (theme.lead === 'nay') nay(t, f, dur, gain || 0.035, dest);
+    else if (theme.lead === 'bell') playBell(f, t, dur, gain || 0.045, dest, 2.1);
+    else if (theme.lead === 'triangle') playTone({ freq: f, time: t, dur: dur, type: 'triangle', gain: gain || 0.04, attack: 0.025, dest: dest });
+    else oud(t, f, dur, gain || 0.035, dest);
+  }
+  function playRegional(step, t, dest, theme) {
+    const slot = step % 16;
+    const bar = Math.floor(step / 16);
+    const beat = slot % 8;
+    const rhythm = theme.rhythm;
+    const hit = rhythm[beat];
+    if (hit === 'D') drumDum(t, 0.105, dest);
+    else if (hit === 'T') drumTek(t, 0.042, dest);
+    if (slot === 3 || slot === 11) drumKa(t, 0.026, dest);
+    if (slot === 6 || slot === 14) sagat(t, 0.022, dest);
+    if (slot === 0) {
+      const bass = regionalFreq(theme, [0, 0, 3, 4][bar % 4], -1);
+      playTone({ freq: bass, time: t, dur: 1.7, type: 'sine', gain: 0.065, attack: 0.04, filter: { type: 'lowpass', freq: 420 }, dest: dest });
+    }
+    if (slot % 2 === 0) {
+      const figure = [0, 2, 4, 1, 3, 5, 2, 4];
+      regionalLead(theme, figure[(slot / 2 + bar) % figure.length], t, 0.28, dest, 0.027);
+    }
+    if (slot === 0 && bar % 2 === 1) regionalLead(theme, 4, t, 1.4, dest, 0.025);
+    // A small activity signature makes each province recognizable even when
+    // the player has muted the main melody.
+    if (slot === 0 && bar % 4 === 0) {
+      if (theme.activity === 'water') playNoise({ time: t, dur: 0.65, gain: 0.018, type: 'bandpass', freq: 900, to: 1800, q: 1.4, attack: 0.08, dest: dest });
+      else if (theme.activity === 'desert') playNoise({ time: t, dur: 0.8, gain: 0.014, type: 'bandpass', freq: 500, to: 1100, q: 0.8, attack: 0.18, dest: dest });
+      else if (theme.activity === 'reef') playBell(regionalFreq(theme, 6, 1), t, 0.5, 0.025, dest, 3.2);
+      else if (theme.activity === 'farm') drumTek(t + 0.12, 0.025, dest);
+      else if (theme.activity === 'temple') playTone({ freq: regionalFreq(theme, 0, 1), time: t, dur: 1.1, type: 'sine', gain: 0.025, attack: 0.15, dest: dest });
+      else if (theme.activity === 'city') playTone({ freq: regionalFreq(theme, 4, 1), time: t, dur: 0.18, type: 'square', gain: 0.012, attack: 0.005, dest: dest });
+    }
+  }
+  function makeRegionalTrack(id) {
+    const theme = regionalTheme(id);
+    return {
+      name: 'region:' + id, bpm: theme.bpm, steps: 32, loop: true, gain: 0.52,
+      play: function (step, t, dest) { playRegional(step, t, dest, theme); }
+    };
+  }
+  function playRegionalActivity(id, activity) {
+    if (!ctx) return false;
+    const theme = regionalTheme(id);
+    if (activity) theme.activity = activity;
+    const now = ct() + 0.035;
+    for (let i = 0; i < 4; i++) regionalLead(theme, [0, 2, 4, 5][i], now + i * 0.16, 0.32, musicBus, 0.045);
+    if (theme.activity === 'water' || theme.activity === 'reef') {
+      playNoise({ time: now, dur: 0.65, gain: 0.035, type: 'bandpass', freq: 1200, to: 2400, q: 1.2, attack: 0.04, dest: musicBus });
+    } else if (theme.activity === 'desert') {
+      playNoise({ time: now, dur: 0.8, gain: 0.028, type: 'bandpass', freq: 600, to: 1400, q: 0.8, attack: 0.15, dest: musicBus });
+    } else if (theme.activity === 'city') {
+      drumDum(now, 0.09, musicBus); drumTek(now + 0.18, 0.04, musicBus);
+    } else if (theme.activity === 'temple') {
+      playBell(regionalFreq(theme, 0, 1), now, 0.8, 0.05, musicBus, 2.4);
+    } else {
+      oud(now, regionalFreq(theme, 0, 0), 0.7, 0.05, musicBus);
+    }
+    return true;
+  }
+
   const TRACKS = {
     menu: { name: 'menu', bpm: 76, steps: 32, loop: true, gain: 0.9, play: playMenu },
     map: { name: 'map', bpm: 106, steps: 32, loop: true, gain: 0.62, play: playMap },
@@ -689,7 +826,7 @@
 
   function playMusic(name) {
     try {
-      const track = TRACKS[name];
+      const track = TRACKS[name] || (String(name).indexOf('region:') === 0 ? makeRegionalTrack(String(name).slice(7)) : null);
       if (!track) return false;
       requestedTrack = name;
       if (!ctx) return false;
@@ -1070,6 +1207,13 @@
     }
   }
 
+  /* Narrator lines use the same voice picker and music ducking as place
+     names, with a slightly more measured delivery for story scenes. */
+  function narrate(text, lang, opts) {
+    const options = Object.assign({ rate: 0.88, pitch: 0.98, interrupt: true }, opts || {});
+    return speak(text, lang || 'en', options);
+  }
+
   /* ───────────────────────────── public API ───────────────────────────── */
 
   MASRAUDIO = {
@@ -1087,6 +1231,9 @@
     setMuted: function (on) { setMuted(on); },
 
     playMusic: function (name) { return playMusic(name); },
+    playRegion: function (id) { return playMusic('region:' + id); },
+    playActivity: function (id, activity) { return playRegionalActivity(id, activity); },
+    narrate: function (text, lang, opts) { return narrate(text, lang, opts); },
     stopMusic: function (fadeMs) { stopMusic(fadeMs); },
     duckMusic: function (amount, ms) { duckMusic(amount, ms); },
     setArabicVoice: function (pref) { setArabicVoice(pref); },
@@ -1099,6 +1246,7 @@
     speak: function (text, lang, opts) { return speak(text, lang, opts); },
 
     tracks: ['menu', 'map', 'rush', 'win', 'lose', 'reward'],
+    regionalThemes: REGION_ORDER.slice(),
     effects: ['tap', 'pick', 'drop', 'correct', 'wrong', 'combo', 'levelup', 'coin', 'star', 'unlock', 'tick', 'whoosh', 'heartbeat', 'crowd', 'page']
   };
 

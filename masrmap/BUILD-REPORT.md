@@ -31,7 +31,7 @@ Geometry payload `data.js`: **706.5 KB** — no raster images, no baked-in fonts
 | `app.js` | game engine + screens + points + board | 231.2 KB |
 | `audio.js` | the Web Audio engine (5 tracks, 15 effects) | 34.5 KB |
 | `progress.js` | XP, coins, streak, ranks, badges, missions | 12.3 KB |
-| `hooks.js` | the 32 famous-people / teams / places hooks | 11.1 KB |
+| `hooks.js` | the 80 legacy famous-people / teams / places hooks | 35.3 KB |
 | `places.js` | 140 landmarks & events | 67.3 KB |
 | `cities.js` | 115 cities & towns | 46.6 KB |
 | `metro.js` | the real Cairo Metro network | 31.5 KB |
@@ -271,7 +271,7 @@ Mean coverage **99.95%** — every locality board tiles its governorate silhouet
 ## Data-vintage notes
 
 - Shipped governorate artwork (Natural Earth 1:10m) carries known defects: Luxor degenerates to a 4-unit sliver and the inland desert attribution of Aswan/Luxor/Qena/Sohag differs strongly from the real governorate boundaries.
-- The prototype therefore uses geoBoundaries ADM1/ADM2 for the playable geometry while keeping the **shipped country outline** and **all 29 shipped physical-feature overlays** as the artwork backbone.
+- The prototype therefore uses geoBoundaries ADM1/ADM2 for the playable geometry while keeping the **shipped country outline** and **all 28 shipped physical-feature overlays** as the artwork backbone.
 - Production recommendation: rebuild against CAPMAS/ESRI official boundaries, which are the ones printed in Egyptian atlases.
 - The places catalogue keeps a place and the event that happened there on the
   same spot, so both cards share a target; the per-place radius makes that

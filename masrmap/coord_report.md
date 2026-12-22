@@ -49,7 +49,7 @@ Two further classes do not move a point:
 
 | id | English name | What was wrong | Old x, y → New x, y | Old lon, lat → New lon, lat | Error | Verification source |
 |---|---|---|---|---|---|---|
-| `new-administrative-capital` | The New Administrative Capital | the capital marker sat 94 km south, on the desert road | 457.31, 175.41 → **452.08, 116.50** | 31.7001, 30.0399 → 31.6168, 30.8832 | 94.1 km | GeoNames 347406 “Tall aţ Ţawīl” (P/PPL) = the New Administrative Capital, 30.88323 / 31.61678 |
+| `new-administrative-capital` | The New Administrative Capital | the old marker used a GeoNames point for Tall aţ Ţawīl in Dakahlia, not the New Administrative Capital | 452.08, 116.50 → **460.76, 176.67** | 31.6168, 30.8832 → 31.7550, 30.0219 | 94.1 km | Wikipedia “New Administrative Capital” infobox: 30.02194 / 31.75500, Cairo Governorate |
 | `rosetta` | The Rosetta Stone is deciphered | the latitude was 0.067° too far north — 7.5 km off | 376.73, 75.74 → **376.76, 80.43** | 30.4167, 31.4667 → 30.4172, 31.3996 | 7.5 km | GeoNames 350203 “Rosetta” (P/PPL) 31.39951 / 30.41718 |
 | `alamein` | The Battle of El Alamein | the marker sat 262 km away, in the wrong corner of the Western Desert | 402.68, 238.98 → **284.64, 119.99** | 30.8300, 29.1299 → 28.9500, 30.8333 | 262.0 km | GeoNames 361611 “Al ‘Alamayn” (S/RSTN) 30.83333 / 28.95 |
 | `alexandria-city` | Alexandria | latitude and longitude transposed — the marker landed in the Nile delta, 188 km from Alexandria | 425.92, 183.88 → **345.28, 94.25** | 31.2001, 29.9187 → 29.9158, 31.2017 | 188.4 km | GeoNames 361058 “Alexandria” (P/PPLA) 29.91582 / 31.20176 |

@@ -298,8 +298,18 @@
     timerOn: false,
     t0: 0,
     elapsed: 0,
-    board: null
+    board: null,
+    // Campaign boards use a fresh placement set so replaying a level never
+    // erases the player's free-play progress. Internal province borders are
+    // hidden by default; hard levels never reveal them during placement.
+    freshBoard: false,
+    bordersVisible: false,
+    campaign: null
   };
+
+  function boardPlacedSet(existing) {
+    return state.freshBoard ? new Set() : existing;
+  }
 
   // the colours of the map: the green Delta, the gold of Upper Egypt, the
   // ochre of the desert, the blue of the canal and the violet of Sinai
@@ -445,6 +455,13 @@
     const px = Math.sqrt(Math.max(1, areaUnits)) / (unitsPerPx || 2);
     return Math.max(0.7, Math.min(2.2, px * 0.10));
   }
+  function hardBorderMode(board) {
+    return state.tier === 'high' || !!(board && (board.campaignTier === 'high' ||
+      (board.campaign && board.campaign.tier === 'high')));
+  }
+  function mapBordersVisible(board) {
+    return !!state.bordersVisible && !hardBorderMode(board);
+  }
   function colorFor(region, i) {
     const p = REGION_COLORS[region] || REGION_COLORS.upper;
     return p[i % p.length];
@@ -557,6 +574,7 @@
      its own pushing theme, everything else rides the Nile */
   function boardMusic() {
     if (state.screen === 'board' && state.board && state.board.rush) return 'rush';
+    if (state.screen === 'board' && state.board && state.board.campaignGov) return 'region:' + state.board.campaignGov;
     return state.screen === 'board' ? 'map' : 'menu';
   }
   /* a themed sweep between pages: for about a second and a third an Egypt
@@ -603,11 +621,19 @@
   }
 
   function go(screen, opts) {
+    // The campaign is the only front-end navigation from here on. Keep the
+    // old screen names as aliases so an old board callback can never reopen
+    // the cluttered legacy home, intro or governorate picker.
+    if ((screen === 'home' || screen === 'intro' || screen === 'select') &&
+        window.MASRCAMPAIGN && window.MASRCAMPAIGN.showHome) {
+      window.MASRCAMPAIGN.showHome();
+      return;
+    }
     state.screen = screen;
     const tt = $('#toast'); if (tt) { tt.hidden = true; clearTimeout(notify._t); }
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === 'screen-' + screen));
     playPageTransition(screen);
-    $('#btnBack').hidden = (screen === 'intro');
+    $('#btnBack').hidden = (screen === 'campaign' || screen === 'intro');
     if (screen === 'intro') renderIntro();
     if (screen === 'home') renderHome();
     if (screen === 'select') renderSelect();
@@ -622,12 +648,14 @@
     // leaving the board abandons a hot-seat duel in progress
     if (screen !== 'board' && VS.on) { VS.on = false; vsTurnChip(); }
     music(boardMusic());
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.onNavigate) window.MASRCAMPAIGN.onNavigate(screen);
     window.scrollTo(0, 0);
     $$('.screen').forEach(sc => { sc.scrollTop = 0; });
   }
 
   /* ───────────────────────────── intro · page one ───────────────────────────── */
   function renderIntro() {
+    if (!$('#screen-intro')) return;
     renderLevelSlider();       // the difficulty picker lives on this page
     renderIntroChars();
     updateScoreUI();
@@ -658,6 +686,7 @@
 
   /* ───────────────────────────── home ───────────────────────────── */
   function renderHome() {
+    if (!$('#screen-home')) return;
     const total = D.governorates.length;
     const done = state.placed.size;
     $('#statDone').textContent = done;
@@ -729,7 +758,7 @@
       const chip = era ? '<i class="hookcard__era">' + esc(state.lang === 'ar' ? era.ar : era.en) + '</i>' : '';
       return '<button class="hookcard hookcard--face" data-hook="' + esc(h.id) + '" title="' +
         esc(t('hookHear')) + '">' +
-        '<span class="hookcard__face">' + (h.face || '👤') + '</span>' +
+        '<span class="hookcard__face">' + (h.portrait ? '<img src="' + esc(h.portrait) + '" alt="">' : (h.face || '👤')) + '</span>' +
         '<span class="hookcard__body"><b>' + esc(state.lang === 'ar' ? h.ar : h.en) + '</b>' +
         chip +
         '<span>' + esc(state.lang === 'ar' ? h.arT : h.enT) + '</span></span>' +
@@ -875,16 +904,19 @@
     if (!D.tiers[k]) return;
     if (state.tier !== k) {
       state.tier = k;
-      state.outlines = (k === 'primary');
+      if (k === 'high') state.bordersVisible = false;
+      state.outlines = state.bordersVisible;
+      if (state.board && state.board.setOutlineMode) state.board.setOutlineMode(state.bordersVisible);
       saveProgress();
     }
     renderLevelSlider();
-    renderHome();
-    renderSelect();
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.refresh) window.MASRCAMPAIGN.refresh();
+    else { renderHome(); renderSelect(); }
   }
 
   /* ───────────────────────────── select ─────────────────────────── */
   function renderSelect() {
+    if (!$('#screen-select')) return;
     const st = $('#selTier');
     if (st) {
       const tier = D.tiers[state.tier];
@@ -1306,11 +1338,12 @@
   /* ── a famous person, a team or a place ──────────────────────────── */
   function showHook(hook) {
     if (!hook) return;
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.onHook) window.MASRCAMPAIGN.onHook(hook);
     const dev = $('#device');
     if (!dev) return;
     const old = $('#hookCard');
     if (old) old.remove();
-    const kindIcon = hook.kind === 'person' ? (hook.face || '👤') : (hook.kind === 'team' ? '⚽' : '🏛️');
+    const kindIcon = hook.portrait ? '<img class="hook__portrait" src="' + esc(hook.portrait) + '" alt="">' : (hook.kind === 'person' ? (hook.face || '👤') : (hook.kind === 'team' ? '⚽' : '🏛️'));
     const era = hook.kind === 'person' ? (ERA_LABEL[hook.era] || null) : null;
     const chip = era ? '<i class="hook__era">' + esc(state.lang === 'ar' ? era.ar : era.en) + '</i>' : '';
     const h = el('div', 'hook');
@@ -1343,6 +1376,9 @@
     return ids;
   }
   function markLevelDone(id) {
+    // The campaign owns ordered progression and interludes. Legacy free-play
+    // completion must not trigger the old arcade reset underneath it.
+    if (state.board && state.board.campaignLevel) return;
     if (!id) return;
     if (!state.levels) state.levels = {};
     if (state.levels[id]) return;
@@ -1476,7 +1512,10 @@
     mountAvatar($('#heroAvatar'), id);
     mountAvatar($('#avatarLive'), id);
   }
-  function rewardPlace(combo) {
+  function rewardPlace(combo, board, item) {
+    if (window.MASRCAMPAIGN && board) {
+      window.MASRCAMPAIGN.onPlace(board, item || null);
+    }
     if (!PROG) return null;
     const mult = PROG.combo(combo);
     const r = PROG.award({ xp: 6 * mult, coins: 2 * mult });
@@ -1548,6 +1587,11 @@
     const rw = rewardRound(stars, board) || {};
     rw.stars = stars;
     rw.bonus = bonus;
+    if (board.campaignLevel && window.MASRCAMPAIGN) {
+      board.campaignReward = rw;
+      const questRewards = window.MASRCAMPAIGN.completeLevel(board, rw, stars, bonus);
+      if (questRewards) rw.quests = questRewards;
+    }
     return rw;
   }
 
@@ -1983,7 +2027,7 @@
         slots.appendChild(g);
         this.slotEls[p.key] = g;
       });
-      this.setOutlineMode(state.outlines);
+      this.setOutlineMode(state.bordersVisible);
 
       const placed = $('#layerPlaced'); placed.innerHTML = '';
       this.pieceEls = {};
@@ -1998,6 +2042,7 @@
         else g.classList.add('is-hidden');
       });
 
+      this.applyBorderVisibility();
       const labels = $('#layerLabels'); labels.innerHTML = '';
       const feats = $('#layerFeatures'); feats.innerHTML = '';
       this.renderFeatures(feats);
@@ -2034,11 +2079,36 @@
     /* ---- outline mode ---- */
     setOutlineMode(on) {
       const slots = $('#layerSlots');
-      slots.classList.toggle('is-guide', on && state.tier === 'primary');
-      slots.classList.toggle('is-silent', !on);
-      state.outlines = on;
+      const visible = !!on && !hardBorderMode(this);
+      slots.classList.toggle('is-guide', visible && state.tier === 'primary');
+      slots.classList.toggle('is-silent', !visible);
+      state.outlines = visible;
+      state.bordersVisible = visible;
       const btn = $('#btnToggleHints');
-      if (btn) btn.textContent = t('toggleHints') + (on ? ' ✓' : '');
+      if (btn) {
+        btn.textContent = t('toggleHints') + (visible ? ' ✓' : '');
+        btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      }
+      this.applyBorderVisibility();
+    }
+    applyBorderVisibility() {
+      const hard = hardBorderMode(this);
+      const visible = mapBordersVisible(this);
+      Object.keys(this.pieceEls || {}).forEach(key => {
+        const g = this.pieceEls[key];
+        if (!g) return;
+        // Easy/medium rounds may show the edge of a piece after it locks in;
+        // hard rounds never paint an administrative border, even then.
+        const show = !hard && (visible || this.placedSet.has(key));
+        g.classList.toggle('borders-off', !show);
+        Array.from(g.querySelectorAll('path')).forEach(path => {
+          path.style.strokeOpacity = show ? '' : '0';
+        });
+      });
+      const map = $('#layerMap');
+      if (map) map.classList.toggle('borders-off', !visible);
+      const slots = $('#layerSlots');
+      if (slots) slots.classList.toggle('is-silent', !visible);
     }
 
     /* ---- view ---- */
@@ -2561,6 +2631,7 @@
       if (slot) slot.style.display = 'none';
       if (this.placedSet.has(key)) return;   // already counted
       this.placedSet.add(key);
+      this.applyBorderVisibility();
       this.lastPlaced = key;
       if (this.kind === 'national') state.unlocked.add(key);
       if (silent) return;
@@ -2671,7 +2742,7 @@
       this.renderTray();
       this.bumpCombo();
       versusPlace(this);      // a hot-seat duel scores and passes the turn
-      const rw = rewardPlace(this.combo);
+      const rw = rewardPlace(this.combo, this, p);
       if (rw) {
         floatReward(p.c[0], p.c[1], '+' + rw.xp + ' XP  +' + rw.coins + ' 🪙', this.unitsPerPx());
         if (rw.leveled) levelUp(rw.leveled);
@@ -3143,10 +3214,11 @@
       if (this.map.outlineD) under += '<path d="' + this.map.outlineD + '" fill="#f6ead0"/>';
       // the provinces are painted with a fine border that never thickens
       // when the camera zooms in
+      const provinceBorderOpacity = mapBordersVisible(this) ? '.38' : '0';
       (this.map.pieces || []).forEach(pc => {
         if (pc.color) under += '<path d="' + pc.d + '" style="fill:' + pc.color +
-          ';stroke:#553d27;stroke-width:.9;stroke-opacity:.38;stroke-linejoin:round;vector-effect:non-scaling-stroke"/>';
-        else under += '<path d="' + pc.d + '"/>';
+          ';stroke:#553d27;stroke-width:.9;stroke-opacity:' + provinceBorderOpacity + ';stroke-linejoin:round;vector-effect:non-scaling-stroke"/>';
+        else under += '<path d="' + pc.d + '" style="stroke-opacity:' + provinceBorderOpacity + '"/>';
       });
       if (this.map.lines) {
         this.map.lines.forEach(l => {
@@ -3767,7 +3839,7 @@
         tone(440 * Math.pow(1.12, this.combo - 1), 0.16, 'sine', 0.10);
       }
       // the small reward: XP, coins and a multiplier for the run
-      const rw = rewardPlace(this.combo);
+      const rw = rewardPlace(this.combo, this, it);
       if (rw) {
         floatReward(it.x, it.y, '+' + rw.xp + ' XP  +' + rw.coins + ' 🪙', this.unitsPerPx());
         if (rw.leveled) levelUp(rw.leveled);
@@ -3912,7 +3984,7 @@
     const b = new Board({
       kind: 'national', govId: focusGov, pieces: pieces,
       parent: { d: D.outline.d, bbox: [18, 62, 782, 737] },
-      placedSet: state.placed
+      placedSet: boardPlacedSet(state.placed)
     });
     return b;
   }
@@ -3928,7 +4000,7 @@
     const b = new Board({
       kind: 'locality', govId: govId, pieces: pieces,
       parent: { d: par.d, bbox: par.bbox },
-      placedSet: state.locPlaced[govId]
+      placedSet: boardPlacedSet(state.locPlaced[govId])
     });
     b._localityIndex = {};
     list.forEach((l, i) => { b._localityIndex[l.n + '#' + i] = l; });
@@ -3966,7 +4038,7 @@
     }));
     return new MarkerBoard({
       kind: 'places', region: reg, items: items,
-      placedSet: state.placePlaced[reg.id],
+      placedSet: boardPlacedSet(state.placePlaced[reg.id]),
       map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
@@ -3998,7 +4070,7 @@
     }));
     return new MarkerBoard({
       kind: 'cities', region: reg, items: items,
-      placedSet: state.cityPlaced[reg.id],
+      placedSet: boardPlacedSet(state.cityPlaced[reg.id]),
       map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: reg.bbox,
       tolUnitsOverride: reg.tol,
@@ -4096,7 +4168,7 @@
     };
     const b = new MarkerBoard({
       kind: 'metro', items: items,
-      placedSet: state.metroPlaced,
+      placedSet: boardPlacedSet(state.metroPlaced),
       geo: useGeo,
       map: useGeo ? {
         // accurate, to-scale province borders in the network's own frame
@@ -4225,7 +4297,7 @@
     if (!state.routePlaced) state.routePlaced = new Set();
     return new MarkerBoard({
       kind: 'routes', items: items,
-      placedSet: state.routePlaced,
+      placedSet: boardPlacedSet(state.routePlaced),
       map: { outlineD: D.outline.d, pieces: GOV_COLORED },
       bbox: ROADS.bbox || [18, 62, 782, 737],
       focusOnPickup: true,
@@ -4290,7 +4362,7 @@
       }));
       return new MarkerBoard({
         kind: 'names', items: items,
-        placedSet: rush ? new Set() : state.namePlaced.provinces,
+        placedSet: rush ? new Set() : boardPlacedSet(state.namePlaced.provinces),
         rush: rush ? { seconds: 180 } : null,
         map: { outlineD: D.outline.d, pieces: GOV_COLORED },
         bbox: [18, 62, 782, 737],
@@ -4314,7 +4386,7 @@
     const crowded = nameCrowding(items) < 3.5;
     return new MarkerBoard({
       kind: 'names', govId: govId, items: items,
-      placedSet: state.namePlaced[key],
+      placedSet: boardPlacedSet(state.namePlaced[key]),
       map: { outlineD: par.d, pieces: list.map(l => ({ d: l.d, color: l._color })) },
       bbox: namesFrame(items, par.bbox),
       outerBBox: par.bbox,          // one zoom out shows the whole governorate
@@ -4461,6 +4533,10 @@
   /* ── the summary at the end of a round ── */
   function openSummary(opts) {
     const b = opts.board;
+    if (b && b.campaignLevel && window.MASRCAMPAIGN && window.MASRCAMPAIGN.openSummary) {
+      window.MASRCAMPAIGN.openSummary(b, opts);
+      return;
+    }
     if (!$('#summarySheet')) {
       const s = el('div', 'sheet');
       s.id = 'summarySheet';
@@ -4926,6 +5002,7 @@
       const ss = $('#summarySheet');
       if (ss && !ss.hidden) openSummary({ board: state.board });
     }
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.refresh) window.MASRCAMPAIGN.refresh();
   }
   function applyLang() {
     $$('[data-i18n]').forEach(e => {
@@ -5034,44 +5111,58 @@
       'stroke-linejoin="round" opacity=".55"/></svg>';
   }
   function wireChrome() {
+    const goCampaignHome = () => {
+      if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.showHome) window.MASRCAMPAIGN.showHome();
+      else go('home');
+    };
     $('#btnBack').addEventListener('click', () => {
-      if (state.screen === 'home') { go('intro'); return; }
-      if (state.screen === 'leaderboard') { go('home'); return; }
-      if (state.screen === 'board') {
-        if (state.board && state.board.kind === 'locality') go('board', { board: makeNationalBoard() });
-        else go('select');
-      } else go('home');
+      // A free-play locality can still return to its national board. Every
+      // other route, including campaign boards, returns to the new atlas.
+      if (state.screen === 'board' && state.board && state.board.kind === 'locality' && !state.board.campaignLevel) {
+        go('board', { board: makeNationalBoard() });
+        return;
+      }
+      goCampaignHome();
     });
-    $('#brandBtn').addEventListener('click', () => go('home'));
+    $('#brandBtn').addEventListener('click', goCampaignHome);
     // a fresh set of five faces on demand
     const shuf = $('#hookShuffle');
     if (shuf) shuf.addEventListener('click', () => { SFX.select(); renderHookStrip(); });
-    $('#btnPlay').addEventListener('click', () => startNational());
-    $('#btnPlaces').addEventListener('click', () => { closeSheets(); openRegionPicker(); });
-    $('#btnCities').addEventListener('click', () => { closeSheets(); openCityPicker(); });
-    $('#btnMetro').addEventListener('click', () => { closeSheets(); startMetro(); });
+    // Optional legacy controls stay harmless when the old front pages are
+    // removed. The campaign provides their replacements through its own sheet.
+    const on = (selector, event, handler) => {
+      const node = $(selector);
+      if (node) node.addEventListener(event, handler);
+    };
+    on('#btnPlay', 'click', () => startNational());
+    on('#btnPlaces', 'click', () => { closeSheets(); openRegionPicker(); });
+    on('#btnCities', 'click', () => { closeSheets(); openCityPicker(); });
+    on('#btnMetro', 'click', () => { closeSheets(); startMetro(); });
     const br = $('#btnRoutes');
     if (br) br.addEventListener('click', () => { closeSheets(); startRoutes(); });
-    $('#btnStart').addEventListener('click', () => { SFX.select(); go('home'); });
-    $('#btnProgress').addEventListener('click', () => { closeSheets(); $('#progressSheet').hidden = false; });
-    $('#btnFaces').addEventListener('click', () => { closeSheets(); $('#figuresSheet').hidden = false; });
-    $('#btnPickGov').addEventListener('click', () => { closeSheets(); renderSelect(); $('#govSheet').hidden = false; });
-    $('#btnCompare').addEventListener('click', () => { closeSheets(); renderCompare(); $('#compareSheet').hidden = false; });
+    on('#btnStart', 'click', () => {
+      SFX.select();
+      if (window.MASRCAMPAIGN) window.MASRCAMPAIGN.showHome(); else go('home');
+    });
+    on('#btnProgress', 'click', () => { closeSheets(); $('#progressSheet').hidden = false; });
+    on('#btnFaces', 'click', () => { closeSheets(); $('#figuresSheet').hidden = false; });
+    on('#btnPickGov', 'click', () => { closeSheets(); renderSelect(); $('#govSheet').hidden = false; });
+    on('#btnCompare', 'click', () => { closeSheets(); renderCompare(); $('#compareSheet').hidden = false; });
     ['#progressSheet', '#figuresSheet', '#govSheet', '#compareSheet'].forEach(id => {
       $$(id + ' [data-close]').forEach(x => x.addEventListener('click', closeSheets));
     });
-    $('#btnLeaderboard').addEventListener('click', () => { closeSheets(); openLeaderboard(); });
-    $('#btnVersus').addEventListener('click', () => { closeSheets(); openVersusSetup(); });
+    on('#btnLeaderboard', 'click', () => { closeSheets(); openLeaderboard(); });
+    on('#btnVersus', 'click', () => { closeSheets(); openVersusSetup(); });
     // the level slider: one control, three tiers
     const lr = $('#levelRange');
     if (lr) lr.addEventListener('input', () => {
       const k = tierKeys()[Number(lr.value)];
       if (k) setTier(k);
     });
-    $('#btnAvatar').addEventListener('click', openProfile);
-    $('#btnRename').addEventListener('click', openProfile);
-    $('#btnNames').addEventListener('click', () => startNamesRound('provinces'));
-    $('#btnRush').addEventListener('click', () => startRushRound());
+    on('#btnAvatar', 'click', openProfile);
+    on('#btnRename', 'click', openProfile);
+    on('#btnNames', 'click', () => startNamesRound('provinces'));
+    on('#btnRush', 'click', () => startRushRound());
     // the field guide and the design spec are no longer on the start page —
     // the guide is opened from a placed governorate, the spec from the summary
     const bg = $('#btnGuide');
@@ -5094,7 +5185,17 @@
       notify(state.mode === 'tap' ? t('tapHint') : t('dragHint'));
     });
     $('#btnToggleHints').addEventListener('click', () => {
-      if (state.board) state.board.setOutlineMode(!state.outlines);
+      const b = state.board;
+      if (!b) return;
+      if (hardBorderMode(b)) {
+        notify(state.lang === 'ar' ? 'الحدود مخفية في المستوى الصعب' : 'Internal borders stay hidden in hard levels');
+        return;
+      }
+      const next = !mapBordersVisible(b);
+      state.bordersVisible = next;
+      state.outlines = next;
+      if (b.setOutlineMode) b.setOutlineMode(next);
+      else if (b.drawMapLayer) b.drawMapLayer();
     });
     $('#btnHint').addEventListener('click', () => {
       const b = state.board; if (!b) return;
@@ -5226,8 +5327,14 @@
     wireChrome();
     applySettings();
     applyLang();
-    renderHome();
-    go('intro');
+    // The campaign owns the front page now. Initialize the shared reward UI
+    // directly instead of relying on the removed legacy home renderer.
+    if (window.MASRCAMPAIGN) {
+      updateScoreUI();
+      renderRewards();
+    } else {
+      renderHome();
+    }
     // the shared board is pulled in the background — the game never waits
     // for the network
     LB.pull();
@@ -5235,14 +5342,18 @@
     window.__MM = {
       state: state, GOV: GOV, LOC: LOC, D: D, PLACES: PLACES, CITIES: CITIES,
       METRO: METRO, ROADS: ROADS, LB: LB, RACE: RACE, player: player, board: () => state.board,
-      startNames: startNamesRound, startPlaces: startPlaces, startCities: startCities,
+      startNames: startNamesRound, startNamesRound: startNamesRound, startRushRound: startRushRound,
+      startPlaces: startPlaces, startCities: startCities,
       startMetro: startMetro, startRoutes: startRoutes, go: go,
       startLocality: startLocality, startNational: startNational,
+      openProfile: openProfile, setTier: setTier,
       celebrate: celebrate, defeat: defeat,
-      PROG: PROG, rewardPlace: rewardPlace, levelUp: levelUp, showHook: showHook,
+      PROG: PROG, rewardPlace: rewardPlace, awardPoints: awardPoints, levelUp: levelUp, showHook: showHook,
       VS: VS, versusPlace: versusPlace, versusFinish: versusFinish, vsStart: vsStart,
       renderCompare: renderCompare, featureMarkup: featureMarkup, updateScoreUI: updateScoreUI
     };
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.boot) window.MASRCAMPAIGN.boot();
+    else go('intro');
   }
   document.addEventListener('DOMContentLoaded', boot);
 })();
