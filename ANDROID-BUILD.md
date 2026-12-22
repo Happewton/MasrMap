@@ -78,6 +78,24 @@ That's it — the Android project picks up the changes; rebuild the APK.
 3. `gradlew.bat assembleRelease` → signed APK in `app/build/outputs/apk/release/`
 4. For Google Play you'll want an AAB instead: `gradlew.bat bundleRelease`
 
+## GitHub Actions release (signed AAB + optional Play submission)
+
+`.github/workflows/build-android-release.yml` is manual-only. It builds signed `app-release.apk` and `app-release.aab` files and uploads them as the `MasrMap-release` artifact.
+
+Add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64`: base64-encoded upload keystore (`.jks` or `.keystore`).
+- `ANDROID_KEYSTORE_PASSWORD`: keystore password.
+- `ANDROID_KEY_ALIAS`: signing key alias.
+- `ANDROID_KEY_PASSWORD`: signing key password.
+- `PLAY_SERVICE_ACCOUNT_JSON`: service-account JSON with Android Publisher API access and Play Console release permission; required only for automatic Play submission.
+
+For CLI setup, base64-encode the keystore and use `gh secret set ANDROID_KEYSTORE_BASE64 < masrmap-upload.keystore.base64`; use `gh secret set PLAY_SERVICE_ACCOUNT_JSON < play-service-account.json` for the Play credentials. Do not paste secrets into chat or commit them.
+
+The workflow does not create a Play app or store listing. In Play Console, create `com.masrquest.masrmap`, complete the store listing, privacy policy, content rating, data safety, and other required declarations, then run **Build Android release** manually. Leave `submit_to_play` off to build artifacts only; enable it to upload the AAB and submit the Production track. Production may require review before it becomes visible.
+
+For later releases, increment `versionCode` and update `versionName` in `android/app/build.gradle`; Play requires a higher version code than the previous upload.
+
 ## Notes
 
 - The game is fully offline (fonts, audio, data all local); the `INTERNET` permission is kept only because Android's speech-synthesis voices may stream updates — the game works fine without any network.

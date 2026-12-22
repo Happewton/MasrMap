@@ -1,5 +1,16 @@
 apply plugin: 'com.android.application'
 
+def releaseKeystorePath = System.getenv("MASRMAP_KEYSTORE_PATH")
+def releaseKeystorePassword = System.getenv("MASRMAP_KEYSTORE_PASSWORD")
+def releaseKeyAlias = System.getenv("MASRMAP_KEY_ALIAS")
+def releaseKeyPassword = System.getenv("MASRMAP_KEY_PASSWORD")
+def releaseSigningValues = [releaseKeystorePath, releaseKeystorePassword, releaseKeyAlias, releaseKeyPassword]
+def hasAnyReleaseSigning = releaseSigningValues.any { it }
+def hasReleaseSigning = releaseSigningValues.every { it }
+if (hasAnyReleaseSigning && !hasReleaseSigning) {
+    throw new GradleException("Incomplete release signing configuration. Set MASRMAP_KEYSTORE_PATH, MASRMAP_KEYSTORE_PASSWORD, MASRMAP_KEY_ALIAS, and MASRMAP_KEY_PASSWORD together.")
+}
+
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
 def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
@@ -22,10 +33,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile = file(releaseKeystorePath)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
