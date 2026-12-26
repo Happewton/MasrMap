@@ -51,6 +51,8 @@
       setSound: 'Sound & voice', setSoundSub: 'Spoken place names in Arabic and English.',
       setMotion: 'Motion', setMotionSub: 'Turn off board animations.',
       setContrast: 'High contrast', setContrastSub: 'Stronger outlines for low-vision players.',
+      setNight: 'Night sky', setNightSub: 'A starry, dark-blue glass interface.',
+      nightMode: 'Night mode', dayMode: 'Daylight',
       specTitle: 'Product specification',
       specSub: 'Screen flow, the GIS → mobile-vector pipeline, and the asset checklist this prototype is built on.',
       specTabs: ['Screens & flow', 'Technical approach', 'Asset checklist'],
@@ -176,6 +178,8 @@
       setSound: 'الصوت والنطق', setSoundSub: 'نطق أسماء الأماكن بالعربية والإنجليزية.',
       setMotion: 'الحركة', setMotionSub: 'إيقاف حركة الخريطة.',
       setContrast: 'تباين عالٍ', setContrastSub: 'حدود أوضح للاعبين ضعاف البصر.',
+      setNight: 'السماء الليلية', setNightSub: 'واجهة زجاجية داكنة زرقاء مع نجوم.',
+      nightMode: 'الوضع الليلي', dayMode: 'الوضع النهاري',
       specTitle: 'مواصفات المنتج',
       specSub: 'تدفق الشاشات، وخط معالجة البيانات الجغرافية إلى رسم متجهي للهاتف، وقائمة الأصول المطلوبة.',
       specTabs: ['الشاشات والتدفق', 'المعالجة التقنية', 'قائمة الأصول'],
@@ -295,6 +299,7 @@
     arVoice: 'auto',        // the Arabic narrator: auto | male | female
     motion: true,
     contrast: false,
+    night: true,
     timerOn: false,
     t0: 0,
     elapsed: 0,
@@ -530,7 +535,8 @@
         namesUnlocked: !!state.namesUnlocked,
         tier: state.tier,
         lang: state.lang,
-        arVoice: state.arVoice
+        arVoice: state.arVoice,
+        night: !!state.night
       }));
     } catch (e) { /* no storage — the game still works, it just forgets */ }
   }
@@ -552,6 +558,7 @@
       if (d.tier && D.tiers[d.tier]) state.tier = d.tier;
       if (d.lang === 'ar' || d.lang === 'en') state.lang = d.lang;
       if (d.arVoice === 'male' || d.arVoice === 'female' || d.arVoice === 'auto') state.arVoice = d.arVoice;
+      if (typeof d.night === 'boolean') state.night = d.night;
     } catch (e) { }
   }
   function resetProgress() {
@@ -4695,6 +4702,7 @@
       '<div class="set-row"><div class="set-row__body"><b>' + t('setText') + '</b><span>' + t('setTextSub') + '</span></div>' +
       '<div class="seg"><button data-scale="0.9">A</button><button data-scale="1" class="' + (state.scale === 1 ? 'is-on' : '') + '">A</button>' +
       '<button data-scale="1.15">A</button><button data-scale="1.3">A</button></div></div>' +
+      sw('night', t('setNight'), t('setNightSub'), state.night) +
       sw('patterns', t('setPatterns'), t('setPatternSub'), state.patterns) +
       sw('sound', t('setSound'), t('setSoundSub'), state.sound) +
       '<div class="set-row"><div class="set-row__body"><b>' + t('setArVoice') + '</b><span>' + t('setArVoiceSub') + '</span></div>' +
@@ -4717,6 +4725,7 @@
       b.classList.toggle('is-on', state[k]);
       b.setAttribute('aria-checked', state[k] ? 'true' : 'false');
       applySettings();
+      if (k === 'night') saveProgress();
     }));
     $$('#settingsCard [data-lang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); openSettings(); }));
     $$('#settingsCard [data-scale]').forEach(b => b.addEventListener('click', () => {
@@ -5004,6 +5013,17 @@
     }
     if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.refresh) window.MASRCAMPAIGN.refresh();
   }
+  function updateNightButton(night) {
+    const button = $('#btnNight');
+    if (!button) return;
+    const label = night ? t('dayMode') : t('nightMode');
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-pressed', night ? 'true' : 'false');
+    button.innerHTML = night
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>';
+  }
   function applyLang() {
     $$('[data-i18n]').forEach(e => {
       const k = e.getAttribute('data-i18n');
@@ -5038,6 +5058,7 @@
       const th = $('#btnToggleHints'); if (th) th.textContent = t('toggleHints') + (state.outlines ? ' ✓' : '');
       const rl = $('#btnResetLevel'); if (rl) rl.textContent = t('resetLevel');
     }
+    updateNightButton(!!state.night);
     if (state.screen === 'home') renderHome();
   }
   function applySettings() {
@@ -5045,7 +5066,17 @@
     document.documentElement.style.setProperty('--ts', state.scale);
     document.body.classList.toggle('no-motion', !state.motion);
     document.documentElement.setAttribute('data-contrast', state.contrast ? 'high' : 'normal');
-    if (state.contrast) {
+    const night = !!state.night;
+    updateNightButton(night);
+    document.documentElement.setAttribute('data-theme', night ? 'night' : 'day');
+    document.body.classList.toggle('night-mode', night);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', night ? '#071426' : '#f3e3c0');
+    if (night) {
+      document.documentElement.style.setProperty('--ink', state.contrast ? '#FFFFFF' : '#EAF6FF');
+      document.documentElement.style.setProperty('--ink-2', state.contrast ? '#E4F3FF' : '#B9D5E8');
+      document.documentElement.style.setProperty('--ink-3', state.contrast ? '#D0E8FA' : '#83A9C4');
+    } else if (state.contrast) {
       document.documentElement.style.setProperty('--ink', '#2c1c0e');
       document.documentElement.style.setProperty('--ink-2', '#43301f');
       document.documentElement.style.setProperty('--ink-3', '#634c34');
@@ -5064,6 +5095,13 @@
       });
       state.board.renderFeatures($('#layerFeatures'));
     }
+    if (window.MASRCAMPAIGN && window.MASRCAMPAIGN.refresh) window.MASRCAMPAIGN.refresh();
+  }
+
+  function toggleNight() {
+    state.night = !state.night;
+    applySettings();
+    saveProgress();
   }
 
   /* ───────────────────────────── chrome wiring ─────────────────── */
@@ -5174,6 +5212,8 @@
     const bs = $('#btnSpec');
     if (bs) bs.addEventListener('click', () => go('spec'));
     $('#btnLang').addEventListener('click', () => setLang(state.lang === 'en' ? 'ar' : 'en'));
+    const nightButton = $('#btnNight');
+    if (nightButton) nightButton.addEventListener('click', () => { SFX.select(); toggleNight(); });
     $('#btnSettings').addEventListener('click', openSettings);
     $('#btnLayers').addEventListener('click', openLayers);
     $('#btnAllGovs').addEventListener('click', () => { state.region = 'all'; renderSelect(); });
@@ -5346,7 +5386,7 @@
       startPlaces: startPlaces, startCities: startCities,
       startMetro: startMetro, startRoutes: startRoutes, go: go,
       startLocality: startLocality, startNational: startNational,
-      openProfile: openProfile, setTier: setTier,
+      openProfile: openProfile, setTier: setTier, toggleNight: toggleNight,
       celebrate: celebrate, defeat: defeat,
       PROG: PROG, rewardPlace: rewardPlace, awardPoints: awardPoints, levelUp: levelUp, showHook: showHook,
       VS: VS, versusPlace: versusPlace, versusFinish: versusFinish, vsStart: vsStart,

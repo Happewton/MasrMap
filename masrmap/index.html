@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#f3e3c0">
+<script>
+// Night is the default; an explicit saved daylight choice is still respected.
+try {
+  const saved = JSON.parse(localStorage.getItem('masrmap.v1') || '{}');
+  const night = !saved || saved.night !== false;
+  document.documentElement.setAttribute('data-theme', night ? 'night' : 'day');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', night ? '#071426' : '#f3e3c0');
+} catch (e) { document.documentElement.setAttribute('data-theme', 'night'); }
+</script>
 <meta name="description" content="MasrMap — accessible mobile-first educational geography puzzle game for Egypt, for every age.">
 <title>MasrMap · مصر ماب — Egypt geography puzzle prototype</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -34,6 +43,9 @@
       </div>
       <div class="appbar__tools">
         <button class="chip chip--lang" id="btnLang" aria-label="Toggle language"><span>ع</span><span>EN</span></button>
+        <button class="iconbtn iconbtn--night" id="btnNight" aria-label="Switch to daylight" aria-pressed="true" title="Switch to daylight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"/></svg>
+        </button>
         <button class="iconbtn" id="btnLeaderboard" aria-label="Leaderboard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 20V10h3v10M13 20V4h3v16M11 20v-7h1"/></svg>
         </button>

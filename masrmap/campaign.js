@@ -236,17 +236,22 @@
         '<span class="atlas-province__symbols"><img src="' + symbolFor(id, 'tree') + '" alt=""><img src="' + symbolFor(id, 'flower') + '" alt=""></span></button>';
     }).join('');
     const clubs = football.map(f => '<span class="campaign-club"><i>⚽</i><b>' + esc(lt(f.en, f.ar)) + '</b><small>' + esc(provinceName(provinceBy[f.province])) + '</small></span>').join('');
-    host.innerHTML = '<div class="campaign-shell">' +
-      '<header class="campaign-hero"><div><p class="eyebrow">' + esc(lt('MasrMap · the river atlas', 'مسر ماب · أطلس النيل')) + '</p>' +
+    const nextIndex = levels.findIndex((l, i) => unlocked(i) && !save.completed[l.id]);
+    const night = !!(mm() && mm().state && mm().state.night);
+    host.innerHTML = '<div class="campaign-shell campaign-dashboard">' +
+      '<header class="campaign-hero campaign-hero--dashboard"><div class="campaign-hero__copy"><p class="eyebrow">' + esc(lt('MasrMap · the river atlas', 'مسر ماب · أطلس النيل')) + '</p>' +
       '<h1>' + esc(lt('Follow the river. Learn the land.', 'اتبع النهر. تعرّف على الأرض.')) + '</h1>' +
-      '<p>' + esc(lt('A journey through Egypt’s places, people and regional rhythms.', 'رحلة في أماكن مصر وأشخاصها وإيقاعاتها الإقليمية.')) + '</p></div>' +
+      '<p>' + esc(lt('A journey through Egypt’s places, people and regional rhythms.', 'رحلة في أماكن مصر وأشخاصها وإيقاعاتها الإقليمية.')) + '</p>' +
+      '<div class="campaign-hero__actions">' +
+      (levels.length ? '<button class="btn btn--primary" data-campaign-action="continue">' + esc(nextIndex >= 0 ? lt('Continue journey', 'متابعة الرحلة') : lt('Replay first chapter', 'إعادة الفصل الأول')) + '</button>' : '') +
+      '<button class="btn btn--ghost btn--glass" data-campaign-action="toggle-night">' + esc(night ? lt('Daylight', 'نهار') : lt('Night sky', 'سماء ليلية')) + '</button></div></div>' +
       '<img src="assets/people/narrator-portrait.svg" alt="" class="campaign-hero__narrator"></header>' +
-      '<div class="campaign-progress"><div><b>' + done + '/' + levels.length + '</b><span>' + esc(lt('chapters', 'فصول')) + '</span></div><i><span style="width:' + pct + '%"></span></i><strong>' + esc(baseText) + '</strong></div>' +
-      '<div class="campaign-layout"><div><div class="section-head section-head--sm"><h2>' + esc(lt('The journey', 'الرحلة')) + '</h2><p>' + esc(lt('Finish a chapter to open the next.', 'أكمل الفصل لفتح الذي يليه.')) + '</p></div><div class="campaign-levels">' + levelCards + '</div></div>' +
+      '<div class="campaign-progress campaign-progress--glass"><div><b>' + done + '/' + levels.length + '</b><span>' + esc(lt('chapters', 'فصول')) + '</span></div><i><span style="width:' + pct + '%"></span></i><strong>' + esc(baseText) + '</strong></div>' +
+      '<div class="campaign-layout campaign-dashboard-grid"><section class="campaign-panel campaign-journey-panel"><div class="section-head section-head--sm"><h2>' + esc(lt('The journey', 'الرحلة')) + '</h2><p>' + esc(lt('A grid of chapters, not a queue. Finish one to open the next.', 'فصول في شبكة واضحة. أكمل فصلاً لفتح الذي يليه.')) + '</p></div><div class="campaign-levels">' + levelCards + '</div></section>' +
       '<aside class="campaign-side"><section class="campaign-panel"><div class="section-head section-head--sm"><h3>' + esc(lt('Quest thread', 'خيط المهمات')) + '</h3><button class="linkbtn" data-campaign-action="quests">' + esc(lt('View all', 'عرض الكل')) + '</button></div>' + questHtml + '</section>' +
       '<section class="campaign-panel campaign-panel--clubs"><h3>' + esc(lt('Teams on the journey', 'الفرق في الرحلة')) + '</h3><p>' + esc(lt('Club colours travel with their cities and chapters.', 'ألوان الفرق ترافق مدنها وفصولها.')) + '</p><div class="campaign-clubs">' + clubs + '</div></section>' +
       '<div class="campaign-actions"><button class="btn btn--primary" data-campaign-action="free-play">' + esc(lt('Free play', 'لعب حر')) + '</button><button class="btn btn--ghost" data-campaign-action="intro">' + esc(lt('Character & difficulty', 'الشخصية والصعوبة')) + '</button><button class="btn btn--ghost" data-campaign-action="prologue-open">' + esc(lt('Replay prologue', 'إعادة المقدمة')) + '</button></div></aside></div>' +
-      '<section class="campaign-atlas"><div class="section-head section-head--sm"><h2>' + esc(lt('Regional atlas', 'الأطلس الإقليمي')) + '</h2><p>' + esc(lt('Animal, tree, flower, activity and a sound identity for every province.', 'حيوان وشجرة وزهرة ونشاط وهوية صوتية لكل محافظة.')) + '</p></div><div class="atlas-province-list">' + atlasCards + '</div></section>' +
+      '<details class="campaign-atlas"><summary><span><b>' + esc(lt('Regional atlas', 'الأطلس الإقليمي')) + '</b><small>' + esc(lt('Open the 27 province cards, symbols and regional sounds.', 'افتح بطاقات المحافظات الـ27 والرموز والإيقاعات الإقليمية.')) + '</small></span><i aria-hidden="true">↗</i></summary><div class="atlas-province-list">' + atlasCards + '</div></details>' +
       '<footer class="campaign-footer"><span>' + esc(lt('Original vector art · procedural regional audio · offline-ready', 'رسوم متجهية أصلية · صوت إقليمي تخليقي · يعمل دون إنترنت')) + '</span><span>' + esc(lt('Campaign symbols are game-inspired, not official emblems.', 'رموز الحملة مستوحاة من اللعبة وليست شعارات رسمية.')) + '</span></footer></div>';
   }
 
@@ -285,6 +290,11 @@
       (q ? questMini(q) : '') + '<button class="btn btn--ghost btn--small" data-campaign-action="quests">' + esc(lt('Quests', 'المهمات')) + '</button>';
   }
 
+  function continueJourney() {
+    const index = levels.findIndex((l, i) => unlocked(i) && !save.completed[l.id]);
+    if (index >= 0) { startLevel(index); return; }
+    if (levels.length) startLevel(0);
+  }
   function startLevel(index) {
     index = Number(index);
     const level = levels[index];
@@ -700,6 +710,11 @@
         const id = target.getAttribute('data-id');
         if (action === 'close-sheet') closeSheet();
         else if (action === 'home') showHome();
+        else if (action === 'continue') continueJourney();
+        else if (action === 'toggle-night') {
+          if (mm() && mm().toggleNight) mm().toggleNight();
+          else renderCampaign();
+        }
         else if (action === 'free-play') openFreePlay();
         else if (action === 'intro') openSetup();
         else if (action === 'choose-character') { closeSheet(); if (mm() && mm().openProfile) mm().openProfile(); }
